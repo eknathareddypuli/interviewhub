@@ -1,0 +1,7 @@
+{
+  "name": "interviewhub",
+  "private": true,
+  "description": "InterviewHub static site. No build step is needed to deploy; npm is used only for tests.",
+  "scripts": { "test": "bash tests/run_all.sh" },
+  "devDependencies": { "axe-core": "^4.10.0" }
+}
