@@ -10,7 +10,7 @@
   st.textContent =
     '.ekn-bar{display:inline-flex;gap:6px;align-items:center}' +
     '.ekn-btn{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;border:1px solid #ddd;background:transparent;color:#185FA5;text-decoration:none;cursor:pointer;white-space:nowrap}' +
-    'body.dark .ekn-btn{border-color:#2e3235;color:#7ab8f5}.ekn-btn:hover{border-color:#1D9E75}' +
+    'body.dark .ekn-btn{border-color:#2e3235;color:#7ab8f5}.ekn-btn:hover{border-color:#0F7A59}' +
     '.print-cover{display:none}';
   document.head.appendChild(st);
 

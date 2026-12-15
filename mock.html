@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Interview from a Job Description — InterviewHub</title>
+<meta name="description" content="Paste a job description, get a tailored mock interview, answer by voice, and get a scorecard, skill gaps and a 7-day study plan. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://interviewhub.eknathalabs.com/mock.html">
+<link rel="stylesheet" href="responsive.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f5f0;--surface:#fff;--border:#e4e4dc;--text:#1a1a1a;--muted:#666;--accent:#0F7A59;--accent-bg:#E1F5EE;--accent-dk:#0F6E56;--warn:#854F0B;--warn-bg:#FAEEDA;--bad:#A32D2D;--bad-bg:#FCEBEB;--info:#185FA5;--info-bg:#E6F1FB}
+body.dark{--bg:#111314;--surface:#1a1d1f;--border:#2e3235;--text:#e8eaec;--muted:#8a9099;--accent-bg:#0d2a20;--accent-dk:#4dd4a8;--warn:#e0a64a;--warn-bg:#2a2210;--bad:#f08a8a;--bad-bg:#2d1717;--info:#6db3f2;--info-bg:#10243a}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:.8rem 1.25rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+header a.back,header a.hl{font-size:12px;font-weight:600;color:var(--info);text-decoration:none;border:1px solid var(--border);border-radius:7px;padding:4px 10px;min-height:32px;display:inline-flex;align-items:center}
+header h1{font-size:16px;font-weight:700;flex:1;min-width:150px}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;min-height:42px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:var(--accent)}.btn:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{background:var(--accent-dk)}
+.btn.sm{font-size:12px;min-height:34px;padding:5px 12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:920px;margin:0 auto;padding:1.25rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem}
+.card h2{font-size:15px;font-weight:700;margin-bottom:.5rem}
+.card h3{font-size:13px;font-weight:700;margin:.8rem 0 .3rem}
+.lede{color:var(--muted);font-size:14px;margin-bottom:1rem}
+.priv{font-size:12px;color:var(--accent-dk);background:var(--accent-bg);border-radius:8px;padding:6px 10px;display:inline-block;margin-bottom:.9rem}
+.note{font-size:12px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 10px;margin:.5rem 0}
+.muted{color:var(--muted);font-size:12px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+textarea,select{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+textarea{min-height:180px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:500;color:var(--text);margin:.4rem 0}
+.chk input{margin-top:4px;width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:12px;padding:4px 11px;min-height:30px;border-radius:99px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer}
+.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-dk);font-weight:600}
+.cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:.7rem 0 .3rem}
+/* run screen */
+.prog{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin:.3rem 0 .6rem}.prog>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.qbox{font-size:19px;font-weight:600;line-height:1.4;margin:.6rem 0 .4rem}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--border);color:var(--muted);margin-right:4px}
+.pill.strong,.pill.ok-s{background:var(--accent-bg);color:var(--accent-dk);border-color:var(--accent)}
+.pill.warn,.pill.borderline{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.pill.bad,.pill.weak,.pill.needs{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.pill.untested{background:var(--info-bg);color:var(--info);border-color:var(--info)}
+.recbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:.8rem 0}
+.rec{width:76px;height:76px;border-radius:50%;border:3px solid var(--bad);background:var(--surface);color:var(--bad);font-size:26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.rec.on{background:var(--bad);color:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(163,45,45,.45)}70%{box-shadow:0 0 0 14px rgba(163,45,45,0)}100%{box-shadow:0 0 0 0 rgba(163,45,45,0)}}
+.timer{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.timer.over{color:var(--warn)}
+.level{height:8px;width:100%;max-width:220px;background:var(--border);border-radius:99px;overflow:hidden}.level>i{display:block;height:100%;width:0;background:var(--accent);transition:width .08s}
+.live{font-size:14px;color:var(--muted);min-height:2.6em;font-style:italic}
+.dims{display:grid;gap:6px;margin:.4rem 0}
+.dim{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:12px}
+.bar{height:8px;background:var(--border);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}.bar.low>i{background:var(--bad)}.bar.mid>i{background:#D08A1F}
+ul.tips{margin:.3rem 0 .3rem 1.1rem;font-size:13px}ul.tips li{margin:.2rem 0}ul.good li{color:var(--accent-dk)}
+.model{white-space:pre-wrap;font-size:14px;background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:.4rem}
+.kw{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;margin:2px 3px 2px 0}.kw.hit{background:var(--accent-bg);color:var(--accent-dk)}.kw.miss{background:var(--bad-bg);color:var(--bad)}
+.actions{position:sticky;bottom:0;background:var(--bg);padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:1rem}
+/* report */
+.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.ring span{width:84px;height:84px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:26px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--border);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-top:0}
+.tscroll{overflow-x:auto}
+details{border-top:1px solid var(--border);padding:.5rem 0}details summary{cursor:pointer;font-size:14px;font-weight:600;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tx{white-space:pre-wrap;font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px;margin:.4rem 0}
+.day{border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem;margin-bottom:.6rem}.day h3{margin:0 0 .2rem}.day a{color:var(--info);text-decoration:none;font-size:13px}.day li{margin:.25rem 0 .25rem 1.1rem;font-size:13px}
+.hist{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:.5rem 0;border-top:1px solid var(--border);font-size:13px;flex-wrap:wrap}
+#selfview{width:200px;max-width:42%;aspect-ratio:4/3;border-radius:10px;background:#000;object-fit:cover;transform:scaleX(-1);display:block}
+#wave{width:100%;max-width:260px;height:36px;display:block}
+.vid{width:100%;max-width:520px;border-radius:10px;background:#000;display:block;margin:.4rem 0}
+.rev{display:grid;gap:4px;margin:.4rem 0;font-size:13px}.rev label{display:flex;gap:8px;align-items:center;min-height:30px}
+.notes{margin:.3rem 0 .3rem;padding:0;list-style:none;font-size:13px}.notes li{display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--border)}.notes button{border:0;background:var(--accent-bg);color:var(--accent-dk);border-radius:99px;padding:1px 9px;font:600 12px inherit;cursor:pointer;min-height:26px}
+.noteadd{display:flex;gap:6px;flex-wrap:wrap;margin:.3rem 0}.noteadd input{flex:1 1 200px;min-width:0;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:13px}
+.trend svg{width:100%;height:auto;max-height:190px;display:block}.trend .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.trend .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.scnintro{background:var(--bg);border-left:4px solid #D08A1F;border-radius:6px;padding:8px 12px;font-size:14px;margin:.4rem 0;white-space:pre-line}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}.dim{grid-template-columns:110px 1fr 30px}.qbox{font-size:17px}main{padding:.8rem}header{position:static}.actions .btn{flex:1 1 40%}}
+@media print{header,.actions,.no-print,.btn,#setup,#run{display:none!important}body{background:#fff;color:#000}.card{border-color:#ccc;break-inside:avoid}details{display:block}details>*{display:block}}
+</style>
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Mock Interview from a Job Description — InterviewHub"><meta property="og:description" content="Paste a job description, get a tailored mock interview, answer by voice, and get a scorecard, skill gaps and a 7-day study plan. Runs in your browser; nothing is uploaded."><meta property="og:url" content="https://interviewhub.eknathalabs.com/mock.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mock Interview from a Job Description — InterviewHub"><meta name="twitter:description" content="Paste a job description, get a tailored mock interview, answer by voice, and get a scorecard, skill gaps and a 7-day study plan. Runs in your browser; nothing is uploaded."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<!--/ih-head-->
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; All guides</a>
+  <h1>Mock interview</h1>
+  <a class="hl" href="search.html">Search</a>
+  <!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="btn sm" id="dm" type="button">☾ Dark</button>
+</header>
+<main>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+  <div class="card">
+    <h2>Practise for a real job description</h2>
+    <p class="lede">Paste a job description. You get a tailored interview, you answer out loud, and you get a scorecard, your skill gaps and a 7-day study plan.</p>
+    <span class="priv">🔒 Everything runs in your browser. Recordings and transcripts never leave this device (unless you choose the optional AI prompt or Whisper download).</span>
+    <label for="jd">Job description</label>
+    <textarea id="jd" placeholder="Paste the job description here: role, responsibilities, required skills…" aria-describedby="jdinfo"></textarea>
+    <div class="row"><button class="btn sm" id="sample" type="button">Use a sample JD</button><button class="btn sm" id="clearjd" type="button">Clear</button><span class="muted" id="jdinfo" aria-live="polite"></span></div>
+    <div id="skillBox" hidden>
+      <h3>Skills detected (tap to include or exclude)</h3>
+      <div id="chips"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Interview options</h2>
+    <div class="grid2">
+      <div><label for="fmt">Format</label><select id="fmt"></select></div>
+      <div><label for="lang">Speech recognition language</label><select id="lang"><option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="optAsk" checked> Interviewer reads each question aloud (uses your Voice settings)</label>
+    <label class="chk"><input type="checkbox" id="optVideo"> Record video too (camera). Adds a self-view, playback with timestamped notes, and an on-camera self-review checklist. Video stays on this device.</label>
+    <label class="chk"><input type="checkbox" id="optDrill" checked> Add answers that score under 55% to my daily drill (weak list)</label>
+    <label class="chk"><input type="checkbox" id="optSave"> Save my recordings on this device (IndexedDB) so I can replay them later</label>
+    <label class="chk"><input type="checkbox" id="optWhisper"> Use offline Whisper transcription (experimental: downloads a ~40 MB model once from a CDN, then works offline). Better with technical terms than the browser's recogniser.</label>
+    <div class="row">
+      <button class="btn" id="micTest" type="button">🎤 Test microphone</button><button class="btn" id="camTest" type="button">📷 Test camera</button>
+      <span class="muted" id="micMsg" aria-live="polite"></span>
+    </div>
+    <div class="note" id="sttNote" hidden></div>
+    <div class="row"><button class="btn pri" id="start" type="button">Start interview</button><span class="muted" id="startMsg" aria-live="polite"></span></div>
+  </div>
+
+  <div class="card" id="histCard" hidden>
+    <h2>Past sessions on this device</h2>
+    <div class="trend" id="histTrend"></div>
+    <div id="hist"></div>
+    <div class="row"><button class="btn sm" id="clearHist" type="button">Delete history and saved recordings</button></div>
+  </div>
+</section>
+
+<!-- ============ RUN ============ -->
+<section id="run" hidden>
+  <div class="card">
+    <div class="meta"><span id="qcount">Question 1 of 1</span><span id="elapsed">0:00 elapsed</span></div>
+    <div class="prog" role="progressbar" aria-label="Interview progress"><i id="progbar" style="width:0"></i></div>
+    <div><span class="pill" id="qkind"></span><span class="pill" id="qguide"></span></div>
+    <div class="scnintro" id="scnIntro" hidden></div>
+    <div class="qbox" id="qtext" aria-live="polite"></div>
+    <div class="row no-print"><button class="btn sm" id="askAgain" type="button">🔊 Ask again</button><button class="btn sm" id="skip" type="button">Skip question</button><label class="chk" style="margin:0"><input type="checkbox" id="typeMode"> Type instead of speaking</label></div>
+  </div>
+
+  <div class="card" id="answerCard">
+    <h2>Your answer <span class="muted" id="targetHint">(aim for 60–120 s: answer first, reasons, example)</span></h2>
+    <div class="recbar" id="recbar">
+      <button class="rec" id="recBtn" type="button" aria-label="Start recording" title="Start recording (Space)">●</button>
+      <div><div class="timer" id="timer">0:00</div><div class="level" aria-hidden="true"><i id="level"></i></div></div>
+      <div class="muted" id="recState">Press the red button and answer as in a real interview.</div>
+    </div>
+    <div class="row" id="camRow" hidden style="margin-top:.2rem"><video id="selfview" muted playsinline aria-label="Your camera preview"></video></div>
+    <canvas id="wave" width="520" height="72" aria-hidden="true" hidden></canvas>
+    <div class="live" id="live" aria-live="off"></div>
+    <label for="tx">Transcript (edit if the recogniser got something wrong, then press Analyse)</label>
+    <textarea id="tx" style="min-height:120px" placeholder="Your spoken answer appears here. You can also type or paste an answer."></textarea>
+    <div class="row"><button class="btn pri" id="analyse" type="button">Analyse answer</button><span class="muted" id="busy" aria-live="polite"></span></div>
+  </div>
+
+  <div class="card" id="resultCard" hidden>
+    <div class="row" style="margin-top:0"><h2 style="margin:0">Feedback</h2><span class="pill" id="rVerdict"></span><span class="muted" id="rPct"></span></div>
+    <div class="dims" id="rDims"></div>
+    <div class="row" id="rChips" style="margin-top:.3rem"></div>
+    <h3>What to improve</h3><ul class="tips" id="rTips"></ul>
+    <h3>What worked</h3><ul class="tips good" id="rGood"></ul>
+    <h3>Key points in a strong answer</h3><div id="rKw"></div>
+    <details><summary>Show a model answer (spoken, 60–90 s)</summary><div class="model" id="rModel"></div><div class="row"><a id="rLink" class="btn sm" href="#" target="_blank" rel="noopener">Open in guide ↗</a></div></details>
+  </div>
+
+  <div class="card" id="fuCard" hidden>
+    <h2>Interviewer follow-up</h2>
+    <p id="fuQ" style="font-size:16px;font-weight:600"></p>
+    <p class="muted" id="fuProbe"></p>
+    <div class="row"><button class="btn" id="fuRec" type="button">🎤 Answer follow-up</button><span class="muted" id="fuState"></span></div>
+  </div>
+
+  <div class="actions no-print">
+    <button class="btn pri" id="next" type="button" disabled>Next question →</button>
+    <button class="btn" id="finish" type="button">Finish &amp; see report</button>
+  </div>
+</section>
+
+<!-- ============ REPORT ============ -->
+<section id="report" hidden>
+  <div class="card">
+    <div class="hero">
+      <div class="ring" id="ring"><span id="ringTxt">0%</span></div>
+      <div style="flex:1;min-width:220px">
+        <h2 id="repTitle" style="margin-bottom:.2rem">Interview report</h2>
+        <div><span class="pill" id="repVerdict"></span><span class="pill" id="repCount"></span><span class="pill" id="repDelta" hidden></span></div>
+        <p class="muted" style="margin-top:.4rem">This is a <b>practice signal</b> from transcript heuristics (structure, coverage, risk awareness, evidence, pacing). It is not a hiring decision, and it does not judge your accent or appearance.</p>
+      </div>
+    </div>
+    <h3>Scores by competency (0–3)</h3><div class="dims" id="repDims"></div>
+    <div class="row"><div style="flex:1;min-width:220px"><h3>Strengths</h3><ul class="tips good" id="repStr"></ul></div><div style="flex:1;min-width:220px"><h3>Work on</h3><ul class="tips" id="repWeak"></ul></div></div>
+  </div>
+
+  <div class="card trend" id="trendCard" hidden><h2>Your progress</h2><p class="muted" id="trendNote"></p><div id="trendBox"></div></div>
+
+  <div class="card" id="vidCard" hidden><h2>On-camera review</h2><div id="vidBox"></div></div>
+
+  <div class="card" id="drillCard" hidden><h2>Added to your daily drill</h2><p id="drillMsg"></p><a class="btn sm" href="drill.html?mode=weak">Open my weak list</a></div>
+
+  <div class="card"><h2>Skill gaps against the JD</h2><p class="muted" style="margin-bottom:.4rem">Weak = answers on this skill scored under 55%. Untested = the JD asks for it but no question touched it. Run another format to cover more.</p><div class="tscroll"><table><thead><tr><th>Skill</th><th>Area</th><th>Questions</th><th>Score</th><th>Status</th></tr></thead><tbody id="gapRows"></tbody></table></div></div>
+
+  <div class="card"><h2>Answer by answer</h2><div id="qrows"></div></div>
+
+  <div class="card"><h2>7-day study plan</h2><p class="muted" style="margin-bottom:.4rem">Built from your weakest and untested JD skills. Each question links to the guide, where the spoken answer lives.</p><div id="plan"></div></div>
+
+  <div class="actions no-print">
+    <button class="btn pri" id="again" type="button">Run another interview</button>
+    <button class="btn" id="copyRep" type="button">Copy report</button>
+    <button class="btn" id="copyAI" type="button">Copy AI-review prompt</button>
+    <button class="btn" id="dlJson" type="button">Download JSON</button>
+    <button class="btn" id="printRep" type="button">Print</button>
+  </div>
+  <p class="muted no-print" id="copyMsg" aria-live="polite"></p>
+</section>
+</main>
+
+<script src="mock_data.js"></script>
+<script src="mock_scenarios.js"></script>
+<script src="progress.js"></script>
+<script src="mock_engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.MockEngine, INDEX = window.MOCK_INDEX, skills = E.compileVocab(window.MOCK_VOCAB);
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function guideKey(gi) { return INDEX.g[gi][2]; }
+
+  // ---------- theme ----------
+  function setDark(on) { document.body.classList.toggle('dark', on); $('dm').textContent = on ? '☀ Light' : '☾ Dark'; }
+  var dk = false; try { dk = localStorage.getItem('ekn-dark') === '1'; } catch (e) {} setDark(dk);
+  $('dm').onclick = function () { var on = !document.body.classList.contains('dark'); setDark(on); try { localStorage.setItem('ekn-dark', on ? '1' : '0'); } catch (e) {} };
+
+  // ---------- setup ----------
+  var SAMPLE = 'Senior Platform Engineer — Cloud Infrastructure\n\nWe are looking for a Senior Platform Engineer (7+ years) to run our Kubernetes-based internal platform on AWS.\n\nResponsibilities:\n- Operate production EKS clusters, Helm charts and ingress; improve reliability and on-call.\n- Build infrastructure as code with Terraform and automate with Python.\n- Own CI/CD pipelines (GitHub Actions), observability with Prometheus and Grafana, and incident response.\n- Drive security best practices: IAM, secrets management, network policies.\n\nNice to have: Ansible, Linux performance tuning, cost optimisation, SRE practices such as SLOs and error budgets.';
+  var active = {};
+  var fmtSel = $('fmt'); Object.keys(E.FORMATS).forEach(function (k) { var o = el('option', '', E.FORMATS[k].label); o.value = k; fmtSel.appendChild(o); }); fmtSel.value = 'screen';
+  var prefs = store('ih_mock_prefs') || {};
+  ['fmt', 'lang'].forEach(function (k) { if (prefs[k]) $(k).value = prefs[k]; });
+  ['optAsk', 'optSave', 'optWhisper', 'optVideo', 'optDrill'].forEach(function (k) { if (prefs[k] != null) $(k).checked = !!prefs[k]; });
+  function savePrefs() { store('ih_mock_prefs', { fmt: $('fmt').value, lang: $('lang').value, optAsk: $('optAsk').checked, optSave: $('optSave').checked, optWhisper: $('optWhisper').checked, optVideo: $('optVideo').checked, optDrill: $('optDrill').checked }); }
+  ['fmt', 'lang', 'optAsk', 'optSave', 'optWhisper', 'optVideo', 'optDrill'].forEach(function (k) { $(k).addEventListener('change', savePrefs); });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  (function () { var n = $('sttNote'), msg = [];
+    if (!canRec) msg.push('This browser cannot record audio, so you will type or paste your answers.');
+    else if (!SR) msg.push('This browser has no built-in speech recognition (Firefox, for example). Audio is still recorded; tick the Whisper option, or type your answer after speaking.');
+    if (msg.length) { n.textContent = msg.join(' '); n.hidden = false; } })();
+
+  function analyzeJD() {
+    var jd = $('jd').value, m = E.skillMentions(jd, skills), keep = active; active = {};
+    m.forEach(function (n, i) { if (n) active[i] = { r: 0, j: n, on: keep[i] ? keep[i].on : true }; });
+    renderChips(); var n = Object.keys(active).length;
+    $('jdinfo').textContent = jd.trim() ? (n ? n + ' skills detected · level: ' + E.seniority(jd) : 'No known skills detected. You can still start: questions will be a general mix.') : '';
+  }
+  function renderChips() {
+    var box = $('chips'); box.textContent = ''; var ids = Object.keys(active).map(Number); $('skillBox').hidden = !ids.length;
+    var by = {}; ids.forEach(function (i) { (by[skills[i].cat] = by[skills[i].cat] || []).push(i); });
+    Object.keys(by).sort().forEach(function (cat) {
+      box.appendChild(el('div', 'cat', cat)); var w = el('div', 'chips');
+      by[cat].sort(function (a, b) { return active[b].j - active[a].j; }).forEach(function (i) {
+        var c = el('button', 'chip' + (active[i].on ? ' on' : ''), skills[i].label); c.type = 'button'; c.setAttribute('aria-pressed', active[i].on);
+        c.onclick = function () { active[i].on = !active[i].on; renderChips(); }; w.appendChild(c);
+      }); box.appendChild(w);
+    });
+  }
+  var jt; $('jd').addEventListener('input', function () { clearTimeout(jt); jt = setTimeout(analyzeJD, 250); });
+  $('sample').onclick = function () { $('jd').value = SAMPLE; analyzeJD(); };
+  $('clearjd').onclick = function () { $('jd').value = ''; analyzeJD(); };
+
+  // ---------- microphone test ----------
+  $('micTest').onclick = function () {
+    if (!canRec) { $('micMsg').textContent = 'Recording is not supported in this browser. You can type your answers.'; return; }
+    $('micMsg').textContent = 'Asking for microphone access…';
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); $('micMsg').textContent = '✓ Microphone works.'; })
+      .catch(function () { $('micMsg').textContent = 'Microphone blocked or missing. Allow it in the browser address bar, or type your answers instead.'; });
+  };
+
+  $('camTest').onclick = function () {
+    if (!canRec) { $('micMsg').textContent = 'Recording is not supported in this browser.'; return; }
+    $('micMsg').textContent = 'Asking for camera and microphone access…';
+    navigator.mediaDevices.getUserMedia({ audio: true, video: true }).then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); $('micMsg').textContent = '✓ Camera and microphone work.'; })
+      .catch(function () { $('micMsg').textContent = 'Camera blocked or missing. You can still practise with audio only.'; });
+  };
+
+  // ---------- storage: history + optional recordings ----------
+  function loadHist() { return store('ih_mock_hist') || []; }
+  function saveHist(h) { store('ih_mock_hist', h.slice(0, 10)); }
+  var DB = null;
+  function openDB() { return new Promise(function (res) { if (DB) return res(DB); try { var r = indexedDB.open('ih_mock', 1); r.onupgradeneeded = function () { r.result.createObjectStore('rec'); }; r.onsuccess = function () { DB = r.result; res(DB); }; r.onerror = function () { res(null); }; } catch (e) { res(null); } }); }
+  function putRec(key, blob) { return openDB().then(function (db) { if (!db) return; return new Promise(function (res) { var tx = db.transaction('rec', 'readwrite'); tx.objectStore('rec').put(blob, key); tx.oncomplete = res; tx.onerror = res; }); }); }
+  function getRec(key) { return openDB().then(function (db) { if (!db) return null; return new Promise(function (res) { var q = db.transaction('rec').objectStore('rec').get(key); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; }); }); }
+  function clearRecs() { return openDB().then(function (db) { if (!db) return; return new Promise(function (res) { var tx = db.transaction('rec', 'readwrite'); tx.objectStore('rec').clear(); tx.oncomplete = res; tx.onerror = res; }); }); }
+  function svgEl(n, a) { var e = document.createElementNS('http://www.w3.org/2000/svg', n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  var DIMCOL = ['#0F7A59', '#2F6FB5', '#D08A1F', '#8B5CC6', '#C0453F'], DIMNAME = ['Structure', 'Depth', 'Trade-offs', 'Evidence', 'Delivery'];
+  function drawTrend(box, tr, showDims) {
+    box.textContent = ''; var pts = tr.points; if (!pts.length) return;
+    var W = 560, H = 170, L = 30, R2 = 12, T = 12, B = 26, n = pts.length, iw = W - L - R2, ih = H - T - B;
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Practice score across ' + n + ' sessions: ' + pts.map(function (p) { return p.score + '%'; }).join(', ') });
+    function X(i) { return L + (n === 1 ? iw / 2 : i * iw / (n - 1)); } function Y(v) { return T + ih - v / 100 * ih; }
+    [0, 50, 100].forEach(function (g) { svg.appendChild(svgEl('line', { x1: L, x2: W - R2, y1: Y(g), y2: Y(g), stroke: 'currentColor', 'stroke-opacity': '.15' })); var t = svgEl('text', { x: L - 5, y: Y(g) + 4, 'text-anchor': 'end', 'font-size': '10', fill: 'currentColor', 'fill-opacity': '.6' }); t.textContent = g; svg.appendChild(t); });
+    svg.appendChild(svgEl('line', { x1: L, x2: W - R2, y1: Y(60), y2: Y(60), stroke: '#0F7A59', 'stroke-opacity': '.45', 'stroke-dasharray': '4 4' }));
+    if (showDims) for (var d = 0; d < 5; d++) { var k = E.DIM_KEYS[d], dp = pts.map(function (p, i) { return p.dims ? [X(i), Y(p.dims[k] / 3 * 100)] : null; }).filter(Boolean); if (dp.length > 1) svg.appendChild(svgEl('polyline', { points: dp.map(function (q) { return q.join(','); }).join(' '), fill: 'none', stroke: DIMCOL[d], 'stroke-width': '1.4', 'stroke-opacity': '.7' })); }
+    if (n > 1) svg.appendChild(svgEl('polyline', { points: pts.map(function (p, i) { return X(i) + ',' + Y(p.score); }).join(' '), fill: 'none', stroke: '#0F7A59', 'stroke-width': '3', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    pts.forEach(function (p, i) { var c = svgEl('circle', { cx: X(i), cy: Y(p.score), r: i === n - 1 ? 5 : 3.5, fill: '#0F7A59' }); var tt = svgEl('title', {}); tt.textContent = new Date(p.t).toLocaleDateString() + ': ' + p.score + '%'; c.appendChild(tt); svg.appendChild(c); if (i === n - 1 || n <= 6) { var tx = svgEl('text', { x: X(i), y: Y(p.score) - 9, 'text-anchor': 'middle', 'font-size': '11', 'font-weight': '700', fill: 'currentColor' }); tx.textContent = p.score + '%'; svg.appendChild(tx); } });
+    box.appendChild(svg);
+    if (showDims) { var lg = el('div', 'lg'); DIMNAME.forEach(function (nm, i) { var sp = el('span'); var sw = el('i'); sw.style.background = DIMCOL[i]; sp.appendChild(sw); sp.appendChild(document.createTextNode(nm + ' (0–3)')); lg.appendChild(sp); }); box.appendChild(lg); }
+  }
+  function trendText(tr) { if (tr.points.length < 2) return 'Complete a second session to see your trend. Scores are practice signals, so look at direction rather than single numbers.'; return tr.points.length + ' sessions · best ' + tr.best + '% · ' + (tr.change >= 0 ? 'up ' : 'down ') + Math.abs(tr.change) + ' points since your first.'; }
+  function persistSession() { if (!S) return; var h = loadHist(); for (var i = 0; i < h.length; i++) if (h[i].id === S.id) { h[i].session = strip(S); break; } saveHist(h); }
+  function renderHist() {
+    var h = loadHist(), box = $('hist'); box.textContent = ''; $('histCard').hidden = !h.length;
+    var tb = $('histTrend'); if (h.length >= 2) { var tr0 = E.trend(h, INDEX, skills); var cap = el('p', 'muted', trendText(tr0)); tb.textContent = ''; tb.appendChild(cap); var bx = el('div'); tb.appendChild(bx); drawTrend(bx, tr0, false); } else tb.textContent = '';
+    h.forEach(function (s, i) {
+      var r = el('div', 'hist'), l = el('div', '', ''); l.appendChild(el('b', '', s.title)); l.appendChild(el('div', 'muted', new Date(s.t).toLocaleString() + ' · ' + s.label + ' · ' + s.score + '%'));
+      var b = el('button', 'btn sm', 'Open report'); b.type = 'button'; b.onclick = function () { openSaved(i); }; r.appendChild(l); r.appendChild(b); box.appendChild(r);
+    });
+  }
+  $('clearHist').onclick = function () { if (!confirm('Delete all past sessions and saved recordings from this device?')) return; store('ih_mock_hist', []); clearRecs(); renderHist(); };
+
+  // ---------- speech out (interviewer) ----------
+  function sayQuestion(text) {
+    if (!$('optAsk').checked || !('speechSynthesis' in window)) return;
+    try {
+      var ss = window.speechSynthesis; ss.cancel(); var u = new SpeechSynthesisUtterance(text), v = ss.getVoices() || [], sv = store('ih_voice') || {}, pick = null;
+      if (sv.voice) pick = v.filter(function (x) { return x.voiceURI === sv.voice || x.name === sv.voice; })[0];
+      if (!pick) pick = v.filter(function (x) { return /^en[-_]IN/i.test(x.lang); })[0] || v.filter(function (x) { return /^en/i.test(x.lang); })[0];
+      if (pick) { u.voice = pick; u.lang = pick.lang; } u.rate = sv.rate ? +sv.rate : 1; u.pitch = sv.pitch ? +sv.pitch : 1; ss.speak(u);
+    } catch (e) {}
+  }
+
+  // ---------- state ----------
+  var S = null;   // current session
+  var tick = null;
+
+  function loadSpoken(gi) {
+    var key = guideKey(gi);
+    if (window.SPOKEN && window.SPOKEN[key]) return Promise.resolve();
+    return new Promise(function (res) { var s = document.createElement('script'); s.src = 'spoken/' + key + '.js'; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+  }
+  function modelFor(it) { if (it.model) return { a: it.model, f: [] }; var k = guideKey(it.gi), d = window.SPOKEN && window.SPOKEN[k] && window.SPOKEN[k][it.n]; return d || { a: '', f: [] }; }
+
+  $('start').onclick = function () {
+    var jd = $('jd').value; savePrefs();
+    $('startMsg').textContent = 'Building your interview…';
+    var plan = E.buildPlan(INDEX, skills, active, $('fmt').value, Math.floor(Math.random() * 1e9) + 1, { seniority: E.seniority(jd), scenarios: window.MOCK_SCENARIOS });
+    var gis = {}; plan.items.forEach(function (x) { if (!x.scn) gis[x.gi] = 1; });
+    Promise.all(Object.keys(gis).map(function (g) { return loadSpoken(+g); })).then(function () {
+      S = { id: String(Date.now()), t: Date.now(), title: E.jdTitle(jd), format: plan.format, label: plan.label, mins: plan.mins, perQ: plan.perQ, seniority: plan.seniority, items: plan.items.map(function (x) { return { qi: x.qi, kind: x.kind, gi: x.gi, n: x.n, q: x.q, skills: x.skills, terms: x.terms, model: x.model, scn: x.scn, transcript: '', durationSec: 0, analysis: null, followup: null }; }), skillsActive: JSON.parse(JSON.stringify(Object.keys(active).reduce(function (o, i) { if (active[i].on) o[i] = active[i]; return o; }, {}))), cur: 0, started: Date.now(), save: $('optSave').checked, video: $('optVideo').checked && canRec };
+      $('startMsg').textContent = ''; show('run'); showQuestion(0); clearInterval(tick); tick = setInterval(updElapsed, 1000);
+    });
+  };
+  function show(id) { ['setup', 'run', 'report'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function updElapsed() { if (S) $('elapsed').textContent = mmss((Date.now() - S.started) / 1000) + ' elapsed of ~' + S.mins + ' min'; }
+
+  // ---------- run: one question ----------
+  var kindLabel = { tech: 'Technical', scn: 'Scenario', beh: 'Behavioral' };
+  function cur() { return S.items[S.cur]; }
+  function showQuestion(i) {
+    S.cur = i; var it = cur(), n = S.items.length;
+    $('qcount').textContent = 'Question ' + (i + 1) + ' of ' + n; $('progbar').style.width = Math.round(i / n * 100) + '%';
+    $('qkind').textContent = it.scn ? 'Incident' : kindLabel[it.kind]; $('qguide').textContent = it.scn ? it.scn.title + ' · stage ' + it.scn.stage + ' of ' + it.scn.of : INDEX.g[it.gi][1]; $('qtext').textContent = it.q;
+    var si = $('scnIntro'); si.hidden = !(it.scn && it.scn.intro); si.textContent = it.scn && it.scn.intro ? 'Situation: ' + it.scn.intro : '';
+    $('tx').value = ''; $('live').textContent = ''; $('timer').textContent = '0:00'; $('timer').classList.remove('over'); $('level').style.width = '0';
+    $('resultCard').hidden = true; $('fuCard').hidden = true; $('next').disabled = true; $('busy').textContent = '';
+    $('next').textContent = i === n - 1 ? 'Finish & see report' : 'Next question →';
+    $('recState').textContent = 'Press the red button and answer as in a real interview.'; $('targetHint').textContent = it.kind === 'beh' ? '(60–120 s, STAR: situation, task, action, result)' : it.scn ? '(about 90–150 s: what you check, what you decide, how you verify)' : it.kind === 'scn' ? '(up to ~2.5 min: clarify, diagnose, act, verify)' : '(aim for 60–120 s: answer first, reasons, example)';
+    applyTypeMode(); sayQuestion(it.q); updElapsed();
+  }
+  $('askAgain').onclick = function () { sayQuestion(cur().q); };
+  function applyTypeMode() { var t = $('typeMode').checked || !canRec; $('recbar').hidden = t; $('live').hidden = t; if (!canRec) { $('typeMode').checked = true; $('typeMode').disabled = true; } }
+  $('typeMode').onchange = applyTypeMode;
+
+  // ---------- recording ----------
+  var R = null;
+  function pickMime() { var c = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']; for (var i = 0; i < c.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[i])) return c[i]; return ''; }
+  function pickVideoMime() { var c = ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']; for (var i = 0; i < c.length; i++) if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c[i])) return c[i]; return ''; }
+  function drawWave() { var c = $('wave'); if (!c || !R) return; var g = c.getContext('2d'), w = c.width, h = c.height, a = R.wave; g.clearRect(0, 0, w, h); g.fillStyle = '#0F7A59'; var n = Math.floor(w / 6), st = Math.max(0, a.length - n); for (var i = st; i < a.length; i++) { var bh = Math.max(3, Math.min(h, a[i] * h * 5)); g.fillRect((i - st) * 6, (h - bh) / 2, 4, bh); } }
+  function startRec(target) {   // target: 'main' | 'fu'
+    if (R) return Promise.resolve();
+    var wantVideo = !!(S && S.video) && target === 'main';
+    var getStream = function () { return navigator.mediaDevices.getUserMedia(wantVideo ? { audio: { echoCancellation: true, noiseSuppression: true }, video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' } } : { audio: { echoCancellation: true, noiseSuppression: true } }); };
+    return getStream().catch(function (e) { if (!wantVideo) throw e; wantVideo = false; $('recState').textContent = 'Camera unavailable. Recording audio only.'; return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }).then(function (stream) {
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      var hasV = stream.getVideoTracks().length > 0, mime = hasV ? pickVideoMime() : pickMime(), rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream), chunks = [];
+      R = { video: hasV, wave: [], target: target, stream: stream, rec: rec, chunks: chunks, mime: rec.mimeType || mime, t0: performance.now(), finals: '', interim: '', run: 0, pauses: 0, longest: 0, spoke: false, stopping: false };
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.start(1000);
+      try { var AC = window.AudioContext || window.webkitAudioContext; R.ctx = new AC(); var src = R.ctx.createMediaStreamSource(stream); R.an = R.ctx.createAnalyser(); R.an.fftSize = 1024; src.connect(R.an); R.buf = new Uint8Array(R.an.fftSize); } catch (e) { R.an = null; }
+      R.iv = setInterval(function () {
+        var secs = (performance.now() - R.t0) / 1000, lv = 0;
+        if (R.an) { R.an.getByteTimeDomainData(R.buf); var sum = 0; for (var i = 0; i < R.buf.length; i++) { var v = (R.buf[i] - 128) / 128; sum += v * v; } lv = Math.sqrt(sum / R.buf.length); }
+        $('level').style.width = Math.min(100, Math.round(lv * 400)) + '%'; if (target === 'main') { R.wave.push(lv); if (R.wave.length > 600) R.wave.shift(); drawWave(); }
+        if (R.an) { if (lv > 0.02) { R.spoke = true; if (R.run * 0.1 > R.longest) R.longest = R.run * 0.1; if (R.run * 0.1 >= 3) R.pauses++; R.run = 0; } else if (R.spoke) R.run++; }
+        if (target === 'main') { $('timer').textContent = mmss(secs); $('timer').classList.toggle('over', secs > 125); }
+      }, 100);
+      if (hasV && target === 'main') { var sv = $('selfview'); sv.srcObject = stream; var pp = sv.play(); if (pp && pp.catch) pp.catch(function () {}); $('camRow').hidden = false; }
+      if (target === 'main') $('wave').hidden = false;
+      if (SR) startSR();
+      return true;
+    });
+  }
+  function startSR() {
+    try {
+      var r = new SR(); r.continuous = true; r.interimResults = true; r.lang = $('lang').value; R.sr = r;
+      r.onresult = function (ev) { var fin = '', inter = ''; for (var i = ev.resultIndex; i < ev.results.length; i++) { var t = ev.results[i][0].transcript; if (ev.results[i].isFinal) fin += t + ' '; else inter += t; } if (!R) return; R.finals += fin; R.interim = inter; $('live').textContent = (R.finals + inter).slice(-220); };
+      r.onerror = function (e) { if (R && e && (e.error === 'not-allowed' || e.error === 'service-not-allowed')) { R.srBlocked = true; $('recState').textContent = 'Speech recognition is blocked. Audio is still recorded; type your answer after stopping or use Whisper.'; } };
+      r.onend = function () { if (R && !R.stopping && !R.srBlocked) { try { r.start(); } catch (e) {} } };
+      r.start();
+    } catch (e) { R.sr = null; }
+  }
+  function stopRec() {
+    return new Promise(function (resolve) {
+      if (!R) return resolve(null); var r = R; r.stopping = true; clearInterval(r.iv);
+      var dur = (performance.now() - r.t0) / 1000;
+      try { if (r.sr) r.sr.stop(); } catch (e) {}
+      r.rec.onstop = function () {
+        r.stream.getTracks().forEach(function (t) { t.stop(); }); try { r.ctx && r.ctx.close(); } catch (e) {}
+        var blob = new Blob(r.chunks, { type: r.mime || (r.video ? 'video/webm' : 'audio/webm') }); R = null; $('selfview').srcObject = null; $('camRow').hidden = true; $('wave').hidden = true;
+        resolve({ video: !!r.video, blob: blob, dur: dur, text: (r.finals + r.interim).replace(/\s+/g, ' ').trim(), pauses: r.an ? r.pauses : null, longest: r.longest, srBlocked: !!r.srBlocked, hadSR: !!r.sr });
+      };
+      try { if (r.rec.state !== 'inactive') r.rec.stop(); else r.rec.onstop(); } catch (e) { r.rec.onstop(); }
+    });
+  }
+
+  // ---------- Whisper (optional, experimental) ----------
+  var W = { pipe: null };
+  function whisper(blob, say) {
+    return Promise.resolve().then(function () {
+      if (W.pipe) return W.pipe;
+      say('Loading Whisper model (first time downloads ~40 MB)…');
+      return import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm').then(function (m) { return m.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', { progress_callback: function (p) { if (p && p.status === 'progress') say('Downloading model… ' + Math.round(p.progress || 0) + '%'); } }); }).then(function (p) { W.pipe = p; return p; });
+    }).then(function (pipe) {
+      say('Transcribing with Whisper…');
+      return blob.arrayBuffer().then(function (ab) { var AC = window.AudioContext || window.webkitAudioContext, ac = new AC({ sampleRate: 16000 }); return ac.decodeAudioData(ab).then(function (buf) { var d = buf.getChannelData(0); try { ac.close(); } catch (e) {} return pipe(d, { chunk_length_s: 30, stride_length_s: 5 }); }); });
+    }).then(function (out) { return (out && out.text || '').trim(); });
+  }
+
+  var pendingBlob = null, pendingMeta = null, fuMode = false;
+  $('recBtn').onclick = function () {
+    var b = $('recBtn');
+    if (!R) {
+      b.disabled = true; startRec('main').then(function () { b.disabled = false; b.classList.add('on'); b.textContent = '■'; b.setAttribute('aria-label', 'Stop recording'); $('recState').textContent = 'Recording… speak naturally. Press ■ when done.'; $('tx').value = ''; $('live').textContent = ''; })
+        .catch(function () { b.disabled = false; $('recState').textContent = 'Could not access the microphone. Allow it in the browser, or tick "Type instead of speaking".'; });
+    } else { finishRecording(false); }
+  };
+  function finishRecording(isFu) {
+    var b = $('recBtn'); b.classList.remove('on'); b.textContent = '●'; b.setAttribute('aria-label', 'Start recording'); $('recState').textContent = 'Processing…'; $('fuRec').textContent = '🎤 Answer follow-up';
+    return stopRec().then(function (r) {
+      if (!r) return; var it = cur(); $('level').style.width = '0';
+      var apply = function (text) {
+        if (isFu) { it.followup.transcript = text; it.followup.durationSec = r.dur; $('fuState').textContent = 'Recorded ' + mmss(r.dur) + '. Re-analysing with your follow-up included…'; doAnalyse(); return; }
+        it.durationSec = r.dur; it.silences = { longPauses: r.pauses, longest: r.longest }; pendingBlob = r.blob; it.hasAudio = true; it.hasVideo = !!r.video; it.blob = r.blob; $('tx').value = text;
+        $('recState').textContent = text ? 'Recorded ' + mmss(r.dur) + '. Review the transcript, then press Analyse.' : (r.hadSR ? 'No speech was recognised. Type your answer below, or try again closer to the mic.' : 'Recorded ' + mmss(r.dur) + ', but this browser cannot transcribe. Type what you said below, or enable Whisper.');
+        if (text) doAnalyse();
+      };
+      if ($('optWhisper').checked) { $('busy').textContent = 'Preparing Whisper…'; whisper(r.blob, function (m) { $('busy').textContent = m; }).then(function (t) { $('busy').textContent = ''; apply(t || r.text); }).catch(function () { $('busy').textContent = 'Whisper unavailable (offline or blocked). Using the browser transcript.'; apply(r.text); }); }
+      else apply(r.text);
+    });
+  }
+  window.addEventListener('keydown', function (e) { if (e.code === 'Space' && !/input|textarea|select|button/i.test(e.target.tagName) && !$('run').hidden && !$('recbar').hidden) { e.preventDefault(); $('recBtn').click(); } });
+
+  // ---------- analyse ----------
+  $('analyse').onclick = function () { var it = cur(); it.transcript = $('tx').value.trim(); if (!it.durationSec && !$('typeMode').checked) it.durationSec = 0; doAnalyse(); };
+  function fullText(it) { return (it.transcript + (it.followup && it.followup.transcript ? ' ' + it.followup.transcript : '')).trim(); }
+  function doAnalyse() {
+    var it = cur(); it.transcript = $('tx').value.trim() || it.transcript;
+    var md = modelFor(it), dur = (it.durationSec || 0) + (it.followup && it.followup.durationSec || 0);
+    it.analysis = E.analyze({ transcript: fullText(it), durationSec: it.durationSec ? dur : 0, kind: it.kind, model: md.a, terms: it.terms, skills: skills, longPauses: it.silences ? it.silences.longPauses : null, longestPause: it.silences ? it.silences.longest : 0 });
+    renderResult(it, md); $('next').disabled = false; $('recState').textContent = it.durationSec ? 'Answer analysed.' : 'Answer analysed (typed).';
+    if (!it.followup) { var f = it.scn ? 'Your first mitigation did not help. What do you try next, and at what point do you escalate and to whom?' : (md.f && md.f.length) ? md.f[Math.floor(Math.random() * md.f.length)] : null; var miss = it.analysis.missed[0]; it.followup = { q: f || ('Walk me through how you would apply this in production.'), probe: miss && it.kind !== 'beh' ? 'The interviewer noticed you did not mention "' + miss + '". Be ready to explain where it fits.' : '', transcript: '', durationSec: 0 }; }
+    renderFollowup(it);
+  }
+  function dimBar(name, v, max) { var r = el('div', 'dim'), b = el('div', 'bar' + (v / max < 0.4 ? ' low' : v / max < 0.7 ? ' mid' : '')), i = el('i'); i.style.width = Math.round(v / max * 100) + '%'; b.appendChild(i); r.appendChild(el('span', '', name)); r.appendChild(b); r.appendChild(el('b', '', String(v))); return r; }
+  function renderResult(it, md) {
+    var a = it.analysis, m = a.metrics, box = $('rDims'); box.textContent = ''; var names = E.DIMS[it.kind === 'beh' ? 'beh' : 'tech'];
+    E.DIM_KEYS.forEach(function (k, i) { box.appendChild(dimBar(names[i], a.scores[k], 3)); });
+    var v = $('rVerdict'); v.textContent = a.verdict; v.className = 'pill ' + (a.pct >= 75 ? 'strong' : a.pct >= 60 ? 'ok-s' : a.pct >= 45 ? 'borderline' : 'needs'); $('rPct').textContent = a.pct + '% practice signal';
+    var c = $('rChips'); c.textContent = ''; [m.words + ' words', m.durationSec ? mmss(m.durationSec) + ' long' : null, m.wpm ? m.wpm + ' words/min' : null, m.fillerTotal + ' fillers' + (m.fillerTotal ? ' (' + m.fillerPer100 + '/100 words)' : ''), m.longPauses != null ? m.longPauses + ' long pauses' : null].forEach(function (t) { if (t) c.appendChild(el('span', 'pill', t)); });
+    var t = $('rTips'); t.textContent = ''; a.tips.forEach(function (x) { t.appendChild(el('li', '', x)); }); if (!a.tips.length) t.appendChild(el('li', '', 'Nothing major. Try a tougher format next.'));
+    var g = $('rGood'); g.textContent = ''; a.good.forEach(function (x) { g.appendChild(el('li', '', x)); }); if (!a.good.length) g.appendChild(el('li', '', '—'));
+    var k = $('rKw'); k.textContent = ''; if (it.kind === 'beh') k.appendChild(el('span', 'muted', 'STAR: ' + ['S', 'T', 'A', 'R'].map(function (x) { return x + (a.metrics.star[x] ? ' ✓' : ' ✗'); }).join('   '))); else { a.covered.forEach(function (x) { k.appendChild(el('span', 'kw hit', '✓ ' + x)); }); a.missed.forEach(function (x) { k.appendChild(el('span', 'kw miss', '✗ ' + x)); }); if (!a.terms.length) k.appendChild(el('span', 'muted', 'No model answer available.')); else k.appendChild(el('div', 'muted', 'Paraphrasing is fine. Missing words are prompts to check, not errors.')); }
+    $('rModel').textContent = md.a || 'No model answer available for this question.'; $('rLink').href = INDEX.g[it.gi][0] + (it.scn ? '' : '#card-' + it.n); $('resultCard').hidden = false;
+    $('resultCard').scrollIntoView && $('resultCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function renderFollowup(it) { $('fuCard').hidden = false; $('fuQ').textContent = it.followup.q; $('fuProbe').textContent = it.followup.probe || ''; $('fuState').textContent = it.followup.transcript ? 'Follow-up answered and included in the score.' : ''; $('fuRec').hidden = !canRec || $('typeMode').checked; }
+  $('fuRec').onclick = function () {
+    var b = $('fuRec');
+    if (!R) { b.disabled = true; startRec('fu').then(function () { b.disabled = false; b.textContent = '■ Stop follow-up'; $('fuState').textContent = 'Recording the follow-up…'; }).catch(function () { b.disabled = false; $('fuState').textContent = 'Microphone unavailable.'; }); }
+    else finishRecording(true);
+  };
+  $('next').onclick = function () {
+    var it = cur(); if (!it.analysis && $('tx').value.trim()) { it.transcript = $('tx').value.trim(); doAnalyse(); }
+    if (R) { stopRec(); }
+    if (S.cur === S.items.length - 1) return finishInterview(); showQuestion(S.cur + 1);
+  };
+  $('skip').onclick = function () { if (R) stopRec(); var it = cur(); it.skipped = true; if (S.cur === S.items.length - 1) return finishInterview(); showQuestion(S.cur + 1); };
+  $('finish').onclick = function () { if (R) stopRec(); var it = cur(); if (!it.analysis && $('tx').value.trim()) { it.transcript = $('tx').value.trim(); doAnalyse(); } finishInterview(); };
+
+  // ---------- report ----------
+  var summary = null, lastSavedIdx = -1;
+  function finishInterview() {
+    clearInterval(tick); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    var answered = S.items.filter(function (x) { return x.analysis; });
+    if (!answered.length) { if (!confirm('You have not answered any question yet. Leave without a report?')) return; S = null; show('setup'); return; }
+    S.items.forEach(function (x) { if (!x.analysis) x.skipped = true; });
+    summary = E.summarize(S, INDEX, skills);
+    // history (without audio)
+    var h = loadHist(), prev = h.filter(function (x) { return x.format === S.format; })[0];
+    var rec = { t: S.t, id: S.id, title: S.title, label: S.label, format: S.format, score: summary.pct, session: strip(S) };
+    h.unshift(rec); saveHist(h); S.delta = prev ? summary.pct - prev.score : null;
+    if (S.save) { S.items.forEach(function (x, i) { if (x.blob) putRec(S.id + '-' + i, x.blob); }); }
+    S.drillAdded = 0;
+    if ($('optDrill').checked && window.IHP && IHP.markWeakFromMock) S.items.forEach(function (x) { if (x.analysis && x.analysis.pct < 55 && !x.scn) { try { IHP.markWeakFromMock(guideKey(x.gi), x.n); S.drillAdded++; } catch (e) {} } });
+    h[0].session = strip(S); saveHist(h);
+    renderReport(S, summary); renderHist(); show('report');
+  }
+  function strip(s) { var c = JSON.parse(JSON.stringify(s, function (k, v) { return k === 'blob' ? undefined : v; })); return c; }
+  function openSaved(i) { var rec = loadHist()[i]; if (!rec) return; S = rec.session; S.save = false; summary = E.summarize(S, INDEX, skills); S.delta = null; S.saved = true; renderReport(S, summary); show('report'); }
+  function pillFor(st) { return el('span', 'pill ' + (st === 'strong' ? 'strong' : st === 'ok' ? 'ok-s' : st === 'weak' ? 'weak' : 'untested'), st === 'ok' ? 'OK' : st[0].toUpperCase() + st.slice(1)); }
+  function renderReport(s, sm) {
+    $('repTitle').textContent = s.title; $('ringTxt').textContent = sm.pct + '%';
+    $('ring').style.background = 'conic-gradient(' + (sm.pct >= 75 ? '#0F7A59' : sm.pct >= 60 ? '#5BAE8A' : sm.pct >= 45 ? '#D08A1F' : '#C0453F') + ' ' + sm.pct * 3.6 + 'deg, var(--border) 0)';
+    var v = $('repVerdict'); v.textContent = sm.verdict; v.className = 'pill ' + (sm.pct >= 75 ? 'strong' : sm.pct >= 60 ? 'ok-s' : sm.pct >= 45 ? 'borderline' : 'needs');
+    $('repCount').textContent = sm.answered + ' of ' + sm.total + ' answered · ' + s.label;
+    var dc = $('drillCard'); dc.hidden = !(s.drillAdded > 0); if (s.drillAdded > 0) $('drillMsg').textContent = s.drillAdded + ' question' + (s.drillAdded === 1 ? '' : 's') + ' you scored under 55% on ' + (s.drillAdded === 1 ? 'is' : 'are') + ' now in your weak list. They come back in the daily drill until you rate them as known.';
+    var trc = $('trendCard'), htr = loadHist(), trr = E.trend(htr, INDEX, skills); trc.hidden = htr.length < 1; if (htr.length) { $('trendNote').textContent = trendText(trr); drawTrend($('trendBox'), trr, true); }
+    if (window.IHMotion && !IHMotion.reduced() && IHMotion.countUp && !s.saved) { try { IHMotion.countUp($('ringTxt'), sm.pct, 900, function (v) { return Math.round(v) + '%'; }); } catch (e) {} }
+    renderVidReview(s);
+    var d = $('repDelta'); if (s.delta != null) { d.hidden = false; d.textContent = (s.delta >= 0 ? '▲ +' : '▼ ') + s.delta + ' vs your last ' + s.format + ' session'; } else d.hidden = true;
+    var dm = $('repDims'); dm.textContent = ''; var names = E.DIMS.tech; E.DIM_KEYS.forEach(function (k, i) { dm.appendChild(dimBar(names[i], sm.dims[k], 3)); });
+    var ul = $('repStr'); ul.textContent = ''; sm.strengths.forEach(function (x) { ul.appendChild(el('li', '', x)); }); if (!sm.strengths.length) ul.appendChild(el('li', '', 'No standout strength yet. Keep practising.'));
+    var wl = $('repWeak'); wl.textContent = ''; sm.weaknesses.forEach(function (x) { wl.appendChild(el('li', '', x)); }); if (sm.worst) wl.appendChild(el('li', '', 'Weakest answer: "' + sm.worst.q + '" (' + sm.worst.pct + '%).')); if (!sm.weaknesses.length && !sm.worst) wl.appendChild(el('li', '', '—'));
+    var gr = $('gapRows'); gr.textContent = ''; sm.bySkill.forEach(function (x) { var tr = el('tr'); tr.appendChild(el('td', '', x.label)); tr.appendChild(el('td', 'muted', x.cat)); tr.appendChild(el('td', '', String(x.n))); tr.appendChild(el('td', '', x.pct == null ? '—' : x.pct + '%')); var td = el('td'); td.appendChild(pillFor(x.status)); tr.appendChild(td); gr.appendChild(tr); });
+    if (!sm.bySkill.length) { var tr0 = el('tr'), td0 = el('td', 'muted', 'No JD skills were selected, so there is no skill-level breakdown. Paste a JD next time for gap analysis.'); td0.colSpan = 5; tr0.appendChild(td0); gr.appendChild(tr0); }
+    var qr = $('qrows'); qr.textContent = '';
+    s.items.forEach(function (x, i) {
+      var det = el('details'), sm2 = el('summary'); sm2.appendChild(el('span', 'pill ' + (x.analysis ? (x.analysis.pct >= 75 ? 'strong' : x.analysis.pct >= 60 ? 'ok-s' : x.analysis.pct >= 45 ? 'borderline' : 'needs') : 'untested'), x.analysis ? x.analysis.pct + '%' : 'skipped')); sm2.appendChild(el('span', '', (i + 1) + '. ' + x.q)); det.appendChild(sm2);
+      if (x.analysis) {
+        var a = x.analysis, m = a.metrics, chips = el('div', 'row'); [kindLabel[x.kind], m.words + ' words', m.durationSec ? mmss(m.durationSec) : null, m.wpm ? m.wpm + ' wpm' : null, m.fillerTotal + ' fillers'].forEach(function (t) { if (t) chips.appendChild(el('span', 'pill', t)); }); det.appendChild(chips);
+        det.appendChild(el('h3', '', 'Your transcript')); det.appendChild(el('div', 'tx', x.transcript || '(empty)'));
+        if (x.followup && x.followup.transcript) { det.appendChild(el('h3', '', 'Follow-up: ' + x.followup.q)); det.appendChild(el('div', 'tx', x.followup.transcript)); }
+        var tl = el('ul', 'tips'); a.tips.forEach(function (t) { tl.appendChild(el('li', '', t)); }); det.appendChild(el('h3', '', 'To improve')); det.appendChild(tl);
+        if (x.kind !== 'beh' && a.missed.length) { var mk = el('div'); a.missed.forEach(function (t) { mk.appendChild(el('span', 'kw miss', '✗ ' + t)); }); det.appendChild(el('h3', '', 'Missed key points')); det.appendChild(mk); }
+        var holder = el('div'); if (!(x.hasAudio || x.hasVideo || x.blob)) det.appendChild(holder);
+        var mediaTag = x.hasVideo ? 'video' : 'audio', mediaEl = null;
+        function mkMedia(b) { var m = el(mediaTag, x.hasVideo ? 'vid' : ''); m.controls = true; m.playsInline = true; m.preload = 'metadata'; m.src = URL.createObjectURL(b); mediaEl = m; return m; }
+        if (x.blob) holder.appendChild(mkMedia(x.blob));
+        else if (s.saved || s.save) { var pb = el('button', 'btn sm', '▶ Load saved ' + (x.hasVideo ? 'video' : 'recording')); pb.type = 'button'; pb.onclick = function () { getRec(s.id + '-' + i).then(function (b) { if (!b) { pb.textContent = 'No saved recording'; return; } holder.textContent = ''; holder.insertBefore(mkMedia(b), holder.firstChild); }); }; holder.appendChild(pb); }
+        if (x.hasAudio || x.hasVideo || x.blob) {
+          x.notes = x.notes || []; var nl = el('ul', 'notes'), na = el('div', 'noteadd'), ni = el('input'), nb = el('button', 'btn sm', '＋ Note at current time');
+          ni.type = 'text'; ni.placeholder = 'e.g. rushed the trade-offs here'; ni.setAttribute('aria-label', 'Note text'); nb.type = 'button';
+          function drawNotes() { nl.textContent = ''; x.notes.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (n) { var li = el('li'), jb = el('button', '', mmss(n.t)); jb.type = 'button'; jb.title = 'Jump to this moment'; jb.onclick = function () { if (mediaEl) { mediaEl.currentTime = n.t; mediaEl.play && mediaEl.play().catch(function () {}); } }; li.appendChild(jb); li.appendChild(el('span', '', n.text)); nl.appendChild(li); }); }
+          nb.onclick = function () { var t = ni.value.trim(); if (!t) { ni.focus(); return; } x.notes.push({ t: mediaEl ? Math.floor(mediaEl.currentTime) : 0, text: t }); ni.value = ''; drawNotes(); persistSession(); renderVidReview(s); };
+          ni.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); nb.click(); } };
+          na.appendChild(ni); na.appendChild(nb); det.appendChild(holder); det.appendChild(na); det.appendChild(nl); drawNotes();
+          if (x.hasVideo) {
+            det.appendChild(el('h3', '', 'On-camera self-review')); var rv = el('div', 'rev'); x.review = x.review || {};
+            E.REVIEW.forEach(function (r) { var lb = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.checked = x.review[r[0]] === true; cb.onchange = function () { x.review[r[0]] = cb.checked; persistSession(); renderVidReview(s); }; lb.appendChild(cb); lb.appendChild(document.createTextNode(r[1])); rv.appendChild(lb); }); det.appendChild(rv);
+          }
+        }
+        var lk = el('a', 'btn sm', 'Study this question ↗'); lk.href = INDEX.g[x.gi][0] + (x.scn ? '' : '#card-' + x.n); lk.target = '_blank'; lk.rel = 'noopener'; det.appendChild(lk);
+      }
+      qr.appendChild(det);
+    });
+    var pl = $('plan'); pl.textContent = ''; sm.plan.forEach(function (d) {
+      var box = el('div', 'day'); box.appendChild(el('h3', '', 'Day ' + d.day + ': ' + d.focus)); box.appendChild(el('div', 'muted', d.why));
+      var ol = el('ul'); d.qs.forEach(function (q) { var li = el('li'), a = el('a', '', q.q); a.href = INDEX.g[q.gi][0] + '#card-' + q.n; a.target = '_blank'; a.rel = 'noopener'; li.appendChild(a); li.appendChild(el('span', 'muted', ' · ' + INDEX.g[q.gi][1] + (q.spoken ? ' · 🎙 spoken answer' : ''))); ol.appendChild(li); }); box.appendChild(ol); pl.appendChild(box);
+    });
+    if (!sm.plan.length) pl.appendChild(el('p', 'muted', 'Strong across the board. Try the 60-minute deep dive or the scenario round next.'));
+  }
+  function renderVidReview(s) {
+    var rs = E.reviewSummary(s.items), card = $('vidCard'), box = $('vidBox'); var any = s.items.some(function (x) { return x.hasVideo; });
+    card.hidden = !any; if (!any) return; box.textContent = '';
+    box.appendChild(el('p', 'muted', rs.rated ? 'Based on your own ticks for ' + rs.rated + ' answer' + (rs.rated === 1 ? '' : 's') + ' and ' + rs.notes + ' timestamped note' + (rs.notes === 1 ? '' : 's') + '. The tool does not analyse your face, body or surroundings: this checklist is yours.' : 'Open an answer below, play the video, tick the self-review checklist and add timestamped notes. Your ticks are summarised here. The tool does not analyse your face or body.'));
+    if (rs.rated) { var t = el('table'), tb = el('tbody'); E.REVIEW.forEach(function (r) { var c = rs.counts[r[0]], tr = el('tr'); tr.appendChild(el('td', '', r[1])); tr.appendChild(el('td', '', c.yes + ' yes · ' + c.no + ' no')); tb.appendChild(tr); }); t.appendChild(tb); var ts = el('div', 'tscroll'); ts.appendChild(t); box.appendChild(ts); if (rs.tips.length) { box.appendChild(el('h3', '', 'Try next time')); var ul = el('ul', 'tips'); rs.tips.forEach(function (x) { ul.appendChild(el('li', '', x)); }); box.appendChild(ul); } else box.appendChild(el('p', 'muted', 'No recurring on-camera issue in your ticks. Nice.')); }
+  }
+  function copy(text, msg) { var done = function () { $('copyMsg').textContent = msg; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); }); else { fallbackCopy(text); done(); } }
+  function fallbackCopy(t) { var ta = el('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); }
+  $('copyRep').onclick = function () { copy(E.reportText(S, summary), 'Report copied.'); };
+  $('copyAI').onclick = function () { copy(E.promptFor(S, summary), 'AI-review prompt copied. Paste it into Claude or another assistant. This shares your transcripts with that service.'); };
+  $('dlJson').onclick = function () { var b = new Blob([JSON.stringify({ session: strip(S), summary: summary }, null, 1)], { type: 'application/json' }), a = el('a'); a.href = URL.createObjectURL(b); a.download = 'mock-interview-' + new Date(S.t).toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); };
+  $('printRep').onclick = function () { window.print(); };
+  $('again').onclick = function () { S = null; show('setup'); renderHist(); };
+
+  renderHist(); analyzeJD();
+  window.__mock = { get S() { return S; }, get summary() { return summary; } };
+})();
+</script>
+<!--ih-scripts-->
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js"></script>
+</body>
+</html>

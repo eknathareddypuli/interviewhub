@@ -35,7 +35,7 @@ table { max-width: 100%; }
   .docs-block a, .dg-block a { display: inline-block; padding: 7px 0; }
   .mnav { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 10px 12px; background: var(--bg, #f4f4ee); border-bottom: 1px solid rgba(127,127,127,.2); scrollbar-width: none; }
   .mnav::-webkit-scrollbar { display: none; }
-  .mnav a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 99px; border: 1px solid #1D9E75; color: #0F6E56; font-weight: 600; font-size: 14px; text-decoration: none; background: #fff; white-space: nowrap; }
+  .mnav a { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 99px; border: 1px solid #0F7A59; color: #0F6E56; font-weight: 600; font-size: 14px; text-decoration: none; background: #fff; white-space: nowrap; }
   body.dark .mnav a { background: #16241f; color: #4dd4a8; border-color: #4dd4a8; }
   .back, .open { display: inline-flex; align-items: center; min-height: 40px; }
 }
@@ -45,3 +45,35 @@ table { max-width: 100%; }
 }
 /* fallback fonts for the older guides that reference these variables without defining them */
 :where(:root) { --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* ---- platform quality: keyboard focus, reduced motion, skip link ---- */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #0b6b4f;outline-offset:2px;border-radius:4px}
+body.dark :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#6fe0b5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---- contrast fixes for older guides (inline-styled headers) and links in running text ---- */
+body.dark header{background:#1a1d1f!important;border-bottom-color:#333!important}
+body.dark .portal-link{color:#6fe0b5!important;border-color:#3a4a44!important}
+footer a,.foot a,.credit a{text-decoration:underline}
+body.dark .badge.sec{color:#72243E!important}
+body.dark .stat-n.n-blue,body.dark .n-blue,body.dark #visN{color:#7ab8f5!important}
+body.dark .n-teal{color:#4dd4a8!important}body.dark .n-amber{color:#e8b25a!important}body.dark .n-red{color:#f08a8a!important}
+body.dark .logo-name em,body.dark .pill{color:#4dd4a8!important}
+body.dark .open-btn{color:#4dd4a8!important}
+body.dark .count-bar,body.dark #count-bar,body.dark #countBar{color:#8a9099!important}
+body.dark .stat-n{color:#7ab8f5}
+body.dark .stat:nth-child(1) .stat-n{color:#7ab8f5!important}
+body.dark .new-badge{color:#4dd4a8!important}
+body.dark a[href$="eknathalabs.com/"],body.dark footer a{color:#4dd4a8!important}
+
+/* ---- layout-shift guards for guides: reserve space for controls that scripts add after first paint ---- */
+html.ih-guide:not(.ih-hdr-ready) .lang-pick{margin-right:138px}  /* room for the PDF / Print buttons extras.js adds */
+html.ih-guide:not(.ih-top-ready) :is(.wrap,.container)::before{content:"";display:block;height:42px}
+@media(max-width:560px){
+    html.ih-guide:not(.ih-top-ready) :is(.wrap,.container)::before{height:82px}
+}
+@media(max-width:560px){}
+
+.lang-pick{font:inherit;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #d6d6cc;background:#fff;color:#444;cursor:pointer;max-width:110px}
+body.dark .lang-pick{background:#1a1d1f;color:#ddd;border-color:#2e3235}
+@media print{.lang-pick{display:none}}
