@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ih-guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +8,10 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .2s,color .2s;}
 body.dark{--bg:#161616;--text:#e4e4e0;--surface:#1f1f1f;--border:#2e2e2e;--border-h:#484848;--muted:#a0a0a0;--faint:#606060;--code-bg:#252525;}
-body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#999;--code-bg:#f8f7f3;}
+body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#6b6b6b;--code-bg:#f8f7f3;}
 header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:.75rem;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
-.hback{font-size:12px;font-weight:600;color:#1D9E75;text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid #E1F5EE;background:#E1F5EE;transition:all .14s;white-space:nowrap;}
-.hback:hover{background:#1D9E75;color:#fff;}
+.hback{font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid #E1F5EE;background:#E1F5EE;transition:all .14s;white-space:nowrap;}
+.hback:hover{background:#0F7A59;color:#fff;}
 header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120px;}
 .hspan{font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;}
 .dm-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:5px 9px;border-radius:7px;cursor:pointer;font-size:13px;transition:all .14s;}
@@ -19,22 +19,22 @@ header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120p
 .container{max-width:900px;margin:0 auto;padding:1.5rem;}
 .search-bar{position:relative;margin-bottom:1rem;}
 .search-bar input{width:100%;padding:10px 16px 10px 40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;outline:none;transition:border-color .15s;}
-.search-bar input:focus{border-color:#1D9E75;}
+.search-bar input:focus{border-color:#0F7A59;}
 .search-bar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.4;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;}
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
 .chip{padding:5px 13px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;user-select:none;}
-.chip:hover{border-color:#1D9E75;color:#0F6E56;}
-.chip.active{background:#1D9E75;color:#fff;border-color:#1D9E75;}
+.chip:hover{border-color:#0F7A59;color:#0F6E56;}
+.chip.active{background:#0F7A59;color:#fff;border-color:#0F7A59;}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.1rem;}
 .stat{background:var(--surface);border-radius:10px;padding:12px 14px;border:1px solid var(--border);}
-.stat-n{font-size:22px;font-weight:700;color:#1D9E75;}
+.stat-n{font-size:22px;font-weight:700;color:#0F7A59;}
 .stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
 .stat-n.red{color:#A32D2D;}
 .count-bar{font-size:12px;color:var(--faint);margin-bottom:8px;}
 .toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
 .fm-start-btn{padding:5px 13px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #E1F5EE;background:#E1F5EE;color:#0F6E56;transition:all .14s;}
-.fm-start-btn:hover{background:#1D9E75;color:#fff;border-color:#1D9E75;}
-.fm-bar{background:var(--surface);border:1.5px solid #1D9E75;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;display:none;}
+.fm-start-btn:hover{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-bar{background:var(--surface);border:1.5px solid #0F7A59;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;display:none;}
 .fm-bar.on{display:block;}
 .fm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;flex-wrap:wrap;gap:6px;}
 .fm-title{font-size:13px;font-weight:700;color:var(--text);}
@@ -43,15 +43,15 @@ header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120p
 .fm-q{font-size:14px;font-weight:600;color:var(--text);line-height:1.5;}
 .fm-ans{display:none;font-size:13px;color:var(--muted);line-height:1.65;max-height:300px;overflow-y:auto;padding:4px;}
 .fm-ans.on{display:block;}
-.fm-ans .cmd{background:var(--surface);border-radius:5px;padding:5px 9px;font-family:monospace;font-size:11px;color:var(--text);border-left:2px solid #1D9E75;margin:3px 0;white-space:pre-wrap;word-break:break-all;display:block;}
+.fm-ans .cmd{background:var(--surface);border-radius:5px;padding:5px 9px;font-family:monospace;font-size:11px;color:var(--text);border-left:2px solid #0F7A59;margin:3px 0;white-space:pre-wrap;word-break:break-all;display:block;}
 .fm-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:.6rem;}
 .fm-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;}
-.fm-btn:hover{border-color:#1D9E75;color:#1D9E75;}
-.fm-btn.reveal{background:#1D9E75;color:#fff;border-color:#1D9E75;}
+.fm-btn:hover{border-color:#0F7A59;color:#0F7A59;}
+.fm-btn.reveal{background:#0F7A59;color:#fff;border-color:#0F7A59;}
 .fm-btn.got{background:#EAF3DE;color:#27500A;border-color:#639922;}
 .fm-btn.miss{background:#FCEBEB;color:#791F1F;border-color:#E24B4A;}
 .fm-prog{height:4px;background:var(--border);border-radius:2px;margin-top:.7rem;overflow:hidden;}
-.fm-fill{height:100%;background:#1D9E75;border-radius:2px;transition:width .3s;}
+.fm-fill{height:100%;background:#0F7A59;border-radius:2px;transition:width .3s;}
 .q-list{display:flex;flex-direction:column;gap:8px;}
 .q-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .14s;}
 .q-card:hover{border-color:var(--border-h);}
@@ -79,7 +79,7 @@ header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120p
 .q-body p:last-child{margin-bottom:0;}
 .sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin:12px 0 5px;}
 .cmds{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
-.cmd{background:var(--code-bg);border-radius:6px;padding:6px 10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--text);border-left:2.5px solid #1D9E75;line-height:1.5;white-space:pre-wrap;word-break:break-all;}
+.cmd{background:var(--code-bg);border-radius:6px;padding:6px 10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--text);border-left:2.5px solid #0F7A59;line-height:1.5;white-space:pre-wrap;word-break:break-all;}
 .tip{background:#FAEEDA;border-radius:7px;padding:9px 13px;font-size:12px;color:#412402;border-left:2.5px solid #BA7517;margin-top:8px;line-height:1.6;}
 .warn{background:#FCEBEB;border-radius:7px;padding:9px 13px;font-size:12px;color:#501313;border-left:2.5px solid #E24B4A;margin-top:8px;line-height:1.6;}
 .good{background:#EAF3DE;border-radius:7px;padding:9px 13px;font-size:12px;color:#173404;border-left:2.5px solid #639922;margin-top:8px;line-height:1.6;}
@@ -101,7 +101,7 @@ body {
   --dm-text:       #e8eaec;
   --dm-muted:      #8a9099;
   --dm-cmd-bg:     #1e2123;
-  --dm-cmd-border: #1D9E75;
+  --dm-cmd-border: #0F7A59;
 }
 body.dark {
   background:  var(--dm-bg)      !important;
@@ -123,7 +123,7 @@ body.dark .cmds    { background: transparent; }
 /* filter chips */
 body.dark .chip    { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-muted); }
 body.dark .chip.active,
-body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #1D9E75; }
+body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #0F7A59; }
 
 /* search */
 body.dark .search-bar input,
@@ -142,13 +142,13 @@ body.dark .good    { background: #0d1f0d; color: #7aba5e; }
 body.dark .info    { background: #0d1226; color: #7aa8e0; }
 
 /* interview mode bar */
-body.dark .fm-bar  { background: var(--dm-surface); border-color: #1D9E75; }
+body.dark .fm-bar  { background: var(--dm-surface); border-color: #0F7A59; }
 body.dark .fm-q    { color: var(--dm-text); }
 body.dark .fm-score { color: var(--dm-muted); }
 body.dark .fm-reveal { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-text); }
 
 /* header / portal link */
-body.dark .portal-link { color: #1D9E75; }
+body.dark .portal-link { color: #0F7A59; }
 body.dark .q-num   { color: var(--dm-muted); }
 body.dark .chevron { color: var(--dm-muted); }
 body.dark .count-bar { color: var(--dm-muted); }
@@ -160,12 +160,12 @@ body.dark .sec     { color: var(--dm-muted); }
   padding: 4px 10px; font-size: 13px; cursor: pointer; color: inherit;
   transition: all .14s; flex-shrink: 0;
 }
-.dm-btn:hover { border-color: #1D9E75; }
+.dm-btn:hover { border-color: #0F7A59; }
 body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); color: var(--dm-text); }
 
 /* interview mode toggle */
 .fm-btn {
-  background: #1D9E75; color: #fff; border: none; border-radius: 8px;
+  background: #0F7A59; color: #fff; border: none; border-radius: 8px;
   padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
   transition: background .14s; flex-shrink: 0;
 }
@@ -175,7 +175,7 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 .fm-bar {
   display: none;
   background: #fff;
-  border: 2px solid #1D9E75;
+  border: 2px solid #0F7A59;
   border-radius: 12px;
   padding: 16px 18px;
   margin-bottom: 14px;
@@ -183,8 +183,8 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 }
 .fm-bar.open { display: block; }
 .fm-prog-wrap { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 12px; overflow: hidden; }
-.fm-prog      { height: 4px; background: #1D9E75; border-radius: 99px; transition: width .3s; }
-.fm-meta      { font-size: 11px; color: #888; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.fm-prog      { height: 4px; background: #0F7A59; border-radius: 99px; transition: width .3s; }
+.fm-meta      { font-size: 11px; color:#6b6b6b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .fm-q         { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; color: #1a1a1a; }
 .fm-answer    { display: none; margin-bottom: 14px; }
 .fm-answer.show { display: block; }
@@ -195,10 +195,10 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 .fm-got:hover { background: #d5ecb8; }
 .fm-miss      { padding: 7px 16px; background: #FCEBEB; color: #791F1F; border: 1px solid #f0b0b0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .fm-miss:hover { background: #f9d5d5; }
-.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color: #999; }
+.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color:#6b6b6b; }
 .fm-stop:hover { border-color: #999; color: #555; }
-.fm-score     { font-size: 12px; color: #888; font-weight: 600; }
-.fm-done      { font-size: 14px; font-weight: 700; color: #1D9E75; margin-bottom: 8px; }
+.fm-score     { font-size: 12px; color:#6b6b6b; font-weight: 600; }
+.fm-done      { font-size: 14px; font-weight: 700; color: #0F7A59; margin-bottom: 8px; }
 
 /* toolbar row (count + IM button) */
 .toolbar      { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -208,10 +208,21 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 <link rel="canonical" href="https://interviewhub.eknathalabs.com/observability_interview_guide.html">
 <link rel="stylesheet" href="print.css" media="print">
 <link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Observability &amp; Monitoring — InterviewHub"><meta property="og:description" content="80 production-grade Observability and Monitoring interview questions: metrics, logs and traces, Prometheus, PromQL, Grafana, Loki, OpenTelemetry, SLOs and burn-rate alerting. Free, offline-ready."><meta property="og:url" content="https://interviewhub.eknathalabs.com/observability_interview_guide.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Observability &amp; Monitoring — InterviewHub"><meta name="twitter:description" content="80 production-grade Observability and Monitoring interview questions: metrics, logs and traces, Prometheus, PromQL, Grafana, Loki, OpenTelemetry, SLOs and burn-rate alerting. Free, offline-ready."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Observability & Monitoring — InterviewHub","description":"80 production-grade Observability and Monitoring interview questions: metrics, logs and traces, Prometheus, PromQL, Grafana, Loki, OpenTelemetry, SLOs and burn-rate alerting. Free, offline-ready.","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html","numberOfItems":80,"inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"itemListElement":[{"@type":"ListItem","position":1,"name":"What is the difference between metrics, logs, and traces — the three pillars of observability?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-1"},{"@type":"ListItem","position":2,"name":"What are the four golden signals — how do you use them to monitor a production service?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-2"},{"@type":"ListItem","position":3,"name":"What is Prometheus — how does pull-based metrics collection work?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-3"},{"@type":"ListItem","position":4,"name":"How do you write effective PromQL queries — what are the key functions?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-4"},{"@type":"ListItem","position":5,"name":"What is a histogram vs summary in Prometheus — when do you use each?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-5"},{"@type":"ListItem","position":6,"name":"How does structured logging work — why is it better than plain text logs?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-6"},{"@type":"ListItem","position":7,"name":"How do you build a log aggregation pipeline — ELK vs Loki vs Cloud Logging?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-7"},{"@type":"ListItem","position":8,"name":"Log volume is exploding and costs are too high — how do you reduce it without losing signal?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-8"},{"@type":"ListItem","position":9,"name":"How does distributed tracing work — what is a trace, span, and context propagation?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-9"},{"@type":"ListItem","position":10,"name":"How do you implement OpenTelemetry in a production Kubernetes environment?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-10"},{"@type":"ListItem","position":11,"name":"What makes a good alert — what is alert fatigue and how do you fight it?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-11"},{"@type":"ListItem","position":12,"name":"How does Alertmanager work — routing, grouping, inhibition, and silences?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-12"},{"@type":"ListItem","position":13,"name":"What is an SLI, SLO, and SLA — how do you define and measure them?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-13"},{"@type":"ListItem","position":14,"name":"What is an error budget — how does it change how you run on-call?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-14"},{"@type":"ListItem","position":15,"name":"How do you implement SLO-based alerting — burn rate alerts vs threshold alerts?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-15"},{"@type":"ListItem","position":16,"name":"How do you design Grafana dashboards that are actually useful during incidents?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-16"},{"@type":"ListItem","position":17,"name":"What is the kube-prometheus-stack — what does it deploy?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-17"},{"@type":"ListItem","position":18,"name":"What is Grafana Loki — how does it differ from Elasticsearch?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-18"},{"@type":"ListItem","position":19,"name":"How do you monitor Kubernetes cluster health — what metrics and alerts matter most?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-19"},{"@type":"ListItem","position":20,"name":"How do you detect CPU throttling in Kubernetes — why is it invisible?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-20"},{"@type":"ListItem","position":21,"name":"How does GCP Managed Service for Prometheus differ from self-managed?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-21"},{"@type":"ListItem","position":22,"name":"How do you use Cloud Logging and Cloud Trace for full-stack observability?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-22"},{"@type":"ListItem","position":23,"name":"A production alert fires — walk through your structured incident response.","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-23"},{"@type":"ListItem","position":24,"name":"How do you write a blameless postmortem — what structure matters?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-24"},{"@type":"ListItem","position":25,"name":"What is an SLO dashboard — how do you visualise error budget in Grafana?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-25"},{"@type":"ListItem","position":26,"name":"How do you export custom application metrics from a Kubernetes pod to Prometheus?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-26"},{"@type":"ListItem","position":27,"name":"How do you set up PagerDuty routing from Alertmanager?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-27"},{"@type":"ListItem","position":28,"name":"What are Grafana template variables — how do you use them for multi-cluster dashboards?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-28"},{"@type":"ListItem","position":29,"name":"Distributed traces show high latency but you cannot find the cause — how do you debug?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-29"},{"@type":"ListItem","position":30,"name":"What is a runbook — how do you write one that actually helps at 3am?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-30"},{"@type":"ListItem","position":31,"name":"What are the Prometheus metric types: counter, gauge, histogram and summary?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-31"},{"@type":"ListItem","position":32,"name":"What is cardinality in metrics and how do you control it?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-32"},{"@type":"ListItem","position":33,"name":"How do recording rules and federation help scale Prometheus?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-33"},{"@type":"ListItem","position":34,"name":"What is the USE method and how does it differ from RED?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-34"},{"@type":"ListItem","position":35,"name":"How do you measure and alert on saturation, and why is it hard?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-35"},{"@type":"ListItem","position":36,"name":"How do you design log levels and what should be logged at each level?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-36"},{"@type":"ListItem","position":37,"name":"How do you handle sensitive data and compliance in logs?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-37"},{"@type":"ListItem","position":38,"name":"What is log sampling and when is it appropriate?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-38"},{"@type":"ListItem","position":39,"name":"How do you query logs effectively in Loki with LogQL or in Elasticsearch?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-39"},{"@type":"ListItem","position":40,"name":"What are the trade-offs between agent-based, sidecar and direct logging pipelines?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-40"},{"@type":"ListItem","position":41,"name":"What is trace sampling and how do head-based and tail-based sampling differ?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-41"},{"@type":"ListItem","position":42,"name":"What is context propagation and what breaks it?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-42"},{"@type":"ListItem","position":43,"name":"How do you use span attributes, events and links wisely?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-43"},{"@type":"ListItem","position":44,"name":"How do you read a trace waterfall to find a latency problem?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-44"},{"@type":"ListItem","position":45,"name":"How do you derive RED metrics from traces, and what are span metrics?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-45"},{"@type":"ListItem","position":46,"name":"What is multi-window multi-burn-rate alerting?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-46"},{"@type":"ListItem","position":47,"name":"How do you write alert annotations and runbook links that help on-call responders?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-47"},{"@type":"ListItem","position":48,"name":"How do you reduce alert noise with grouping, inhibition and deduplication?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-48"},{"@type":"ListItem","position":49,"name":"What is the difference between alerting on symptoms versus causes, and which should page?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-49"},{"@type":"ListItem","position":50,"name":"How do you test alerts and make sure they actually fire?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-50"},{"@type":"ListItem","position":51,"name":"How do you choose good SLIs for different types of services?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-51"},{"@type":"ListItem","position":52,"name":"How do you set an SLO target and negotiate it with product owners?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-52"},{"@type":"ListItem","position":53,"name":"How do you handle SLOs for dependencies and composite services?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-53"},{"@type":"ListItem","position":54,"name":"How do you report SLO status to leadership and use it in planning?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-54"},{"@type":"ListItem","position":55,"name":"What is the difference between SLA, SLO and SLI in practice, and what happens when an SLA is breached?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-55"},{"@type":"ListItem","position":56,"name":"How do you structure dashboards: overview, service and deep-dive levels?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-56"},{"@type":"ListItem","position":57,"name":"What are Grafana annotations and how do they help correlate changes with incidents?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-57"},{"@type":"ListItem","position":58,"name":"How do you avoid misleading visualisations such as averages, misaligned axes and missing data?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-58"},{"@type":"ListItem","position":59,"name":"How do you build dashboards-as-code and manage them with GitOps?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-59"},{"@type":"ListItem","position":60,"name":"How would you build a dashboard for a business-critical user journey, such as checkout?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-60"},{"@type":"ListItem","position":61,"name":"How do Thanos, Cortex and Mimir extend Prometheus for long-term storage and global views?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-61"},{"@type":"ListItem","position":62,"name":"What is the OpenTelemetry Collector and why use it?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-62"},{"@type":"ListItem","position":63,"name":"How do you choose between self-hosted open-source observability and a commercial SaaS platform?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-63"},{"@type":"ListItem","position":64,"name":"What is eBPF-based observability and what are its benefits and limits?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-64"},{"@type":"ListItem","position":65,"name":"How do synthetic monitoring and real user monitoring differ and when do you need each?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-65"},{"@type":"ListItem","position":66,"name":"How do you monitor Kubernetes control-plane health: API server, etcd and scheduler?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-66"},{"@type":"ListItem","position":67,"name":"How do you use kube-state-metrics and cAdvisor, and what is the difference?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-67"},{"@type":"ListItem","position":68,"name":"How do you find noisy neighbours and right-size workloads using metrics?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-68"},{"@type":"ListItem","position":69,"name":"How do you monitor pod restarts, OOM kills and evictions meaningfully?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-69"},{"@type":"ListItem","position":70,"name":"How do you set up multi-cluster monitoring and consistent labelling?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-70"},{"@type":"ListItem","position":71,"name":"How do you monitor serverless functions such as Lambda or Cloud Functions?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-71"},{"@type":"ListItem","position":72,"name":"How do you control observability costs in the cloud?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-72"},{"@type":"ListItem","position":73,"name":"How do you build a cross-account or cross-project logging and monitoring architecture?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-73"},{"@type":"ListItem","position":74,"name":"How do you use cloud-native tracing and profiling such as X-Ray, Cloud Trace and Cloud Profiler?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-74"},{"@type":"ListItem","position":75,"name":"How do you run an incident bridge: roles, communication and decision-making?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-75"},{"@type":"ListItem","position":76,"name":"How do you quickly determine the blast radius and customer impact of an incident?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-76"},{"@type":"ListItem","position":77,"name":"What makes a postmortem action item effective, and how do you track them?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-77"},{"@type":"ListItem","position":78,"name":"How do you handle alert storms during a major outage?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-78"},{"@type":"ListItem","position":79,"name":"How do you measure on-call health and reduce burnout?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-79"},{"@type":"ListItem","position":80,"name":"How do you write an incident timeline and perform root cause analysis without blaming people?","url":"https://interviewhub.eknathalabs.com/observability_interview_guide.html#card-80"}]}</script>
+<!--/ih-head-->
 </head>
 <body>
-<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#1D9E75;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">Observability & Monitoring — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">80 questions</span><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
-<div class="container">
+<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">Observability & Monitoring — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">80 questions</span><!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
+<div class="container" role="main">
   <div class="search-bar">
     <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L14 14"/></svg>
     <input type="text" id="search" placeholder="Search questions and answers…" oninput="filterQs()">
@@ -506,14 +517,21 @@ function fmDone() {
 }
 
 </script>
-<script src="spoken/observability.js"></script>
-<script src="spoken.js"></script>
-<script src="docs/observability.js"></script>
-<script src="docs.js"></script>
-<script src="diagrams/observability.js"></script>
-<script src="diagrams.js"></script>
-<script src="deeplink.js"></script>
-<script src="extras.js"></script>
-<script src="i18n.js"></script>
+<script src="spoken/observability.js" defer></script>
+<script src="spoken.js" defer></script>
+<script src="docs/observability.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="diagrams/observability.js" defer></script>
+<script src="diagrams.js" defer></script>
+<script src="deeplink.js" defer></script>
+<script src="extras.js" defer></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
 </body>
 </html>

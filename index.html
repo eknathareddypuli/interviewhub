@@ -15,12 +15,12 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --bg: #f5f5f0; --surface: #ffffff; --border: #e4e4dc; --border-h: #b0b0a6;
-  --text: #1a1a1a; --muted: #666; --faint: #999;
-  --accent: #1D9E75; --accent-bg: #E1F5EE; --accent-dk: #0F6E56;
+  --text: #1a1a1a; --muted: #666; --faint: #6b6b6b;
+  --accent: #0F7A59; --accent-bg: #E1F5EE; --accent-dk: #0F6E56;
 }
 body.dark {
   --bg: #111314; --surface: #1a1d1f; --border: #2e3235; --border-h: #4a5055;
-  --text: #e8eaec; --muted: #8a9099; --faint: #555;
+  --text: #e8eaec; --muted: #8a9099; --faint: #8a9099;
   --accent-bg: #0d2a20; --accent-dk: #4dd4a8;
 }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: background .2s, color .2s; -webkit-font-smoothing: antialiased; }
@@ -160,6 +160,17 @@ footer a:hover { text-decoration: underline; }
 }
 </style>
 <link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="InterviewHub — Platform , SRE &amp; DevOps Engineering Interview Portal"><meta property="og:description" content="3,700+ production-grade interview Q&amp;A across Terraform, Kubernetes, GCP, AWS, Azure, Networking, Linux, Databases, Containers, Git, Observability, CI/CD, Security, Coding, and Behavioral. Free, offline-ready."><meta property="og:url" content="https://interviewhub.eknathalabs.com/"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="InterviewHub — Platform , SRE &amp; DevOps Engineering Interview Portal"><meta name="twitter:description" content="3,700+ production-grade interview Q&amp;A across Terraform, Kubernetes, GCP, AWS, Azure, Networking, Linux, Databases, Containers, Git, Observability, CI/CD, Security, Coding, and Behavioral. Free, offline-ready."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"InterviewHub","url":"https://interviewhub.eknathalabs.com/","description":"3,700+ production-grade interview Q&A across Terraform, Kubernetes, GCP, AWS, Azure, Networking, Linux, Databases, Containers, Git, Observability, CI/CD, Security, Coding, and Behavioral. Free, offline-ready.","publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://interviewhub.eknathalabs.com/search.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<!--/ih-head-->
 </head>
 <body>
 
@@ -172,17 +183,20 @@ footer a:hover { text-decoration: underline; }
       <span class="logo-name">Interview<em>Hub</em></span>
     </a>
     <nav>
+      <a href="drill.html" class="hs">Daily drill</a>
       <a href="search.html" class="hs">Search</a>
       <a href="diagrams.html" class="hs">Diagrams</a>
+      <a href="mock.html" class="hs">Mock interview</a>
       <a href="resume_mapper.html" class="hs">Resume mapper</a>
       <a href="decision_trees.html" class="hs">Decision trees</a>
       <span class="hvisitor hs" id="visitor-count" hidden title="Anonymous visit counter (no cookies)">&#128065; <b data-n>0</b> visitors</span>
-      <button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button>
+      <!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button>
     </nav>
   </div>
 </header>
-<nav class="mnav" aria-label="Tools"><a href="search.html">🔍 Search</a><a href="diagrams.html">🗺 Diagrams</a><a href="resume_mapper.html">📄 Resume mapper</a><a href="decision_trees.html">🌳 Decision trees</a></nav>
+<nav class="mnav" aria-label="Tools"><a href="drill.html">⚡ Daily drill</a><a href="search.html">🔍 Search</a><a href="diagrams.html">🗺 Diagrams</a><a href="mock.html">🎤 Mock interview</a><a href="resume_mapper.html">📄 Resume mapper</a><a href="decision_trees.html">🌳 Decision trees</a></nav>
 
+<main id="ih-content">
 <div class="hero">
   <div class="pill"><span class="pill-dot"></span>Platform & DevOps Engineer Interview Prep</div>
   <h1>Crack your next<br><mark>Platform or DevOps Engineer</mark> interview</h1>
@@ -194,6 +208,52 @@ footer a:hover { text-decoration: underline; }
     <div class="ctr"><div class="ctr-n">0</div><div class="ctr-l">Login required</div></div>
   </div>
 </div>
+
+
+<section class="ih-today" id="ih-today" aria-label="Today">
+  <div class="ih-t-main">
+    <div class="ih-t-h">Today's 10-minute drill</div>
+    <div class="ih-t-s" id="ih-t-s">Ten cards, spaced repetition, works offline.</div>
+    <div class="ih-t-b"><a class="btn pri" href="drill.html" id="ih-t-go">⚡ Start daily drill</a><a class="btn" href="drill.html?mode=weak">My weak list</a><span id="ih-install"></span></div>
+  </div>
+  <div class="ih-t-stats"><div><b id="ih-t-streak">0</b><span>day streak</span></div><div><b id="ih-t-due">0</b><span>due today</span></div><div><b id="ih-t-known">0</b><span>known</span></div></div>
+  <div class="ih-t-off" id="ih-offline"></div>
+</section>
+<div id="ih-more-home"></div>
+<style>
+.ih-today{max-width:1100px;margin:14px auto;padding:16px 18px;border:1px solid var(--border,#e4e4dc);border-radius:14px;background:var(--surface,#fff);display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.ih-t-main{flex:1 1 300px}.ih-t-h{font-weight:800;font-size:17px}.ih-t-s{font-size:13px;opacity:.75;margin:3px 0 10px}.ih-t-b{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ih-t-stats{display:flex;gap:18px}.ih-t-stats div{text-align:center}.ih-t-stats b{display:block;font-size:24px;color:#0F7A59}.ih-t-stats span{font-size:11px;opacity:.7}
+.ih-t-off{flex:1 1 100%;font-size:13px}
+.ih-today .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid #cfd8d2;background:transparent;color:inherit;font:600 14px inherit;text-decoration:none;cursor:pointer}
+.ih-today .btn.pri{background:#0F7A59;border-color:#0F7A59;color:#fff}
+.ih-today .btn[disabled]{opacity:.7;cursor:default}
+.ih-gp{height:4px;border-radius:99px;background:rgba(127,127,127,.2);margin-top:8px;overflow:hidden}.ih-gp i{display:block;height:100%;background:#0F7A59;width:0}
+body.dark .ih-today,.dark .ih-today{background:#1b1f1d;border-color:#333}
+@media print{.ih-today,#ih-more-home{display:none!important}}
+</style>
+<script>
+(function(){
+  function run(){
+    if(!window.IHP) return setTimeout(run,100);
+    try{
+      var all=IHP.all(), known=all.filter(function(x){return x.rec.s==='known';}).length, d=IHP.due().length, n=IHP.streak().current;
+      document.getElementById('ih-t-streak').textContent=n;
+      document.getElementById('ih-t-due').textContent=d;
+      document.getElementById('ih-t-known').textContent=known;
+      if(d) document.getElementById('ih-t-s').textContent=d+' card'+(d===1?'':'s')+' due for review, plus new ones to fill ten.';
+      document.querySelectorAll('a.card[href$="_guide.html"]').forEach(function(a){
+        var key=a.getAttribute('href').replace(/_interview_guide\.html$|_guide\.html$/,'');
+        var bd=a.querySelector('.cbadge'), total=bd?parseInt(bd.textContent.replace(/,/g,''),10)||0:0;
+        var st=IHP.stats(key,total); if(!st.known&&!st.weak) return;
+        var bar=document.createElement('div'); bar.className='ih-gp'; bar.title=st.known+' known, '+st.weak+' need practice';
+        var i=document.createElement('i'); i.style.width=st.pct+'%'; bar.appendChild(i); a.appendChild(bar);
+      });
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+</script>
 
 <div class="controls">
   <div class="search-wrap">
@@ -636,6 +696,7 @@ footer a:hover { text-decoration: underline; }
   </div>
 </section>
 
+</main>
 <footer>
   Built with &#10084; by <a href="https://eknathalabs.com/" target="_blank">EknathaLabs</a>
   &nbsp;&middot;&nbsp; Free forever &middot; No login &middot; No ads &middot; No cookies &middot; Anonymous visit counter only
@@ -688,6 +749,13 @@ function setTag(tag, el) {
 }
 </script>
 <script src="counter.js"></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
 <script src="i18n.js"></script>
 </body>
 </html>

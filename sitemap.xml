@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://interviewhub.eknathalabs.com/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/ai_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/ansible_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/architecture_tradeoffs_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/aws_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/azure_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/behavioral_star_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/cicd_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/coding_scripting_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/container_lifecycle_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/database_performance_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/decision_trees.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/devsecops_security_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/diagrams.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/drill.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/gcp_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/git_production_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/helm_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/kubernetes_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/linux_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/mock.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/networking_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/observability_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/openstack_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/product_management_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/python_sre_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/resume_mapper.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/search.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/sre_devops_scenarios_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/sre_reliability_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/system_design_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://interviewhub.eknathalabs.com/terraform_interview_guide.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+</urlset>

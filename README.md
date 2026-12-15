@@ -49,10 +49,14 @@
 | 📚 **Official docs links** | Up to three links to official documentation under each answer (about 82% of questions get a specific page, the rest get a *start here* link for the guide's main docs). Links were curated by hand without live verification from the authoring environment; run `node tools/check_links.mjs` to check them and report dead ones. |
 | 🌳 **Decision trees** | Eleven click-through troubleshooting trees (pod won't start, high latency, 5xx spike and more) in [`decision_trees.html`](https://interviewhub.eknathalabs.com/decision_trees.html), each leaf linking to the relevant questions. |
 | 🖨 **Printable PDFs** | One print-optimised PDF per guide in [`pdf/`](pdf/), including the spoken answers and docs links. Rebuild with `python3 tools/build_pdfs.py` (needs Playwright). Any guide also prints cleanly from the browser (`print.css`). |
-| 🗺 **Diagrams** | 335 inline SVG diagrams (flows, layers, comparisons) on selected questions across 19 guides — about 11% of questions, not all. Generated from small hand-written specs in `diagrams/<guide>.js` by `diagrams.js`; theme-aware, work offline and print in the PDFs. The behavioral guide has none. |
+| 🗺 **Diagrams** | 673 inline SVG diagrams (flows, layers, comparisons) on selected questions across 24 guides — about 18% of questions, not all. Browse them all in [`diagrams.html`](https://interviewhub.eknathalabs.com/diagrams.html). Generated from small hand-written specs in `diagrams/<guide>.js` by `diagrams.js`; theme-aware, work offline and print in the PDFs. The behavioral guide has none. |
 | 🌐 **Multi-language UI** | Interface in English, हिन्दी, తెలుగు, தமிழ், ಕನ್ನಡ and മലയാളം (language picker in the header, remembered per browser). **Only the interface is translated** — questions and answers stay in English. The translations were written by the maintainer's tooling and have **not** been reviewed by native speakers; corrections are welcome. |
 | 📱 **Desktop and mobile friendly** | Responsive layout (`responsive.css`) for phones, tablets and desktops: no horizontal scroll on any page at 390 px and 1280 px (checked with a headless browser; not yet tested on physical devices). |
 | 👁 **Visitor count** | Anonymous visit counter on the home page (see Privacy below). |
+| 🎤 **Mock interview** | Paste a job description, get a tailored interview (30-minute screen, 60-minute deep dive, scenario round, behavioral round, quick drill, or a **40-minute incident simulation** with 8 four-stage scenarios), answer by voice or **on video**, and get a scorecard (structure, depth, trade-offs, evidence, delivery), skill gaps against the JD and a 7-day plan. Video mode adds a self-view, playback with **timestamped notes** and a self-review checklist; a **progress chart** tracks sessions; answers under 55% go to your drill's weak list. Scores are heuristic practice signals, not hiring verdicts. Recordings stay on your device. |
+| ⚡ **Daily drill & flashcards** | [`drill.html`](https://interviewhub.eknathalabs.com/drill.html): ten cards a day with spaced repetition (due cards first, then new), flip cards with spoken answers, Again/Hard/Good/Easy ratings, streak, weak list and saved list. Every guide card also has *I know this / Need practice / Save / Note* buttons. Progress is stored only in your browser. |
+| 📲 **Installable & offline** | A service worker and web manifest make the site installable (Chrome, Edge, Android, iOS "Add to Home Screen"). "Save everything for offline" on the home page caches all guides, spoken answers and diagrams (~14 MB); updates are version-locked and offer a refresh prompt. |
+| 🔎 **Search from anywhere** | Press `Ctrl/Cmd+K` or `/` on any page for the command palette: jump to a guide, search question titles, start the drill, toggle dark mode, install the app. |
 | 📄 **Resume → questions mapper** | Paste your resume, get the questions you are most likely to be probed on, ranked by overlap with your own skills. Runs 100% in your browser — nothing is uploaded. Open [`resume_mapper.html`](https://interviewhub.eknathalabs.com/resume_mapper.html). |
 | ▶ Interview mode | Flashcard drill — random question, reveal answer, Got it / Missed it scoring, progress bar |
 | 🔍 Full-text search | Find any command, concept or error message inside each guide |
@@ -81,6 +85,10 @@ node tools/extract.mjs        # reads every guide's question data -> data/questi
 node tools/check_spoken.mjs   # validates spoken answers (question exists, 130–215 words ≈ 60–90 s)
 node tools/sync_readme.mjs    # rewrites the guides table and headline count above
 node tools/build_mapper.mjs   # rebuilds the offline index inside resume_mapper.html
+node tools/inject_ui.mjs      # idempotent: head tags, JSON-LD and shared scripts on every page
+node tools/build_sw.mjs       # regenerates sw-precache.js (run after ANY file change, or the app will serve stale files)
+node tools/build_sitemap.mjs  # sitemap.xml and robots.txt
+bash tests/run_all.sh         # full verification (needs npm i, python playwright)
 # adding questions in bulk: write newq/<guide>.json, then  tools/addq.sh <guide>  (updates counts, spoken answers and checks)
 ```
 

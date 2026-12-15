@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily 10-Minute Drill and Flashcards — InterviewHub</title>
+<meta name="description" content="A 10-card daily interview drill with spaced repetition, plus flashcards for any guide, your weak questions and bookmarks. Works offline; progress stays in your browser.">
+<link rel="canonical" href="https://interviewhub.eknathalabs.com/drill.html">
+<link rel="stylesheet" href="responsive.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f5f5f0;--surface:#fff;--border:#e4e4dc;--text:#1a1a1a;--muted:#5f6368;--accent:#0F7A59;--accent-bg:#E1F5EE;--accent-dk:#0F6E56;--warn:#7a4a08;--warn-bg:#FAEEDA;--bad:#9c2a2a;--bad-bg:#FCEBEB;--info:#185FA5;--info-bg:#E6F1FB}
+body.dark{--bg:#111314;--surface:#1a1d1f;--border:#2e3235;--text:#e8eaec;--muted:#9aa1a9;--accent-bg:#0d2a20;--accent-dk:#4dd4a8;--warn:#e0a64a;--warn-bg:#2a2210;--bad:#f08a8a;--bad-bg:#2d1717;--info:#6db3f2;--info-bg:#10243a}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:.8rem 1.25rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header a.back,header a.hl{font-size:12px;font-weight:600;color:var(--info);text-decoration:none;border:1px solid var(--border);border-radius:7px;padding:4px 10px;min-height:32px;display:inline-flex;align-items:center}
+header h1{font-size:16px;font-weight:700;flex:1;min-width:140px}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;transition:transform .12s,border-color .12s}
+.btn:hover{border-color:var(--accent)}.btn:active{transform:scale(.97)}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{background:var(--accent-dk)}.btn.sm{font-size:12px;min-height:34px;padding:4px 12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:760px;margin:0 auto;padding:1.1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem}
+.card h2{font-size:15px;margin-bottom:.4rem}
+.muted{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.9rem}
+.tab{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;min-height:38px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.tab.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-dk)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.stat{background:var(--bg);border-radius:10px;padding:8px 4px}.stat b{display:block;font-size:22px;line-height:1.1}.stat span{font-size:11px;color:var(--muted)}
+.streak{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px;background:var(--warn-bg);color:var(--warn)}
+.dots{display:flex;gap:4px;margin-top:.6rem}.dots i{flex:1;height:10px;border-radius:3px;background:var(--border)}.dots i.on{background:var(--accent)}.dots i.t{outline:2px solid var(--accent-dk);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:.5rem}.chip{font:inherit;font-size:12px;padding:4px 11px;min-height:32px;border-radius:99px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer}.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-dk);font-weight:600}
+select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);min-height:40px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:.4rem}
+.prog{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:.8rem}.prog>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.scene{perspective:1200px}
+.fc{display:grid;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.fc.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.2rem 1.2rem 1rem;min-height:260px;display:flex;flex-direction:column;gap:.7rem}
+.face.back{transform:rotateY(180deg)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--border);color:var(--muted);margin-right:4px}
+.pill.new{background:var(--info-bg);color:var(--info);border-color:var(--info)}.pill.review{background:var(--accent-bg);color:var(--accent-dk);border-color:var(--accent)}.pill.weak{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.q{font-size:21px;font-weight:650;line-height:1.35}
+.hint{font-size:13px;color:var(--muted)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.ans{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.fu{font-size:13px;color:var(--muted);border-top:1px dashed var(--border);padding-top:.6rem}.fu li{margin:.2rem 0 .2rem 1.1rem}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:.8rem}
+.rate .btn{flex-direction:column;gap:0;padding:8px 4px;line-height:1.2}.rate .btn small{font-size:11px;font-weight:500;color:var(--muted)}
+.rate .again{border-color:var(--bad)}.rate .hard{border-color:#C98A1B}.rate .good{border-color:var(--accent)}.rate .easy{border-color:var(--info)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.done{text-align:center;padding:1.2rem .5rem;position:relative}.done h2{font-size:22px}.big{font-size:44px}
+.sum{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:.8rem 0}.sum span{font-size:13px}.sum b{font-size:20px;display:block}
+.empty{text-align:center;padding:1.4rem .5rem}
+[hidden]{display:none!important}
+@media(max-width:560px){.q{font-size:18px}.stats b{font-size:18px}main{padding:.8rem}.face{min-height:230px}.rate{position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin:.5rem 0 0}}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+@media print{header,.tabs,.rate,.btn{display:none!important}}
+#focusChips{min-height:150px}@media(max-width:560px){#focusChips{min-height:262px}}
+</style>
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Daily 10-Minute Drill and Flashcards — InterviewHub"><meta property="og:description" content="A 10-card daily interview drill with spaced repetition, plus flashcards for any guide, your weak questions and bookmarks. Works offline; progress stays in your browser."><meta property="og:url" content="https://interviewhub.eknathalabs.com/drill.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Daily 10-Minute Drill and Flashcards — InterviewHub"><meta name="twitter:description" content="A 10-card daily interview drill with spaced repetition, plus flashcards for any guide, your weak questions and bookmarks. Works offline; progress stays in your browser."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<!--/ih-head-->
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; All guides</a>
+  <h1>Daily drill</h1>
+  <span class="streak" id="streakChip" title="Consecutive days with at least one card reviewed">🔥 <span id="streakN">0</span> day streak</span>
+  <a class="hl" href="search.html">Search</a>
+  <!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="btn sm" id="dm" type="button">☾ Dark</button>
+</header>
+<main>
+  <div class="tabs" role="tablist" aria-label="Drill mode" id="tabs">
+    <button class="tab" role="tab" data-m="daily">Today's 10</button>
+    <button class="tab" role="tab" data-m="guide">A guide</button>
+    <button class="tab" role="tab" data-m="weak">My weak list</button>
+    <button class="tab" role="tab" data-m="bm">Saved ★</button>
+    <button class="tab" role="tab" data-m="random">Random</button>
+  </div>
+
+  <section id="home">
+    <div class="card">
+      <div class="stats" aria-label="Your progress"><div class="stat"><b id="sDue">0</b><span>due today</span></div><div class="stat"><b id="sKnown">0</b><span>known</span></div><div class="stat"><b id="sWeak">0</b><span>weak</span></div><div class="stat"><b id="sSaved">0</b><span>saved</span></div></div>
+      <div class="dots" id="dots" aria-label="Cards reviewed, last 14 days"></div><div class="muted" style="margin-top:4px">Last 14 days. Each bar is a day you reviewed at least one card.</div>
+    </div>
+    <div class="card" id="pickCard">
+      <h2 id="pickTitle">Today's 10-minute drill</h2>
+      <p class="muted" id="pickText"></p>
+      <div id="guideSel" hidden style="margin-top:.5rem"><label for="gsel" class="muted">Guide</label><br><select id="gsel"></select></div>
+      <div id="focusBox"><div class="muted" style="margin-top:.6rem">Focus guides for new cards (tap to include or exclude)</div><div class="chips" id="focusChips"></div></div>
+      <div class="row" style="margin-top:.9rem"><button class="btn pri" id="go" type="button">Start</button><span class="muted" id="goMsg" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <section id="run" hidden>
+    <div class="meta"><span id="cnt">Card 1 of 10</span><span class="timer" id="timer" title="Time on this card. Aim to say the answer aloud in 60–90 s.">0:00</span></div>
+    <div class="prog" role="progressbar" aria-label="Session progress"><i id="bar" style="width:0"></i></div>
+    <div class="scene"><div class="fc" id="fc">
+      <div class="face front" id="front">
+        <div><span class="pill" id="pKind"></span><span class="pill" id="pGuide"></span></div>
+        <div class="q" id="qText"></div>
+        <div class="hint">Say your answer out loud first (60–90 seconds), then flip the card.</div>
+        <div class="row" style="margin-top:auto"><button class="btn pri" id="flip" type="button">Show answer <small class="muted" style="color:inherit;opacity:.8">(Space)</small></button><button class="btn sm" id="readQ" type="button">🔊 Read question</button></div>
+      </div>
+      <div class="face back" id="back" aria-hidden="true">
+        <div><span class="pill" id="bGuide"></span><span class="muted" id="bQ"></span></div>
+        <div class="ans" id="aText"></div>
+        <div class="fu" id="fuBox" hidden><b>Likely follow-ups</b><ul id="fuList"></ul></div>
+        <div class="row" style="margin-top:auto"><button class="btn sm" id="listen" type="button">🔊 Listen</button><button class="btn sm" id="bm" type="button" aria-pressed="false">☆ Save</button><a class="btn sm" id="open" href="#" target="_blank" rel="noopener">Open in guide ↗</a></div>
+      </div>
+    </div></div>
+    <div class="rate" id="rate" hidden>
+      <button class="btn again" data-g="0" type="button">Again<small id="iv0">&lt;1d</small></button>
+      <button class="btn hard" data-g="1" type="button">Hard<small id="iv1"></small></button>
+      <button class="btn good" data-g="2" type="button">Good<small id="iv2"></small></button>
+      <button class="btn easy" data-g="3" type="button">Easy<small id="iv3"></small></button>
+    </div>
+    <div class="row" style="margin-top:.8rem;justify-content:space-between"><button class="btn sm" id="quit" type="button">End session</button><span class="muted">Keys: Space flip · 1 Again · 2 Hard · 3 Good · 4 Easy · B save · L listen</span></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="card done" id="doneCard">
+      <div class="big" id="doneEmoji">🎉</div>
+      <h2 id="doneTitle">Session complete</h2>
+      <div class="sum" id="sum"></div>
+      <p class="muted" id="doneNote"></p>
+      <div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn pri" id="more" type="button">Do 10 more</button><button class="btn" id="homeBtn" type="button">Back to drill home</button></div>
+    </div>
+  </section>
+  <div class="card empty" id="emptyCard" hidden><div class="big">✅</div><h2 id="emptyTitle">All caught up</h2><p class="muted" id="emptyText"></p><div class="row" style="justify-content:center;margin-top:.8rem"><button class="btn pri" id="extra" type="button">Practise 10 random cards</button></div></div>
+</main>
+
+<script src="progress.js" defer></script>
+<script src="mock_data.js" defer></script>
+<script src="drill_core.js" defer></script>
+<script src="drill.js" defer></script>
+<!--ih-scripts-->
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
+</body>
+</html>

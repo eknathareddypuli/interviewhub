@@ -9,6 +9,8 @@
   var LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം']];
   var ROWS = [
     ['Diagrams', 'आरेख', 'రేఖాచిత్రాలు', 'வரைபடங்கள்', 'ರೇಖಾಚಿತ್ರಗಳು', 'ഡയഗ്രമുകൾ'],
+    ['Mock interview', 'मॉक इंटरव्यू', 'మాక్ ఇంటర్వ్యూ', 'மாதிரி நேர்காணல்', 'ಮಾಕ್ ಇಂಟರ್ವ್ಯೂ', 'മോക്ക് ഇന്റർവ്യൂ'],
+    ['Daily drill', 'रोज़ का अभ्यास', 'రోజువారీ డ్రిల్', 'தினசரி பயிற்சி', 'ದೈನಂದಿನ ಅಭ್ಯಾಸ', 'ദിനചര്യ പരിശീലനം'],
     ['Search', 'खोजें', 'వెతకండి', 'தேடு', 'ಹುಡುಕಿ', 'തിരയുക'],
     ['Resume mapper', 'रिज़्यूमे मैपर', 'రెజ్యూమ్ మ్యాపర్', 'ரெஸ்யூம் மேப்பர்', 'ರೆಸ್ಯೂಮ್ ಮ್ಯಾಪರ್', 'റെസ്യൂമെ മാപ്പർ'],
     ['Decision trees', 'निर्णय वृक्ष', 'నిర్ణయ వృక్షాలు', 'முடிவு மரங்கள்', 'ನಿರ್ಧಾರ ವೃಕ್ಷಗಳು', 'തീരുമാന വൃക്ഷങ്ങൾ'],
@@ -207,14 +209,14 @@
     lang = IDX[l] ? l : 'en';
     try { localStorage.setItem(KEY, lang); } catch (e) { }
     document.documentElement.lang = lang;
-    mo.disconnect(); walk(document.body); observe();
+    mo.disconnect(); walk(document.body); if (lang !== 'en') observe();   // English needs no observer, which keeps big guides fast
     var sel = document.querySelector('.lang-pick'); if (sel && sel.value !== lang) sel.value = lang;
   }
 
   function build() {
-    var sel = document.createElement('select');
-    sel.className = 'lang-pick'; sel.setAttribute('aria-label', 'Language');
-    LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o); });
+    var pre = document.querySelector('select.lang-pick'), sel = pre || document.createElement('select');   // tools/inject_ui.mjs ships a static one so the header never shifts
+    if (!pre) { sel.className = 'lang-pick'; sel.setAttribute('aria-label', 'Language'); }
+    if (!sel.options.length) LANGS.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; sel.appendChild(o); });
     sel.addEventListener('change', function () { apply(sel.value); });
     var st = document.createElement('style');
     st.textContent = '.lang-pick{font:inherit;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #d6d6cc;background:#fff;color:#444;cursor:pointer;max-width:110px}' +
@@ -222,16 +224,18 @@
       '.lang-pick.fixed{position:fixed;top:8px;right:8px;z-index:2000}' +
       '@media print{.lang-pick{display:none}}';
     document.head.appendChild(st);
-    var anchor = document.getElementById('dm-btn');
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sel, anchor);
+    var anchor = document.getElementById('dm-btn') || document.getElementById('dm') || document.getElementById('theme');
+    if (pre) { }
+    else if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sel, anchor);
     else { sel.classList.add('fixed'); document.body.appendChild(sel); }
+    document.documentElement.classList.add('ih-hdr-ready');
     return sel;
   }
 
   function init() {
     var sel = build(), saved = null;
     try { saved = new URLSearchParams(location.search).get('lang') || localStorage.getItem(KEY); } catch (e) { }
-    if (saved && IDX[saved]) { sel.value = saved; apply(saved); } else observe();
+    if (saved && IDX[saved]) { sel.value = saved; apply(saved); }
     window.EknI18n = { set: apply, get: function () { return lang; } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ih-guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .2s,color .2s;}
 body.dark{--bg:#161616;--text:#e4e4e0;--surface:#1f1f1f;--border:#2e2e2e;--border-h:#484848;--muted:#a0a0a0;--faint:#606060;--code-bg:#252525;}
-body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#999;--code-bg:#f8f7f3;}
+body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#6b6b6b;--code-bg:#f8f7f3;}
 header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:.75rem;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
 .hback{font-size:12px;font-weight:600;color:#185FA5;text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid #E6F1FB;background:#E6F1FB;transition:all .14s;white-space:nowrap;}
 .hback:hover{background:#185FA5;color:#fff;}
@@ -99,7 +99,7 @@ body {
   --dm-text:       #e8eaec;
   --dm-muted:      #8a9099;
   --dm-cmd-bg:     #1e2123;
-  --dm-cmd-border: #1D9E75;
+  --dm-cmd-border: #0F7A59;
 }
 body.dark {
   background:  var(--dm-bg)      !important;
@@ -121,7 +121,7 @@ body.dark .cmds    { background: transparent; }
 /* filter chips */
 body.dark .chip    { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-muted); }
 body.dark .chip.active,
-body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #1D9E75; }
+body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #0F7A59; }
 
 /* search */
 body.dark .search-bar input,
@@ -140,13 +140,13 @@ body.dark .good    { background: #0d1f0d; color: #7aba5e; }
 body.dark .info    { background: #0d1226; color: #7aa8e0; }
 
 /* interview mode bar */
-body.dark .fm-bar  { background: var(--dm-surface); border-color: #1D9E75; }
+body.dark .fm-bar  { background: var(--dm-surface); border-color: #0F7A59; }
 body.dark .fm-q    { color: var(--dm-text); }
 body.dark .fm-score { color: var(--dm-muted); }
 body.dark .fm-reveal { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-text); }
 
 /* header / portal link */
-body.dark .portal-link { color: #1D9E75; }
+body.dark .portal-link { color: #0F7A59; }
 body.dark .q-num   { color: var(--dm-muted); }
 body.dark .chevron { color: var(--dm-muted); }
 body.dark .count-bar { color: var(--dm-muted); }
@@ -158,12 +158,12 @@ body.dark .sec     { color: var(--dm-muted); }
   padding: 4px 10px; font-size: 13px; cursor: pointer; color: inherit;
   transition: all .14s; flex-shrink: 0;
 }
-.dm-btn:hover { border-color: #1D9E75; }
+.dm-btn:hover { border-color: #0F7A59; }
 body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); color: var(--dm-text); }
 
 /* interview mode toggle */
 .fm-btn {
-  background: #1D9E75; color: #fff; border: none; border-radius: 8px;
+  background: #0F7A59; color: #fff; border: none; border-radius: 8px;
   padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
   transition: background .14s; flex-shrink: 0;
 }
@@ -173,7 +173,7 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 .fm-bar {
   display: none;
   background: #fff;
-  border: 2px solid #1D9E75;
+  border: 2px solid #0F7A59;
   border-radius: 12px;
   padding: 16px 18px;
   margin-bottom: 14px;
@@ -181,8 +181,8 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 }
 .fm-bar.open { display: block; }
 .fm-prog-wrap { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 12px; overflow: hidden; }
-.fm-prog      { height: 4px; background: #1D9E75; border-radius: 99px; transition: width .3s; }
-.fm-meta      { font-size: 11px; color: #888; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.fm-prog      { height: 4px; background: #0F7A59; border-radius: 99px; transition: width .3s; }
+.fm-meta      { font-size: 11px; color:#6b6b6b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .fm-q         { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; color: #1a1a1a; }
 .fm-answer    { display: none; margin-bottom: 14px; }
 .fm-answer.show { display: block; }
@@ -193,10 +193,10 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 .fm-got:hover { background: #d5ecb8; }
 .fm-miss      { padding: 7px 16px; background: #FCEBEB; color: #791F1F; border: 1px solid #f0b0b0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .fm-miss:hover { background: #f9d5d5; }
-.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color: #999; }
+.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color:#6b6b6b; }
 .fm-stop:hover { border-color: #999; color: #555; }
-.fm-score     { font-size: 12px; color: #888; font-weight: 600; }
-.fm-done      { font-size: 14px; font-weight: 700; color: #1D9E75; margin-bottom: 8px; }
+.fm-score     { font-size: 12px; color:#6b6b6b; font-weight: 600; }
+.fm-done      { font-size: 14px; font-weight: 700; color: #0F7A59; margin-bottom: 8px; }
 
 /* toolbar row (count + IM button) */
 .toolbar      { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -206,10 +206,21 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 <link rel="canonical" href="https://interviewhub.eknathalabs.com/cicd_interview_guide.html">
 <link rel="stylesheet" href="print.css" media="print">
 <link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="CI/CD Pipelines — InterviewHub"><meta property="og:description" content="86 production-grade CI/CD Pipelines interview questions: GitHub Actions, Cloud Build, ArgoCD, Tekton, pipeline design, test strategy, security scanning and promotion flows. Free, offline-ready."><meta property="og:url" content="https://interviewhub.eknathalabs.com/cicd_interview_guide.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CI/CD Pipelines — InterviewHub"><meta name="twitter:description" content="86 production-grade CI/CD Pipelines interview questions: GitHub Actions, Cloud Build, ArgoCD, Tekton, pipeline design, test strategy, security scanning and promotion flows. Free, offline-ready."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"CI/CD Pipelines — InterviewHub","description":"86 production-grade CI/CD Pipelines interview questions: GitHub Actions, Cloud Build, ArgoCD, Tekton, pipeline design, test strategy, security scanning and promotion flows. Free, offline-ready.","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html","numberOfItems":86,"inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"itemListElement":[{"@type":"ListItem","position":1,"name":"What is CI/CD — difference between continuous integration, delivery, and deployment?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-1"},{"@type":"ListItem","position":2,"name":"What is an immutable artifact — why do you never rebuild for production?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-2"},{"@type":"ListItem","position":3,"name":"How do you structure secrets in CI/CD pipelines — what are the best practices?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-3"},{"@type":"ListItem","position":4,"name":"How does GitHub Actions work — workflows, jobs, and steps?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-4"},{"@type":"ListItem","position":5,"name":"How do you implement a full GitHub Actions pipeline for a containerised app?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-5"},{"@type":"ListItem","position":6,"name":"How do you use dependency caching and matrix builds to speed up pipelines?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-6"},{"@type":"ListItem","position":7,"name":"How does Google Cloud Build work — how do you write a cloudbuild.yaml?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-7"},{"@type":"ListItem","position":8,"name":"How do you integrate Cloud Build with Artifact Registry and Binary Authorization?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-8"},{"@type":"ListItem","position":9,"name":"How does ArgoCD implement GitOps — what is the sync loop?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-9"},{"@type":"ListItem","position":10,"name":"What is the App-of-Apps pattern — how do you bootstrap a cluster with ArgoCD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-10"},{"@type":"ListItem","position":11,"name":"How do you handle secrets in GitOps — what integrates with ArgoCD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-11"},{"@type":"ListItem","position":12,"name":"What types of tests belong in CI — how do you keep pipelines under 10 minutes?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-12"},{"@type":"ListItem","position":13,"name":"How do you implement shift-left security in a CI/CD pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-13"},{"@type":"ListItem","position":14,"name":"How do you design a multi-environment pipeline with promotion gates?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-14"},{"@type":"ListItem","position":15,"name":"How do you handle database migrations in a CI/CD pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-15"},{"@type":"ListItem","position":16,"name":"How do you implement rollback in a CI/CD pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-16"},{"@type":"ListItem","position":17,"name":"How do you monitor ArgoCD and alert on sync failures?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-17"},{"@type":"ListItem","position":18,"name":"CI passes but deployments fail in production — how do you debug the gap?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-18"},{"@type":"ListItem","position":19,"name":"A CI pipeline takes 45 minutes — how do you find and fix the bottleneck?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-19"},{"@type":"ListItem","position":20,"name":"How do you use reusable workflows and composite actions for pipeline standardisation?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-20"},{"@type":"ListItem","position":21,"name":"What is a feature flag — how does it decouple deployment from release?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-21"},{"@type":"ListItem","position":22,"name":"How do you implement contract testing between microservices?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-22"},{"@type":"ListItem","position":23,"name":"How do you prevent secrets from leaking in CI/CD pipeline output?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-23"},{"@type":"ListItem","position":24,"name":"How do you measure CI/CD pipeline performance — what are the key metrics?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-24"},{"@type":"ListItem","position":25,"name":"How do you debug a flaky CI test — passes locally, fails intermittently in CI?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-25"},{"@type":"ListItem","position":26,"name":"How do you optimise Cloud Build for speed and cost?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-26"},{"@type":"ListItem","position":27,"name":"How do you use ApplicationSets for multi-cluster deployments?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-27"},{"@type":"ListItem","position":28,"name":"What is pipeline as code — how do you version and test it?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-28"},{"@type":"ListItem","position":29,"name":"How do you implement canary deployments in a CI/CD pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-29"},{"@type":"ListItem","position":30,"name":"Design a complete CI/CD platform for 20 engineers across 10 microservices on GCP.","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-30"},{"@type":"ListItem","position":31,"name":"What is trunk-based development and why does it suit CI/CD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-31"},{"@type":"ListItem","position":32,"name":"What are the DORA metrics and how do they relate to CI/CD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-32"},{"@type":"ListItem","position":33,"name":"What is the difference between a build artifact and a deployment manifest, and why version both?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-33"},{"@type":"ListItem","position":34,"name":"What is a monorepo versus polyrepo pipeline strategy, and how does CI handle each?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-34"},{"@type":"ListItem","position":35,"name":"What are the stages of a typical modern CI pipeline in order, and why that order?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-35"},{"@type":"ListItem","position":36,"name":"What is a build agent or runner, and how do you choose between hosted and self-hosted?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-36"},{"@type":"ListItem","position":37,"name":"What is semantic versioning and how do you automate releases from commits?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-37"},{"@type":"ListItem","position":38,"name":"How do you restrict permissions of the GITHUB_TOKEN in a workflow?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-38"},{"@type":"ListItem","position":39,"name":"How do you authenticate a workflow to AWS, Azure or GCP without long-lived secrets?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-39"},{"@type":"ListItem","position":40,"name":"Why pin third-party actions to a commit SHA, and how do you keep them updated?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-40"},{"@type":"ListItem","position":41,"name":"How do you design environment protection and approvals for production deployments?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-41"},{"@type":"ListItem","position":42,"name":"How do concurrency groups prevent overlapping deployments?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-42"},{"@type":"ListItem","position":43,"name":"How do you build and publish a container image securely with provenance in a workflow?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-43"},{"@type":"ListItem","position":44,"name":"How do you reduce cost and time of workflows that run on every pull request?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-44"},{"@type":"ListItem","position":45,"name":"What is the danger of pull_request_target and how do you handle workflows for forks?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-45"},{"@type":"ListItem","position":46,"name":"How do you use substitutions and variables in Cloud Build safely?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-46"},{"@type":"ListItem","position":47,"name":"How do you run Cloud Build in a private pool and why?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-47"},{"@type":"ListItem","position":48,"name":"How do you speed up Docker builds in Cloud Build using caching?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-48"},{"@type":"ListItem","position":49,"name":"How do you deploy to Cloud Run from Cloud Build with a gradual rollout?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-49"},{"@type":"ListItem","position":50,"name":"How do you control who can trigger builds and what the build can access in Cloud Build?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-50"},{"@type":"ListItem","position":51,"name":"How do you implement build provenance and attestations on Google Cloud?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-51"},{"@type":"ListItem","position":52,"name":"How do you handle drift and self-healing in ArgoCD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-52"},{"@type":"ListItem","position":53,"name":"What are sync waves and hooks in ArgoCD and when do you use them?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-53"},{"@type":"ListItem","position":54,"name":"How do you structure repositories and environments for ArgoCD: Kustomize overlays or Helm values?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-54"},{"@type":"ListItem","position":55,"name":"How do you secure ArgoCD itself: RBAC, projects and SSO?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-55"},{"@type":"ListItem","position":56,"name":"How does Argo Rollouts enable canary and blue-green deployments?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-56"},{"@type":"ListItem","position":57,"name":"How do you manage multi-cluster deployments and cluster registration in ArgoCD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-57"},{"@type":"ListItem","position":58,"name":"How do you roll back with ArgoCD and why is git revert preferred?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-58"},{"@type":"ListItem","position":59,"name":"What is the test pyramid and how does it shape pipeline design?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-59"},{"@type":"ListItem","position":60,"name":"How do you test infrastructure as code in a pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-60"},{"@type":"ListItem","position":61,"name":"How do you handle test data and ephemeral environments for integration tests?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-61"},{"@type":"ListItem","position":62,"name":"How do you quarantine and manage flaky tests without hiding real failures?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-62"},{"@type":"ListItem","position":63,"name":"What is mutation testing or coverage gating, and are coverage thresholds useful?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-63"},{"@type":"ListItem","position":64,"name":"How do you scan for secrets in repositories and block them in CI?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-64"},{"@type":"ListItem","position":65,"name":"What is an SBOM and how do you generate and use it in a pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-65"},{"@type":"ListItem","position":66,"name":"How do you apply SAST, DAST and dependency scanning without drowning developers in noise?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-66"},{"@type":"ListItem","position":67,"name":"How do you secure the CI/CD pipeline itself against supply chain attacks?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-67"},{"@type":"ListItem","position":68,"name":"How do you enforce policy as code for Kubernetes manifests in the pipeline?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-68"},{"@type":"ListItem","position":69,"name":"How do you manage the approvals and separation of duties required by compliance in CI/CD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-69"},{"@type":"ListItem","position":70,"name":"How do you implement blue-green deployment in a pipeline and what are the risks?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-70"},{"@type":"ListItem","position":71,"name":"How do you handle configuration and secrets differences across environments without rebuilding?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-71"},{"@type":"ListItem","position":72,"name":"How do you design pipelines for a microservice that depends on shared libraries?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-72"},{"@type":"ListItem","position":73,"name":"How do you implement automated rollback based on metrics after a deployment?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-73"},{"@type":"ListItem","position":74,"name":"What is a deployment freeze or change window, and how do you handle it in modern CI/CD?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-74"},{"@type":"ListItem","position":75,"name":"How do you build a pipeline for database schema changes with zero downtime?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-75"},{"@type":"ListItem","position":76,"name":"How do you promote releases across environments using the same artifact and gates?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-76"},{"@type":"ListItem","position":77,"name":"A pipeline works on one runner but fails on another. How do you investigate?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-77"},{"@type":"ListItem","position":78,"name":"A deployment is stuck in progress and pods never become ready. What do you check?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-78"},{"@type":"ListItem","position":79,"name":"Builds suddenly became slow after a dependency update. How do you diagnose?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-79"},{"@type":"ListItem","position":80,"name":"A rollback did not fix the problem. What could explain that?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-80"},{"@type":"ListItem","position":81,"name":"Terraform apply in the pipeline failed halfway. How do you recover safely?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-81"},{"@type":"ListItem","position":82,"name":"Docker builds work locally but fail in CI with permission or network errors. What do you check?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-82"},{"@type":"ListItem","position":83,"name":"ArgoCD shows an application as OutOfSync forever even after syncing. What is happening?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-83"},{"@type":"ListItem","position":84,"name":"Intermittent pipeline failures show 'connection reset' or timeouts when downloading dependencies. What do you do?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-84"},{"@type":"ListItem","position":85,"name":"A secret rotation broke deployments across many pipelines. How do you prevent a repeat?","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-85"},{"@type":"ListItem","position":86,"name":"Design the approach to deploy 50 microservices with consistent pipelines but team autonomy.","url":"https://interviewhub.eknathalabs.com/cicd_interview_guide.html#card-86"}]}</script>
+<!--/ih-head-->
 </head>
 <body>
-<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#185FA5;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">CI/CD Pipelines — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">86 questions</span><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
-<div class="container">
+<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#185FA5;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">CI/CD Pipelines — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">86 questions</span><!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
+<div class="container" role="main">
   <div class="search-bar">
     <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L14 14"/></svg>
     <input type="text" id="search" placeholder="Search questions and answers..." oninput="filterQs()">
@@ -485,14 +496,21 @@ function fmDone() {
 }
 
 </script>
-<script src="spoken/cicd.js"></script>
-<script src="spoken.js"></script>
-<script src="docs/cicd.js"></script>
-<script src="docs.js"></script>
-<script src="diagrams/cicd.js"></script>
-<script src="diagrams.js"></script>
-<script src="deeplink.js"></script>
-<script src="extras.js"></script>
-<script src="i18n.js"></script>
+<script src="spoken/cicd.js" defer></script>
+<script src="spoken.js" defer></script>
+<script src="docs/cicd.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="diagrams/cicd.js" defer></script>
+<script src="diagrams.js" defer></script>
+<script src="deeplink.js" defer></script>
+<script src="extras.js" defer></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
 </body>
 </html>

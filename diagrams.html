@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://interviewhub.eknathalabs.com/diagrams.html">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#f5f5f0;--surface:#fff;--border:#e4e4dc;--text:#1a1a1a;--muted:#666;--accent:#1D9E75;--accent-bg:#E1F5EE;--accent-dk:#0F6E56;--info:#185FA5}
+:root{--bg:#f5f5f0;--surface:#fff;--border:#e4e4dc;--text:#1a1a1a;--muted:#666;--accent:#0F7A59;--accent-bg:#E1F5EE;--accent-dk:#0F6E56;--info:#185FA5}
 body.dark{--bg:#111314;--surface:#1a1d1f;--border:#2e3235;--text:#e8eaec;--muted:#8a9099;--accent-bg:#0d2a20;--accent-dk:#4dd4a8;--info:#7ab0ec}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 header{background:var(--surface);border-bottom:1px solid var(--border);padding:.8rem 1.25rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
@@ -33,13 +33,23 @@ main{max-width:1100px;margin:0 auto;padding:1.25rem}
 @media(max-width:640px){header{padding:.6rem 12px}main{padding:1rem 12px}.bar select{width:100%}.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Architecture diagrams — InterviewHub"><meta property="og:description" content="Browse every InterviewHub architecture diagram in one place: OpenStack, Kubernetes, Terraform, AWS, Azure, GCP, networking, AI, Ansible, Python, Helm and more. Works offline."><meta property="og:url" content="https://interviewhub.eknathalabs.com/diagrams.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Architecture diagrams — InterviewHub"><meta name="twitter:description" content="Browse every InterviewHub architecture diagram in one place: OpenStack, Kubernetes, Terraform, AWS, Azure, GCP, networking, AI, Ansible, Python, Helm and more. Works offline."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<!--/ih-head-->
 </head>
 <body>
 <header>
   <a class="back" href="index.html">&larr; InterviewHub</a>
   <h1>Architecture diagrams</h1>
   <a class="btn" href="search.html" style="text-decoration:none">Search</a>
-  <button class="btn" id="theme" type="button">&#9790; Dark</button>
+  <!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="btn" id="theme" type="button">&#9790; Dark</button>
 </header>
 <main>
   <div class="bar">
@@ -119,5 +129,10 @@ main{max-width:1100px;margin:0 auto;padding:1.25rem}
   filter();
 })();
 </script>
+<!--ih-scripts-->
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<!--/ih-scripts-->
 </body>
 </html>

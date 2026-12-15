@@ -18,7 +18,7 @@
     if (body && !body.classList.contains('open')) { var h = c.querySelector('.q-header'); if (h) h.click(); }
     c.style.scrollMarginTop = '80px';
     c.scrollIntoView({ block: 'start' });
-    var old = c.style.outline; c.style.outline = '2px solid #1D9E75'; c.style.outlineOffset = '2px';
+    var old = c.style.outline; c.style.outline = '2px solid #0F7A59'; c.style.outlineOffset = '2px';
     setTimeout(function () { c.style.outline = old; }, 3000);
   })();
 })();

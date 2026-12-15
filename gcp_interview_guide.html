@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="ih-guide">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,18 +13,18 @@
   .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
   .search-bar { position: relative; margin-bottom: 1.25rem; }
   .search-bar input { width: 100%; padding: 11px 18px 11px 42px; border: 1px solid #ddd; border-radius: 10px; background: #fff; color: #1a1a1a; font-size: 14px; outline: none; transition: border-color 0.15s; }
-  .search-bar input:focus { border-color: #1D9E75; }
+  .search-bar input:focus { border-color: #0F7A59; }
   .search-bar svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; opacity: 0.4; }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
   .chip { padding: 6px 14px; border-radius: 99px; font-size: 12px; cursor: pointer; border: 1px solid #ddd; background: #fff; color: #555; transition: all 0.15s; user-select: none; }
-  .chip:hover { border-color: #1D9E75; color: #0F6E56; }
-  .chip.active { background: #E1F5EE; color: #085041; border-color: #1D9E75; font-weight: 600; }
+  .chip:hover { border-color: #0F7A59; color: #0F6E56; }
+  .chip.active { background: #E1F5EE; color: #085041; border-color: #0F7A59; font-weight: 600; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.5rem; }
   .stat { background: #fff; border-radius: 10px; padding: 14px 16px; border: 1px solid #e8e8e0; }
   .stat-n { font-size: 24px; font-weight: 600; }
   .stat-l { font-size: 12px; color: #666; margin-top: 3px; }
   .n-teal { color: #0F6E56; } .n-blue { color: #185FA5; } .n-amber { color: #854F0B; } .n-red { color: #A32D2D; }
-  .count-bar { font-size: 12px; color: #888; margin-bottom: 10px; }
+  .count-bar { font-size: 12px; color:#6b6b6b; margin-bottom: 10px; }
   .q-list { display: flex; flex-direction: column; gap: 8px; }
   .q-card { background: #fff; border: 1px solid #e8e8e0; border-radius: 12px; overflow: hidden; transition: border-color 0.15s; }
   .q-card:hover { border-color: #c0c0b8; }
@@ -50,7 +50,7 @@
   .q-body p:last-child { margin-bottom: 0; }
   .sec { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin: 14px 0 6px; }
   .cmds { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-  .cmd { background: #f8f7f3; border-radius: 6px; padding: 7px 12px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12px; color: #1a1a1a; border-left: 3px solid #1D9E75; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
+  .cmd { background: #f8f7f3; border-radius: 6px; padding: 7px 12px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 12px; color: #1a1a1a; border-left: 3px solid #0F7A59; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
   .tip { background: #FAEEDA; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #412402; border-left: 3px solid #BA7517; margin-top: 10px; line-height: 1.6; }
   .warn { background: #FCEBEB; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #501313; border-left: 3px solid #E24B4A; margin-top: 10px; line-height: 1.6; }
   .good { background: #EAF3DE; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: #173404; border-left: 3px solid #639922; margin-top: 10px; line-height: 1.6; }
@@ -71,7 +71,7 @@ body {
   --dm-text:       #e8eaec;
   --dm-muted:      #8a9099;
   --dm-cmd-bg:     #1e2123;
-  --dm-cmd-border: #1D9E75;
+  --dm-cmd-border: #0F7A59;
 }
 body.dark {
   background:  var(--dm-bg)      !important;
@@ -93,7 +93,7 @@ body.dark .cmds    { background: transparent; }
 /* filter chips */
 body.dark .chip    { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-muted); }
 body.dark .chip.active,
-body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #1D9E75; }
+body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #0F7A59; }
 
 /* search */
 body.dark .search-bar input,
@@ -112,13 +112,13 @@ body.dark .good    { background: #0d1f0d; color: #7aba5e; }
 body.dark .info    { background: #0d1226; color: #7aa8e0; }
 
 /* interview mode bar */
-body.dark .fm-bar  { background: var(--dm-surface); border-color: #1D9E75; }
+body.dark .fm-bar  { background: var(--dm-surface); border-color: #0F7A59; }
 body.dark .fm-q    { color: var(--dm-text); }
 body.dark .fm-score { color: var(--dm-muted); }
 body.dark .fm-reveal { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-text); }
 
 /* header / portal link */
-body.dark .portal-link { color: #1D9E75; }
+body.dark .portal-link { color: #0F7A59; }
 body.dark .q-num   { color: var(--dm-muted); }
 body.dark .chevron { color: var(--dm-muted); }
 body.dark .count-bar { color: var(--dm-muted); }
@@ -130,12 +130,12 @@ body.dark .sec     { color: var(--dm-muted); }
   padding: 4px 10px; font-size: 13px; cursor: pointer; color: inherit;
   transition: all .14s; flex-shrink: 0;
 }
-.dm-btn:hover { border-color: #1D9E75; }
+.dm-btn:hover { border-color: #0F7A59; }
 body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); color: var(--dm-text); }
 
 /* interview mode toggle */
 .fm-btn {
-  background: #1D9E75; color: #fff; border: none; border-radius: 8px;
+  background: #0F7A59; color: #fff; border: none; border-radius: 8px;
   padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
   transition: background .14s; flex-shrink: 0;
 }
@@ -145,7 +145,7 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 .fm-bar {
   display: none;
   background: #fff;
-  border: 2px solid #1D9E75;
+  border: 2px solid #0F7A59;
   border-radius: 12px;
   padding: 16px 18px;
   margin-bottom: 14px;
@@ -153,8 +153,8 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 }
 .fm-bar.open { display: block; }
 .fm-prog-wrap { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 12px; overflow: hidden; }
-.fm-prog      { height: 4px; background: #1D9E75; border-radius: 99px; transition: width .3s; }
-.fm-meta      { font-size: 11px; color: #888; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.fm-prog      { height: 4px; background: #0F7A59; border-radius: 99px; transition: width .3s; }
+.fm-meta      { font-size: 11px; color:#6b6b6b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .fm-q         { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; color: #1a1a1a; }
 .fm-answer    { display: none; margin-bottom: 14px; }
 .fm-answer.show { display: block; }
@@ -165,10 +165,10 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 .fm-got:hover { background: #d5ecb8; }
 .fm-miss      { padding: 7px 16px; background: #FCEBEB; color: #791F1F; border: 1px solid #f0b0b0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .fm-miss:hover { background: #f9d5d5; }
-.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color: #999; }
+.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color:#6b6b6b; }
 .fm-stop:hover { border-color: #999; color: #555; }
-.fm-score     { font-size: 12px; color: #888; font-weight: 600; }
-.fm-done      { font-size: 14px; font-weight: 700; color: #1D9E75; margin-bottom: 8px; }
+.fm-score     { font-size: 12px; color:#6b6b6b; font-weight: 600; }
+.fm-done      { font-size: 14px; font-weight: 700; color: #0F7A59; margin-bottom: 8px; }
 
 /* toolbar row (count + IM button) */
 .toolbar      { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -178,12 +178,23 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
 <link rel="canonical" href="https://interviewhub.eknathalabs.com/gcp_interview_guide.html">
 <link rel="stylesheet" href="print.css" media="print">
 <link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="GCP Production Interview Guide"><meta property="og:description" content="90 production-grade GCP Production interview questions: IAM and Workload Identity, GKE, VPC, Cloud SQL, BigQuery, Binary Authorization, SCC and FinOps. Free, offline-ready."><meta property="og:url" content="https://interviewhub.eknathalabs.com/gcp_interview_guide.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="GCP Production Interview Guide"><meta name="twitter:description" content="90 production-grade GCP Production interview questions: IAM and Workload Identity, GKE, VPC, Cloud SQL, BigQuery, Binary Authorization, SCC and FinOps. Free, offline-ready."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"GCP Production Interview Guide","description":"90 production-grade GCP Production interview questions: IAM and Workload Identity, GKE, VPC, Cloud SQL, BigQuery, Binary Authorization, SCC and FinOps. Free, offline-ready.","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html","numberOfItems":90,"inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"itemListElement":[{"@type":"ListItem","position":1,"name":"What is the GCP IAM model — how do principals, roles, and policies work together?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-1"},{"@type":"ListItem","position":2,"name":"A service account has too many permissions — how do you audit and enforce least privilege?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-2"},{"@type":"ListItem","position":3,"name":"What is Workload Identity Federation — how does it replace service account keys?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-3"},{"@type":"ListItem","position":4,"name":"IAM policy change accidentally removed access — how do you recover?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-4"},{"@type":"ListItem","position":5,"name":"How does GCP Service Account impersonation work and when should you use it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-5"},{"@type":"ListItem","position":6,"name":"GKE cluster upgrade is failing — how do you troubleshoot and manage it safely?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-6"},{"@type":"ListItem","position":7,"name":"GKE nodes are experiencing high memory pressure — how do you diagnose and fix?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-7"},{"@type":"ListItem","position":8,"name":"How do you configure GKE Workload Identity for a pod to access GCP services?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-8"},{"@type":"ListItem","position":9,"name":"GKE cluster autoscaler is not scaling up — how do you debug?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-9"},{"@type":"ListItem","position":10,"name":"How do you set up a private GKE cluster and what are the connectivity implications?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-10"},{"@type":"ListItem","position":11,"name":"VPC network is misconfigured — traffic between VMs is not working. How do you debug?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-11"},{"@type":"ListItem","position":12,"name":"How does Cloud Load Balancing work in GCP — what type do you choose for which scenario?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-12"},{"@type":"ListItem","position":13,"name":"Cloud NAT is not working — VMs cannot reach the internet. How do you debug?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-13"},{"@type":"ListItem","position":14,"name":"How does VPC peering vs Shared VPC vs VPN differ — when do you use each?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-14"},{"@type":"ListItem","position":15,"name":"DNS resolution is failing for a GCP resource — how do you troubleshoot Cloud DNS?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-15"},{"@type":"ListItem","position":16,"name":"GCS bucket is returning 403 errors — how do you debug access issues?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-16"},{"@type":"ListItem","position":17,"name":"BigQuery query costs are unexpectedly high — how do you investigate and control costs?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-17"},{"@type":"ListItem","position":18,"name":"Cloud Spanner is showing high latency — how do you diagnose performance issues?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-18"},{"@type":"ListItem","position":19,"name":"Cloud SQL instance is not accepting connections — how do you debug?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-19"},{"@type":"ListItem","position":20,"name":"Compute Engine VM is unreachable via SSH — how do you recover access?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-20"},{"@type":"ListItem","position":21,"name":"Cloud Run service is returning 500 errors — how do you debug?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-21"},{"@type":"ListItem","position":22,"name":"VM instance group is not autoscaling as expected — how do you debug MIG autoscaling?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-22"},{"@type":"ListItem","position":23,"name":"How do you set up comprehensive observability in GCP — metrics, logs, and traces?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-23"},{"@type":"ListItem","position":24,"name":"Cloud Logging is missing expected logs — how do you investigate log routing issues?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-24"},{"@type":"ListItem","position":25,"name":"How do you create custom dashboards and alerting policies in Cloud Monitoring?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-25"},{"@type":"ListItem","position":26,"name":"How does VPC Service Controls work — when and how do you configure it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-26"},{"@type":"ListItem","position":27,"name":"Security Command Center is showing high-severity findings — how do you triage and remediate?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-27"},{"@type":"ListItem","position":28,"name":"How do you implement Binary Authorization for GKE — ensuring only verified images run in production?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-28"},{"@type":"ListItem","position":29,"name":"A GCP service account key was accidentally committed to GitHub — what do you do?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-29"},{"@type":"ListItem","position":30,"name":"How do you implement a production-grade CI/CD pipeline on GCP using Cloud Build?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-30"},{"@type":"ListItem","position":31,"name":"Terraform is being used to manage GCP infrastructure — what GCP-specific best practices apply?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-31"},{"@type":"ListItem","position":32,"name":"How do you manage GCP project structure and resource hierarchy at an enterprise scale?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-32"},{"@type":"ListItem","position":33,"name":"GCP bill is unexpectedly high — how do you investigate and optimize costs?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-33"},{"@type":"ListItem","position":34,"name":"GKE cluster costs are too high — what optimization strategies do you apply?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-34"},{"@type":"ListItem","position":35,"name":"How do you implement cost governance and FinOps practices on GCP?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-35"},{"@type":"ListItem","position":36,"name":"How do you manage Organization Policies to enforce guardrails across all GCP projects?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-36"},{"@type":"ListItem","position":37,"name":"Cloud Interconnect is experiencing packet loss — how do you diagnose hybrid connectivity issues?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-37"},{"@type":"ListItem","position":38,"name":"How do you implement multi-cluster GKE architecture for high availability?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-38"},{"@type":"ListItem","position":39,"name":"How do you implement a secure software supply chain on GCP?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-39"},{"@type":"ListItem","position":40,"name":"How would you design a complete GCP Platform Engineering architecture for a growing product company?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-40"},{"@type":"ListItem","position":41,"name":"Basic, predefined and custom roles in GCP IAM: which should you use and why avoid basic roles?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-41"},{"@type":"ListItem","position":42,"name":"What are IAM Conditions and IAM deny policies, and how do they differ from allow policies?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-42"},{"@type":"ListItem","position":43,"name":"What are the risks of the default service accounts in GCP, and how do you remove them from your design?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-43"},{"@type":"ListItem","position":44,"name":"How do you use IAM Recommender and Policy Intelligence to reach least privilege?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-44"},{"@type":"ListItem","position":45,"name":"GKE Autopilot versus Standard: how do you choose?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-45"},{"@type":"ListItem","position":46,"name":"What are GKE release channels and maintenance windows, and how do they keep clusters current safely?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-46"},{"@type":"ListItem","position":47,"name":"How does the GKE Gateway API work compared with classic Ingress?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-47"},{"@type":"ListItem","position":48,"name":"What are GKE node pools, node auto-provisioning and compute classes, and when do you use each?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-48"},{"@type":"ListItem","position":49,"name":"What do Config Sync and Config Connector do in a GitOps setup on GKE?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-49"},{"@type":"ListItem","position":50,"name":"How would you design a Shared VPC for a multi-team organisation on GCP?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-50"},{"@type":"ListItem","position":51,"name":"What are Private Google Access and Private Service Connect, and how do they keep traffic off the internet?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-51"},{"@type":"ListItem","position":52,"name":"How do hierarchical firewall policies and VPC firewall rules work together?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-52"},{"@type":"ListItem","position":53,"name":"How do Cloud DNS private zones, forwarding and peering work for hybrid name resolution?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-53"},{"@type":"ListItem","position":54,"name":"GCS storage classes, Autoclass and lifecycle rules: how do you optimise storage cost?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-54"},{"@type":"ListItem","position":55,"name":"Signed URLs and signed policy documents in Cloud Storage: how do you give temporary access safely?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-55"},{"@type":"ListItem","position":56,"name":"Persistent Disk, Hyperdisk and Filestore: how do you choose block and file storage on GCP?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-56"},{"@type":"ListItem","position":57,"name":"How do managed instance group rolling updates, autohealing and health checks work together?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-57"},{"@type":"ListItem","position":58,"name":"Spot VMs on GCP: how do they work and how do you use them safely?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-58"},{"@type":"ListItem","position":59,"name":"What are OS Login and IAP TCP forwarding, and why use them instead of SSH keys and public IPs?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-59"},{"@type":"ListItem","position":60,"name":"How do you define SLIs and SLOs in Cloud Monitoring and alert on error budget burn?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-60"},{"@type":"ListItem","position":61,"name":"How do Cloud Logging sinks, log-based metrics and exclusion filters work together?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-61"},{"@type":"ListItem","position":62,"name":"What is Google Cloud Managed Service for Prometheus, and when is it better than self-hosting Prometheus?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-62"},{"@type":"ListItem","position":63,"name":"How do you use Secret Manager safely from applications on GCP, and handle rotation?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-63"},{"@type":"ListItem","position":64,"name":"What are customer-managed encryption keys (CMEK) in Cloud KMS, and when are they worth the overhead?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-64"},{"@type":"ListItem","position":65,"name":"Which Cloud Audit Logs types exist, and which must you enable explicitly?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-65"},{"@type":"ListItem","position":66,"name":"What does Cloud Deploy add on top of Cloud Build for delivery to GKE and Cloud Run?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-66"},{"@type":"ListItem","position":67,"name":"How do Cloud Build private pools and triggers work, and why use them for builds that touch private resources?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-67"},{"@type":"ListItem","position":68,"name":"How do committed use discounts work on GCP, and how do they differ from sustained use discounts?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-68"},{"@type":"ListItem","position":69,"name":"How do you set up billing export to BigQuery and labels to attribute GCP costs to teams?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-69"},{"@type":"ListItem","position":70,"name":"BigQuery on-demand versus capacity (slot) pricing: how do you choose and control query cost?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-70"},{"@type":"ListItem","position":71,"name":"GKE pods are Pending with 'Insufficient' errors or IP allocation failures. How do you diagnose it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-71"},{"@type":"ListItem","position":72,"name":"A GKE Ingress or Gateway returns 502 errors and the backend shows as unhealthy. What do you check?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-72"},{"@type":"ListItem","position":73,"name":"A GKE node auto-upgrade broke workloads. How do you reduce the blast radius next time?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-73"},{"@type":"ListItem","position":74,"name":"A pod using Workload Identity cannot access Google APIs and gets 403 or metadata server errors. How do you fix it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-74"},{"@type":"ListItem","position":75,"name":"The GKE cluster autoscaler is not adding nodes though pods are Pending. What are the usual causes on GCP?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-75"},{"@type":"ListItem","position":76,"name":"Cloud Run cannot connect to Cloud SQL or a private service in your VPC. How do you set up connectivity?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-76"},{"@type":"ListItem","position":77,"name":"A Pub/Sub subscription backlog keeps growing. How do you investigate and fix it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-77"},{"@type":"ListItem","position":78,"name":"Cloud NAT drops connections with 'OUT_OF_RESOURCES' or allocation failures under load. What is the cause and fix?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-78"},{"@type":"ListItem","position":79,"name":"A request is denied by VPC Service Controls and the team cannot reach a service from their CI system. How do you investigate and fix it safely?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-79"},{"@type":"ListItem","position":80,"name":"A deployment fails with 'Permission denied' even though the engineer has Owner. Which other layers could be blocking it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-80"},{"@type":"ListItem","position":81,"name":"Terraform on GCP fails with 'API has not been used in project' or 'service account does not have permission'. How do you make it reliable?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-81"},{"@type":"ListItem","position":82,"name":"GKE cannot pull images from Artifact Registry and shows 403 or ImagePullBackOff. What do you check?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-82"},{"@type":"ListItem","position":83,"name":"A large GCP network egress charge appeared. How do you find the traffic and reduce it?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-83"},{"@type":"ListItem","position":84,"name":"Cloud Logging costs have exploded. How do you identify the source and reduce them without losing important logs?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-84"},{"@type":"ListItem","position":85,"name":"A log sink to BigQuery is not receiving data. What do you check?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-85"},{"@type":"ListItem","position":86,"name":"A managed instance group keeps recreating instances in an autohealing loop. How do you stop it and find the cause?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-86"},{"@type":"ListItem","position":87,"name":"A Cloud VPN tunnel is established but BGP is down or routes are missing on-premises. How do you troubleshoot?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-87"},{"@type":"ListItem","position":88,"name":"A Compute Engine persistent disk is almost full. How do you grow it online and avoid a repeat?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-88"},{"@type":"ListItem","position":89,"name":"A Security Command Center finding reports a publicly accessible Cloud Storage bucket. How do you respond?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-89"},{"@type":"ListItem","position":90,"name":"Spot VM or Spot GKE node preemptions are causing batch jobs to fail. How do you make them resilient?","url":"https://interviewhub.eknathalabs.com/gcp_interview_guide.html#card-90"}]}</script>
+<!--/ih-head-->
 </head>
 <body>
 
-<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#1D9E75;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">GCP Production Interview Guide</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">90 questions</span><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
+<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">GCP Production Interview Guide</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">90 questions</span><!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
 
-<div class="container">
+<div class="container" role="main">
   <div class="search-bar">
     <svg viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#555" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="#555" stroke-width="1.5" stroke-linecap="round"/></svg>
     <input type="text" id="search" placeholder="Search questions and answers..." oninput="filterQs()">
@@ -210,7 +221,7 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
   </div>
 
   
-<div class="toolbar"><div class="count-bar" id="count-bar" style="margin:0;font-size:12px;color:#888;"></div><button class="fm-btn" onclick="fmStart()">&#9654; Interview mode</button></div>
+<div class="toolbar"><div class="count-bar" id="count-bar" style="margin:0;font-size:12px;color:#6b6b6b;"></div><button class="fm-btn" onclick="fmStart()">&#9654; Interview mode</button></div>
 <div class="fm-bar" id="fm-bar"><div class="fm-prog-wrap"><div class="fm-prog" id="fm-prog" style="width:0%"></div></div><div class="fm-meta" id="fm-meta">Question 1 of N</div><div class="fm-q" id="fm-q-text"></div><div class="fm-answer" id="fm-answer"></div><div class="fm-actions"><button class="fm-reveal" id="fm-reveal" onclick="fmReveal()">&#128065; Reveal answer</button><button class="fm-got"  id="fm-got"  onclick="fmNext(true)"  style="display:none">&#10003; Got it</button><button class="fm-miss" id="fm-miss" onclick="fmNext(false)" style="display:none">&#10007; Missed it</button><span class="fm-score" id="fm-score"></span><button class="fm-stop" onclick="fmStop()">&#10005; Stop</button></div></div>
 
   <div class="q-list" id="q-list"></div>
@@ -440,14 +451,21 @@ function fmDone() {
 }
 
 </script>
-<script src="spoken/gcp.js"></script>
-<script src="spoken.js"></script>
-<script src="docs/gcp.js"></script>
-<script src="docs.js"></script>
-<script src="diagrams/gcp.js"></script>
-<script src="diagrams.js"></script>
-<script src="deeplink.js"></script>
-<script src="extras.js"></script>
-<script src="i18n.js"></script>
+<script src="spoken/gcp.js" defer></script>
+<script src="spoken.js" defer></script>
+<script src="docs/gcp.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="diagrams/gcp.js" defer></script>
+<script src="diagrams.js" defer></script>
+<script src="deeplink.js" defer></script>
+<script src="extras.js" defer></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
 </body>
 </html>
