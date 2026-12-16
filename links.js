@@ -13,7 +13,7 @@
     resume: { n: 'Resumelytics', d: 'Check your resume against ATS keywords, privately in your browser', u: 'https://resumelytics.eknathalabs.com' }
   };
   var MAP = {
-    kubernetes: ['kubedrill', 'chaos', 'certs', 'marga'], helm: ['kubedrill', 'marga', 'certs'], container_lifecycle: ['kubedrill', 'lce', 'marga'],
+    dr_ha: ['chaos', 'arch', 'marga'], storage_virtualization: ['lce', 'arch', 'marga'], windows_hybrid: ['certs', 'marga', 'lce'], messaging: ['arch', 'marga', 'db'], kubernetes: ['kubedrill', 'chaos', 'certs', 'marga'], helm: ['kubedrill', 'marga', 'certs'], container_lifecycle: ['kubedrill', 'lce', 'marga'],
     sre_reliability: ['chaos', 'marga', 'arch'], observability: ['chaos', 'marga', 'arch'], sre_devops_scenarios: ['chaos', 'kubedrill', 'marga'],
     linux: ['lce', 'certs', 'marga'], coding_scripting: ['lce', 'marga'], python_sre: ['lce', 'marga'], ansible: ['lce', 'marga', 'certs'], git_production: ['lce', 'marga'],
     networking: ['arch', 'marga', 'certs'], database_performance: ['db', 'marga'],

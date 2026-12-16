@@ -52,7 +52,7 @@
   function build() {
     back = doc.createElement('div'); back.className = 'ih-pal-back'; back.hidden = true;
     var box = doc.createElement('div'); box.className = 'ih-pal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Search all questions');
-    input = doc.createElement('input'); input.type = 'text'; input.placeholder = 'Search all 3,700+ questions, pages and commands…'; input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-controls', 'ih-pal-list'); input.setAttribute('aria-label', 'Search'); input.autocomplete = 'off'; input.spellcheck = false;
+    input = doc.createElement('input'); input.type = 'text'; input.placeholder = 'Search all 3,900+ questions, pages and commands…'; input.setAttribute('role', 'combobox'); input.setAttribute('aria-expanded', 'true'); input.setAttribute('aria-controls', 'ih-pal-list'); input.setAttribute('aria-label', 'Search'); input.autocomplete = 'off'; input.spellcheck = false;
     list = doc.createElement('ul'); list.id = 'ih-pal-list'; list.setAttribute('role', 'listbox');
     foot = doc.createElement('div'); foot.className = 'f'; foot.innerHTML = '<span>↑↓ move · Enter open · Esc close · <b>&gt;</b> commands</span><a id="ih-pal-ft" href="search.html">Full-text search ↗</a>';
     box.appendChild(input); box.appendChild(list); box.appendChild(foot); back.appendChild(box); doc.body.appendChild(back);

@@ -77,3 +77,31 @@ html.ih-guide:not(.ih-top-ready) :is(.wrap,.container)::before{content:"";displa
 .lang-pick{font:inherit;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid #d6d6cc;background:#fff;color:#444;cursor:pointer;max-width:110px}
 body.dark .lang-pick{background:#1a1d1f;color:#ddd;border-color:#2e3235}
 @media print{.lang-pick{display:none}}
+.ih-fresh{font-size:12px;line-height:1.5;color:#5f5f5f;margin:6px 0 10px;padding:6px 10px;border-left:3px solid #0F7A59;background:rgba(15,122,89,.06);border-radius:0 6px 6px 0}
+body.dark .ih-fresh{color:#b4b4b4;background:rgba(29,158,117,.10)}
+@media print{.ih-fresh{display:none}}
+/* a11y: contrast floor for older guides (light mode); dark mode keeps its own palette */
+body:not(.dark) .q-num,body:not(.dark) .sec,body:not(.dark) .section-title{color:#6b6b6b!important}
+body:not(.dark) .portal-link{color:#b23f18!important}
+body:not(.dark) .amber,body:not(.dark) [style*="#ba7517" i]{color:#8a5410!important}
+body:not(.dark) [style*="#e24b4a" i]{color:#b83a39!important}
+body:not(.dark) [style*="#639922" i]{color:#4a7a17!important}
+/* a11y: second contrast pass (older guides) */
+body:not(.dark) .tip>b,body:not(.dark) .tip b{color:#7a4a0e!important}
+body:not(.dark) .badge.reliability,body:not(.dark) .badge.cost,body:not(.dark) .badge.cicd,body:not(.dark) .badge.amber{color:#7a4a0e!important}
+body:not(.dark) [style*="#7f77dd" i]{color:#5a52c0!important}
+.fmsbtn{color:#8a4400!important}
+body.dark header>h1{color:#f0f0f0!important}
+body.dark .ekn-btn,body.dark a.ekn-btn{background:#23272b!important;color:#7ab8f5!important}
+body:not(.dark) .page-footer{color:#6b6b6b!important}
+body.dark [style*="#5b6b7b" i]{color:#9fb0c0!important}
+body.dark [style*="#185fa5" i]{color:#6fb0f0!important}
+body.dark [style*="#e24b4a" i]{color:#ff7a79!important}
+body.dark .q-num,body.dark .sec,body.dark .section-title{color:#a9a9a9!important}
+body.dark [style*="#ba7517" i]{color:#e0a040!important}
+body.dark [style*="#7f77dd" i]{color:#a9a3ee!important}
+body:not(.dark) .badge.reliability,body:not(.dark) .badge.cost,body:not(.dark) .badge.cicd{color:#7a4a0e!important}
+body.dark .page-footer{color:#a9a9a9!important}
+body.dark .page-footer a{color:#3fc79a!important}
+body.dark [style*="#0c5c6e" i]{color:#5fc4d9!important}
+body.dark .badge.cicd,body.dark .badge.reliability{background:#3a2a10!important;color:#e0a040!important}

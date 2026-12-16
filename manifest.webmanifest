@@ -1,7 +1,7 @@
 {
   "name": "InterviewHub — DevOps, SRE & Cloud Interview Prep",
   "short_name": "InterviewHub",
-  "description": "3,700+ interview questions with spoken answers, daily drill, flashcards and mock interviews. Free, offline and private.",
+  "description": "3,900+ interview questions with spoken answers, daily drill, flashcards and mock interviews. Free, offline and private.",
   "id": "/index.html",
   "start_url": "./index.html?source=pwa",
   "scope": "./",

@@ -63,6 +63,7 @@ https://cloud.google.com/monitoring/docs
 https://cloud.google.com/nat/docs/overview
 https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
 https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+https://cloud.google.com/pubsub/docs
 https://cloud.google.com/pubsub/docs/overview
 https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy
 https://cloud.google.com/resource-manager/docs/organization-policy/overview
@@ -90,6 +91,7 @@ https://csrc.nist.gov/pubs/sp/800/218/final
 https://csrc.nist.gov/pubs/sp/800/61/r2/final
 https://curl.se/docs/manpage.html
 https://cyclonedx.org/
+https://debezium.io/documentation/
 https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html
 https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html
 https://dev.mysql.com/doc/refman/8.4/en/optimization.html
@@ -242,11 +244,13 @@ https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.ht
 https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html
 https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html
 https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html
+https://docs.ceph.com/
 https://docs.ceph.com/en/latest/
 https://docs.ceph.com/en/latest/rbd/rbd-openstack/
 https://docs.cilium.io/en/stable/
 https://docs.cilium.io/en/stable/overview/intro/
 https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
+https://docs.confluent.io/platform/current/schema-registry/index.html
 https://docs.crossplane.io/
 https://docs.datadoghq.com/
 https://docs.docker.com/
@@ -373,11 +377,13 @@ https://docs.python.org/3/library/urllib.request.html
 https://docs.python.org/3/library/venv.html
 https://docs.ray.io/
 https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9
+https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/index
 https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/index
 https://docs.renovatebot.com/
 https://docs.sigstore.dev/
 https://docs.tigera.io/calico/latest/about/
 https://docs.vllm.ai/
+https://docs.vmware.com/en/VMware-vSphere/index.html
 https://documentation.red-gate.com/flyway
 https://dora.dev/guides/dora-metrics-four-keys/
 https://ebpf.io/what-is-ebpf/
@@ -595,6 +601,7 @@ https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding
 https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar
 https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig
 https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling
+https://learn.microsoft.com/en-us/azure/azure-arc/
 https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview
 https://learn.microsoft.com/en-us/azure/azure-monitor/overview
 https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview
@@ -620,7 +627,9 @@ https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
 https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
 https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
 https://learn.microsoft.com/en-us/azure/role-based-access-control/overview
+https://learn.microsoft.com/en-us/azure/service-bus-messaging/
 https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+https://learn.microsoft.com/en-us/azure/site-recovery/
 https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-overview
 https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview
 https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction
@@ -637,9 +646,15 @@ https://learn.microsoft.com/en-us/azure/well-architected/
 https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/
 https://learn.microsoft.com/en-us/entra/fundamentals/whatis
 https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+https://learn.microsoft.com/en-us/entra/identity/
 https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview
 https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
 https://learn.microsoft.com/en-us/kusto/query/
+https://learn.microsoft.com/en-us/powershell/
+https://learn.microsoft.com/en-us/previous-versions/windows/desktop/policy/group-policy-start-page
+https://learn.microsoft.com/en-us/windows-server/
+https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
 https://letsencrypt.org/docs/
 https://libvirt.org/docs.html
 https://man7.org/linux/man-pages/
@@ -715,6 +730,7 @@ https://prometheus.io/docs/prometheus/latest/storage/
 https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
 https://queue.acm.org/detail.cfm?id=3454124
 https://raft.github.io/
+https://raid.wiki.kernel.org/index.php/Linux_Raid
 https://redis.io/docs/latest/
 https://redis.io/docs/latest/develop/reference/eviction/
 https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
@@ -861,6 +877,7 @@ https://www.postgresql.org/docs/current/tutorial-window.html
 https://www.postgresql.org/docs/current/using-explain.html
 https://www.postgresql.org/docs/current/wal-intro.html
 https://www.pulumi.com/docs/
+https://www.qemu.org/docs/master/
 https://www.rabbitmq.com/docs
 https://www.rabbitmq.com/docs/quorum-queues
 https://www.rfc-editor.org/rfc/rfc1035

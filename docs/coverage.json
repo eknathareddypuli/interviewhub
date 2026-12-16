@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-23",
+ "generated": "2026-12-16",
  "guides": {
   "ai": {
-   "questions": 150,
-   "specific": 90,
-   "fallback": 60,
+   "questions": 156,
+   "specific": 93,
+   "fallback": 63,
    "pct": 60
   },
   "ansible": {
@@ -32,15 +32,15 @@
    "pct": 94
   },
   "behavioral_star": {
-   "questions": 177,
-   "specific": 36,
-   "fallback": 141,
-   "pct": 20
+   "questions": 185,
+   "specific": 40,
+   "fallback": 145,
+   "pct": 22
   },
   "cicd": {
-   "questions": 86,
-   "specific": 69,
-   "fallback": 17,
+   "questions": 92,
+   "specific": 74,
+   "fallback": 18,
    "pct": 80
   },
   "coding_scripting": {
@@ -50,16 +50,16 @@
    "pct": 57
   },
   "container_lifecycle": {
-   "questions": 103,
-   "specific": 88,
-   "fallback": 15,
-   "pct": 85
+   "questions": 108,
+   "specific": 91,
+   "fallback": 17,
+   "pct": 84
   },
   "database_performance": {
-   "questions": 97,
-   "specific": 77,
-   "fallback": 20,
-   "pct": 79
+   "questions": 102,
+   "specific": 80,
+   "fallback": 22,
+   "pct": 78
   },
   "devsecops_security": {
    "questions": 155,
@@ -67,10 +67,16 @@
    "fallback": 10,
    "pct": 94
   },
+  "dr_ha": {
+   "questions": 51,
+   "specific": 36,
+   "fallback": 15,
+   "pct": 71
+  },
   "gcp": {
-   "questions": 90,
-   "specific": 79,
-   "fallback": 11,
+   "questions": 97,
+   "specific": 85,
+   "fallback": 12,
    "pct": 88
   },
   "git_production": {
@@ -80,14 +86,14 @@
    "pct": 92
   },
   "helm": {
-   "questions": 150,
-   "specific": 149,
+   "questions": 153,
+   "specific": 152,
    "fallback": 1,
    "pct": 99
   },
   "kubernetes": {
-   "questions": 170,
-   "specific": 154,
+   "questions": 174,
+   "specific": 158,
    "fallback": 16,
    "pct": 91
   },
@@ -97,6 +103,12 @@
    "fallback": 33,
    "pct": 81
   },
+  "messaging": {
+   "questions": 38,
+   "specific": 29,
+   "fallback": 9,
+   "pct": 76
+  },
   "networking": {
    "questions": 170,
    "specific": 137,
@@ -104,9 +116,9 @@
    "pct": 81
   },
   "observability": {
-   "questions": 80,
-   "specific": 67,
-   "fallback": 13,
+   "questions": 88,
+   "specific": 74,
+   "fallback": 14,
    "pct": 84
   },
   "openstack": {
@@ -139,6 +151,12 @@
    "fallback": 12,
    "pct": 93
   },
+  "storage_virtualization": {
+   "questions": 44,
+   "specific": 28,
+   "fallback": 16,
+   "pct": 64
+  },
   "system_design": {
    "questions": 141,
    "specific": 105,
@@ -146,15 +164,21 @@
    "pct": 74
   },
   "terraform": {
-   "questions": 173,
-   "specific": 159,
-   "fallback": 14,
+   "questions": 177,
+   "specific": 162,
+   "fallback": 15,
    "pct": 92
+  },
+  "windows_hybrid": {
+   "questions": 32,
+   "specific": 25,
+   "fallback": 7,
+   "pct": 78
   }
  },
- "total": 3711,
- "specific": 2951,
- "fallback": 760,
- "pct": 80,
- "uniqueUrls": 795
+ "total": 3932,
+ "specific": 3110,
+ "fallback": 822,
+ "pct": 79,
+ "uniqueUrls": 816
 }
