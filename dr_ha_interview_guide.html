@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="ih-guide">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disaster Recovery &amp; High Availability — InterviewHub</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .2s,color .2s;}
+body.dark{--bg:#161616;--text:#e4e4e0;--surface:#1f1f1f;--border:#2e2e2e;--border-h:#484848;--muted:#a0a0a0;--faint:#606060;--code-bg:#252525;}
+body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#6b6b6b;--code-bg:#f8f7f3;}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:.75rem;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
+.hback{font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid #E1F5EE;background:#E1F5EE;transition:all .14s;white-space:nowrap;}
+.hback:hover{background:#0F7A59;color:#fff;}
+header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120px;}
+.hspan{font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;}
+.dm-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:5px 9px;border-radius:7px;cursor:pointer;font-size:13px;transition:all .14s;}
+.dm-btn:hover{background:var(--border);}
+.container{max-width:900px;margin:0 auto;padding:1.5rem;}
+.search-bar{position:relative;margin-bottom:1rem;}
+.search-bar input{width:100%;padding:10px 16px 10px 40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;outline:none;transition:border-color .15s;}
+.search-bar input:focus{border-color:#0F7A59;}
+.search-bar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.4;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
+.chip{padding:5px 13px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;user-select:none;}
+.chip:hover{border-color:#0F7A59;color:#0F6E56;}
+.chip.active{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.1rem;}
+.stat{background:var(--surface);border-radius:10px;padding:12px 14px;border:1px solid var(--border);}
+.stat-n{font-size:22px;font-weight:700;color:#0F7A59;}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
+.stat-n.red{color:#A32D2D;}
+.count-bar{font-size:12px;color:var(--faint);margin-bottom:8px;}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.fm-start-btn{padding:5px 13px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #E1F5EE;background:#E1F5EE;color:#0F6E56;transition:all .14s;}
+.fm-start-btn:hover{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-bar{background:var(--surface);border:1.5px solid #0F7A59;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;display:none;}
+.fm-bar.on{display:block;}
+.fm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;flex-wrap:wrap;gap:6px;}
+.fm-title{font-size:13px;font-weight:700;color:var(--text);}
+.fm-score{font-size:12px;color:var(--muted);}
+.fm-card{background:var(--code-bg);border-radius:10px;padding:1.1rem;margin-bottom:.7rem;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;}
+.fm-q{font-size:14px;font-weight:600;color:var(--text);line-height:1.5;}
+.fm-ans{display:none;font-size:13px;color:var(--muted);line-height:1.65;max-height:300px;overflow-y:auto;padding:4px;}
+.fm-ans.on{display:block;}
+.fm-ans .cmd{background:var(--surface);border-radius:5px;padding:5px 9px;font-family:monospace;font-size:11px;color:var(--text);border-left:2px solid #0F7A59;margin:3px 0;white-space:pre-wrap;word-break:break-all;display:block;}
+.fm-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:.6rem;}
+.fm-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;}
+.fm-btn:hover{border-color:#0F7A59;color:#0F7A59;}
+.fm-btn.reveal{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-btn.got{background:#EAF3DE;color:#27500A;border-color:#639922;}
+.fm-btn.miss{background:#FCEBEB;color:#791F1F;border-color:#E24B4A;}
+.fm-prog{height:4px;background:var(--border);border-radius:2px;margin-top:.7rem;overflow:hidden;}
+.fm-fill{height:100%;background:#0F7A59;border-radius:2px;transition:width .3s;}
+.q-list{display:flex;flex-direction:column;gap:8px;}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .14s;}
+.q-card:hover{border-color:var(--border-h);}
+.q-header{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;}
+.q-num{font-size:11px;font-weight:600;color:var(--faint);min-width:28px;padding-top:2px;flex-shrink:0;}
+.q-title{font-size:14px;font-weight:600;color:var(--text);flex:1;line-height:1.5;}
+.q-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap;}
+  .badge.fundamentals{background:#E6F1FB;color:#0C447C;}
+  .badge.patterns{background:#E1F5EE;color:#085041;}
+  .badge.backup{background:#EEEDFE;color:#3C3489;}
+  .badge.data{background:#FAEEDA;color:#633806;}
+  .badge.k8s{background:#EAF3DE;color:#27500A;}
+  .badge.cloud{background:#FCEBEB;color:#791F1F;}
+  .badge.failover{background:#F1EFE8;color:#444441;}
+  .badge.testing{background:#FBEAF0;color:#72243E;}
+  .badge.govern{background:#FAC775;color:#412402;}
+
+.chevron{font-size:11px;color:var(--faint);transition:transform .2s;flex-shrink:0;}
+.chevron.open{transform:rotate(180deg);}
+.q-body{display:none;padding:0 16px 16px 56px;border-top:1px solid var(--border);}
+.q-body.open{display:block;}
+.q-body p{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:8px;margin-top:10px;}
+.q-body p:last-child{margin-bottom:0;}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin:12px 0 5px;}
+.cmds{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.cmd{background:var(--code-bg);border-radius:6px;padding:6px 10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--text);border-left:2.5px solid #0F7A59;line-height:1.5;white-space:pre-wrap;word-break:break-all;}
+.tip{background:#FAEEDA;border-radius:7px;padding:9px 13px;font-size:12px;color:#412402;border-left:2.5px solid #BA7517;margin-top:8px;line-height:1.6;}
+.warn{background:#FCEBEB;border-radius:7px;padding:9px 13px;font-size:12px;color:#501313;border-left:2.5px solid #E24B4A;margin-top:8px;line-height:1.6;}
+.good{background:#EAF3DE;border-radius:7px;padding:9px 13px;font-size:12px;color:#173404;border-left:2.5px solid #639922;margin-top:8px;line-height:1.6;}
+.info{background:#EEEDFE;border-radius:7px;padding:9px 13px;font-size:12px;color:#26215C;border-left:2.5px solid #7F77DD;margin-top:8px;line-height:1.6;}
+.tip b,.warn b,.good b,.info b{font-weight:700;}
+body.dark .tip{background:#261a05;color:#FAC775;}
+body.dark .warn{background:#220a0a;color:#F09595;}
+body.dark .good{background:#081408;color:#C0DD97;}
+body.dark .info{background:#0e0b1f;color:#AFA9EC;}
+body.dark .fm-ans .cmd{background:#1a1a1a;}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr);}.q-body{padding-left:16px;}header{padding:.9rem 1rem;}header h1{font-size:13px;}.container{padding:1rem;}}
+
+/* ── DARK MODE VARIABLES ─────────────────────────────── */
+body {
+  --dm-bg:         #111314;
+  --dm-surface:    #1a1d1f;
+  --dm-surface2:   #222629;
+  --dm-border:     #2e3235;
+  --dm-text:       #e8eaec;
+  --dm-muted:      #8a9099;
+  --dm-cmd-bg:     #1e2123;
+  --dm-cmd-border: #0F7A59;
+}
+body.dark {
+  background:  var(--dm-bg)      !important;
+  color:       var(--dm-text)    !important;
+}
+body.dark header,
+body.dark .wrap > *:not(.q-list):not(#q-list) { color: var(--dm-text); }
+
+/* cards */
+body.dark .q-card  { background: var(--dm-surface); border-color: var(--dm-border); }
+body.dark .q-header .q-title { color: var(--dm-text); }
+body.dark .q-body  { border-color: var(--dm-border); }
+body.dark .q-body p { color: var(--dm-muted); }
+
+/* commands */
+body.dark .cmd     { background: var(--dm-cmd-bg); color: #c9d1d9; border-left-color: var(--dm-cmd-border); }
+body.dark .cmds    { background: transparent; }
+
+/* filter chips */
+body.dark .chip    { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-muted); }
+body.dark .chip.active,
+body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #0F7A59; }
+
+/* search */
+body.dark .search-bar input,
+body.dark #search  { background: var(--dm-surface); border-color: var(--dm-border); color: var(--dm-text); }
+body.dark .search-bar input::placeholder,
+body.dark #search::placeholder { color: var(--dm-muted); }
+
+/* stats */
+body.dark .stat    { background: var(--dm-surface); border-color: var(--dm-border); }
+body.dark .stat-l  { color: var(--dm-muted); }
+
+/* tips/warns */
+body.dark .tip     { background: #231c09; color: #d4a847; }
+body.dark .warn    { background: #1f0f0f; color: #e07070; }
+body.dark .good    { background: #0d1f0d; color: #7aba5e; }
+body.dark .info    { background: #0d1226; color: #7aa8e0; }
+
+/* interview mode bar */
+body.dark .fm-bar  { background: var(--dm-surface); border-color: #0F7A59; }
+body.dark .fm-q    { color: var(--dm-text); }
+body.dark .fm-score { color: var(--dm-muted); }
+body.dark .fm-reveal { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-text); }
+
+/* header / portal link */
+body.dark .portal-link { color: #0F7A59; }
+body.dark .q-num   { color: var(--dm-muted); }
+body.dark .chevron { color: var(--dm-muted); }
+body.dark .count-bar { color: var(--dm-muted); }
+body.dark .sec     { color: var(--dm-muted); }
+
+/* dark toggle button */
+.dm-btn {
+  background: none; border: 1px solid #ddd; border-radius: 8px;
+  padding: 4px 10px; font-size: 13px; cursor: pointer; color: inherit;
+  transition: all .14s; flex-shrink: 0;
+}
+.dm-btn:hover { border-color: #0F7A59; }
+body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); color: var(--dm-text); }
+
+/* interview mode toggle */
+.fm-btn {
+  background: #0F7A59; color: #fff; border: none; border-radius: 8px;
+  padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background .14s; flex-shrink: 0;
+}
+.fm-btn:hover { background: #0F6E56; }
+
+/* interview mode bar */
+.fm-bar {
+  display: none;
+  background: #fff;
+  border: 2px solid #0F7A59;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.fm-bar.open { display: block; }
+.fm-prog-wrap { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 12px; overflow: hidden; }
+.fm-prog      { height: 4px; background: #0F7A59; border-radius: 99px; transition: width .3s; }
+.fm-meta      { font-size: 11px; color:#6b6b6b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.fm-q         { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; color: #1a1a1a; }
+.fm-answer    { display: none; margin-bottom: 14px; }
+.fm-answer.show { display: block; }
+.fm-actions   { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fm-reveal    { padding: 7px 16px; border: 1px solid #ddd; border-radius: 8px; background: #f5f5f0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-reveal:hover { background: #eee; }
+.fm-got       { padding: 7px 16px; background: #EAF3DE; color: #27500A; border: 1px solid #b5d88a; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-got:hover { background: #d5ecb8; }
+.fm-miss      { padding: 7px 16px; background: #FCEBEB; color: #791F1F; border: 1px solid #f0b0b0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-miss:hover { background: #f9d5d5; }
+.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color:#6b6b6b; }
+.fm-stop:hover { border-color: #999; color: #555; }
+.fm-score     { font-size: 12px; color:#6b6b6b; font-weight: 600; }
+.fm-done      { font-size: 14px; font-weight: 700; color: #0F7A59; margin-bottom: 8px; }
+
+/* toolbar row (count + IM button) */
+.toolbar      { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+
+</style>
+<meta name="description" content="51 production-grade Disaster recovery and high availability interview questions: RPO/RTO, multi-AZ and multi-region, backup and restore, database DR, failover, DR testing and runbooks.">
+<link rel="canonical" href="https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html">
+<link rel="stylesheet" href="print.css" media="print">
+<link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Disaster Recovery &amp; High Availability — InterviewHub"><meta property="og:description" content="51 production-grade Disaster recovery and high availability interview questions: RPO/RTO, multi-AZ and multi-region, backup and restore, database DR, failover, DR testing and runbooks."><meta property="og:url" content="https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Disaster Recovery &amp; High Availability — InterviewHub"><meta name="twitter:description" content="51 production-grade Disaster recovery and high availability interview questions: RPO/RTO, multi-AZ and multi-region, backup and restore, database DR, failover, DR testing and runbooks."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Disaster Recovery & High Availability — InterviewHub","description":"51 production-grade Disaster recovery and high availability interview questions: RPO/RTO, multi-AZ and multi-region, backup and restore, database DR, failover, DR testing and runbooks.","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html","numberOfItems":51,"inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"itemListElement":[{"@type":"ListItem","position":1,"name":"What is the difference between high availability and disaster recovery?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-1"},{"@type":"ListItem","position":2,"name":"Explain RTO and RPO and how you set them for a service.","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-2"},{"@type":"ListItem","position":3,"name":"What are the common DR strategies, from backup and restore to active-active?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-3"},{"@type":"ListItem","position":4,"name":"What is a failure domain and how do you choose how many to span?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-4"},{"@type":"ListItem","position":5,"name":"How do you calculate availability for a system made of several components?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-5"},{"@type":"ListItem","position":6,"name":"What is the difference between RPO, RTO, MTTR and MTBF?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-6"},{"@type":"ListItem","position":7,"name":"What is graceful degradation and how does it support availability?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-7"},{"@type":"ListItem","position":8,"name":"What does \"five nines\" really mean, and is it a sensible target?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-8"},{"@type":"ListItem","position":9,"name":"Compare active-passive and active-active architectures.","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-9"},{"@type":"ListItem","position":10,"name":"What is split-brain and how do you prevent it?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-10"},{"@type":"ListItem","position":11,"name":"How do load balancers and health checks contribute to high availability?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-11"},{"@type":"ListItem","position":12,"name":"How do you design stateless services so they are easy to make highly available?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-12"},{"@type":"ListItem","position":13,"name":"How would you remove single points of failure from a typical three-tier application?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-13"},{"@type":"ListItem","position":14,"name":"What is a bulkhead and how does it improve resilience?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-14"},{"@type":"ListItem","position":15,"name":"What is the 3-2-1 backup rule and what does the modern version add?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-15"},{"@type":"ListItem","position":16,"name":"What is the difference between full, incremental and differential backups?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-16"},{"@type":"ListItem","position":17,"name":"Why is replication not a backup?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-17"},{"@type":"ListItem","position":18,"name":"How do you make backups ransomware-resilient?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-18"},{"@type":"ListItem","position":19,"name":"How do you verify that backups are actually restorable?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-19"},{"@type":"ListItem","position":20,"name":"How do you back up and restore stateful workloads such as databases consistently?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-20"},{"@type":"ListItem","position":21,"name":"What retention policy would you set, and what factors affect it?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-21"},{"@type":"ListItem","position":22,"name":"How would you back up a SaaS application or cloud control-plane configuration?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-22"},{"@type":"ListItem","position":23,"name":"Compare synchronous and asynchronous replication for DR.","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-23"},{"@type":"ListItem","position":24,"name":"How do you design database failover for PostgreSQL or MySQL?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-24"},{"@type":"ListItem","position":25,"name":"Explain point-in-time recovery and what you need in place to support it.","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-25"},{"@type":"ListItem","position":26,"name":"What are the trade-offs of multi-region databases such as Aurora Global Database, Spanner or Cosmos DB?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-26"},{"@type":"ListItem","position":27,"name":"How do you protect and recover object storage such as S3 or Blob?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-27"},{"@type":"ListItem","position":28,"name":"How do you handle DR for message queues and streaming platforms such as Kafka?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-28"},{"@type":"ListItem","position":29,"name":"How do you back up and restore a Kubernetes cluster?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-29"},{"@type":"ListItem","position":30,"name":"How do you make a Kubernetes application highly available inside a cluster?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-30"},{"@type":"ListItem","position":31,"name":"What are the options for multi-cluster and multi-region Kubernetes resilience?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-31"},{"@type":"ListItem","position":32,"name":"How do you protect stateful workloads and persistent volumes on Kubernetes?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-32"},{"@type":"ListItem","position":33,"name":"What does a DR design on AWS look like using multiple regions?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-33"},{"@type":"ListItem","position":34,"name":"How does DR work on Azure, for example with Site Recovery and paired regions?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-34"},{"@type":"ListItem","position":35,"name":"How do you approach DR on Google Cloud, for example with regional and multi-regional services?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-35"},{"@type":"ListItem","position":36,"name":"What is the pilot light approach and how do you keep it healthy?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-36"},{"@type":"ListItem","position":37,"name":"How does DNS-based failover work and what are its limits?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-37"},{"@type":"ListItem","position":38,"name":"What is the difference between automatic and manual failover, and when should each be used?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-38"},{"@type":"ListItem","position":39,"name":"How do you plan failback after a failover?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-39"},{"@type":"ListItem","position":40,"name":"How do you handle DNS, certificates and secrets during a regional failover?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-40"},{"@type":"ListItem","position":41,"name":"What is a circuit breaker and how does it help during partial failures?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-41"},{"@type":"ListItem","position":42,"name":"How do you test a DR plan? What kinds of exercises exist?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-42"},{"@type":"ListItem","position":43,"name":"What is chaos engineering and how does it relate to DR readiness?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-43"},{"@type":"ListItem","position":44,"name":"You run a DR drill and the failover takes four hours against a one-hour RTO. What do you do?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-44"},{"@type":"ListItem","position":45,"name":"How do you test restoring from backup at scale without disrupting production?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-45"},{"@type":"ListItem","position":46,"name":"What is a game day and how do you run one well?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-46"},{"@type":"ListItem","position":47,"name":"What goes into a good DR runbook?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-47"},{"@type":"ListItem","position":48,"name":"How do you decide which systems get which DR tier?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-48"},{"@type":"ListItem","position":49,"name":"How do DR plans relate to compliance frameworks such as ISO 22301, SOC 2 or PCI DSS?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-49"},{"@type":"ListItem","position":50,"name":"How do you communicate during a major outage or disaster?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-50"},{"@type":"ListItem","position":51,"name":"What would you include in a postmortem after a DR event or test?","url":"https://interviewhub.eknathalabs.com/dr_ha_interview_guide.html#card-51"}]}</script>
+<!--/ih-head-->
+</head>
+<body>
+<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">Disaster Recovery &amp; High Availability — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">51 questions</span><!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
+<div class="container" role="main">
+  <div class="search-bar">
+    <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L14 14"/></svg>
+    <input type="text" id="search" placeholder="Search questions and answers…" oninput="filterQs()">
+  </div>
+  <div class="filters">
+    <div class="chip active" onclick="setFilter('all',this)">All (51)</div>
+    <div class="chip" onclick="setFilter('fundamentals',this)">Fundamentals</div>
+    <div class="chip" onclick="setFilter('patterns',this)">HA Patterns</div>
+    <div class="chip" onclick="setFilter('backup',this)">Backup &amp; Restore</div>
+    <div class="chip" onclick="setFilter('data',this)">Data &amp; Databases</div>
+    <div class="chip" onclick="setFilter('k8s',this)">Kubernetes</div>
+    <div class="chip" onclick="setFilter('cloud',this)">Cloud DR</div>
+    <div class="chip" onclick="setFilter('failover',this)">Failover &amp; Traffic</div>
+    <div class="chip" onclick="setFilter('testing',this)">Testing &amp; Chaos</div>
+    <div class="chip" onclick="setFilter('govern',this)">Runbooks &amp; Governance</div>
+  </div>
+
+  <div class="fm-bar" id="fmBar">
+    <div class="fm-header">
+      <span class="fm-title">&#127183; Interview Mode</span>
+      <span class="fm-score" id="fmScore">0 correct / 0 seen</span>
+    </div>
+    <div class="fm-card"><div class="fm-q" id="fmQ">Press Start to begin…</div></div>
+    <div class="fm-ans" id="fmAns"></div>
+    <div class="fm-btns">
+      <button class="fm-btn reveal" id="fmRev" onclick="fmReveal()">Reveal answer</button>
+      <button class="fm-btn got" id="fmGot" onclick="fmNext(true)" style="display:none">&#10003; Got it</button>
+      <button class="fm-btn miss" id="fmMiss" onclick="fmNext(false)" style="display:none">&#10005; Missed</button>
+      <button class="fm-btn" onclick="fmStop()">&#215; Exit</button>
+    </div>
+    <div class="fm-prog"><div class="fm-fill" id="fmFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">51</div><div class="stat-l">Total questions</div></div>
+    <div class="stat"><div class="stat-n" id="visN">51</div><div class="stat-l">Showing</div></div>
+    <div class="stat"><div class="stat-n" id="viewN">0</div><div class="stat-l">Viewed</div></div>
+    <div class="stat"><div class="stat-n red" id="correctN">0</div><div class="stat-l">Correct in FM</div></div>
+  </div>
+  <div class="toolbar">
+    <span class="count-bar" id="countBar">Showing 51 questions</span>
+    <button class="fm-start-btn" onclick="fmStart()">&#127183; Interview Mode</button>
+  </div>
+  <div class="q-list" id="qList"></div>
+</div>
+<script>
+var QS = [
+  {n:1,tag:"fundamentals",q:"What is the difference between high availability and disaster recovery?",body:"<p>HA keeps a service running through component failures inside one failure domain; DR restores service after the loss of an entire site, region or data set.</p><div class=\"cmds\"><div class=\"cmd\"># HA: survive a node or AZ loss automatically</div><div class=\"cmd\"># DR: recover after a region, account or data-loss event</div></div><div class=\"tip\"><b>Interview tip:</b> Say that HA is about minutes of automatic recovery, DR is about a planned and rehearsed recovery, and that backups alone are neither.</div>"},
+  {n:2,tag:"fundamentals",q:"Explain RTO and RPO and how you set them for a service.",body:"<p>RTO is how long the service can be down; RPO is how much recent data you can afford to lose. Both come from business impact, then drive the architecture and its cost.</p><div class=\"cmds\"><div class=\"cmd\">RTO = time from disaster to service restored</div><div class=\"cmd\">RPO = time between last recoverable copy and the disaster</div></div><div class=\"tip\"><b>Interview tip:</b> Tie each number to cost: the tighter the target, the more expensive the design.</div>"},
+  {n:3,tag:"fundamentals",q:"What are the common DR strategies, from backup and restore to active-active?",body:"<p>Backup and restore, pilot light, warm standby and multi-site active-active trade cost against recovery speed.</p><div class=\"tip\"><b>Interview tip:</b> Draw the spectrum: cheapest and slowest on the left, most expensive and fastest on the right.</div>"},
+  {n:4,tag:"fundamentals",q:"What is a failure domain and how do you choose how many to span?",body:"<p>A failure domain is the set of things that fail together: a host, rack, AZ, region, account or provider. Redundancy only helps if replicas sit in different domains.</p><div class=\"tip\"><b>Interview tip:</b> Mention that logical domains matter too: one bad config push or one account can take down every replica.</div>"},
+  {n:5,tag:"fundamentals",q:"How do you calculate availability for a system made of several components?",body:"<p>Serial dependencies multiply availabilities; redundant parallel components combine as one minus the product of their failure probabilities.</p><div class=\"cmds\"><div class=\"cmd\">serial: A = a1 x a2 x a3</div><div class=\"cmd\">parallel: A = 1 - (1 - a)^n</div></div><div class=\"tip\"><b>Interview tip:</b> Show that adding a hard dependency lowers availability, and that redundancy only helps with independent failures.</div>"},
+  {n:6,tag:"fundamentals",q:"What is the difference between RPO, RTO, MTTR and MTBF?",body:"<p>RPO and RTO are goals set before a disaster; MTBF and MTTR are measured reliability figures from real operations.</p><div class=\"tip\"><b>Interview tip:</b> Say that MTTR is the lever you can improve most cheaply.</div>"},
+  {n:7,tag:"fundamentals",q:"What is graceful degradation and how does it support availability?",body:"<p>Degrading means serving a reduced but useful experience when a dependency fails, instead of failing completely.</p><div class=\"tip\"><b>Interview tip:</b> Give a concrete example such as hiding recommendations but keeping checkout.</div>"},
+  {n:8,tag:"fundamentals",q:"What does \"five nines\" really mean, and is it a sensible target?",body:"<p>Five nines allows about five minutes of downtime a year; it is rarely sensible because the cost rises steeply and dependencies you do not control already limit you.</p><div class=\"cmds\"><div class=\"cmd\">99.9% = 8.8 h/year</div><div class=\"cmd\">99.99% = 52 min/year</div><div class=\"cmd\">99.999% = 5.3 min/year</div></div><div class=\"tip\"><b>Interview tip:</b> Argue from user-visible SLOs and error budgets, not from nines as a badge.</div>"},
+  {n:9,tag:"patterns",q:"Compare active-passive and active-active architectures.",body:"<p>Active-passive keeps a standby idle until failover; active-active serves traffic from all sites at once and needs data that can be written everywhere.</p><div class=\"tip\"><b>Interview tip:</b> The deciding factor is almost always the data layer, not the stateless tier.</div>"},
+  {n:10,tag:"patterns",q:"What is split-brain and how do you prevent it?",body:"<p>Split-brain is when two nodes both believe they are primary after a network partition, leading to divergent writes. Quorum, fencing and leases prevent it.</p><div class=\"tip\"><b>Interview tip:</b> Name the three tools: quorum, fencing (STONITH) and leases with timeouts.</div>"},
+  {n:11,tag:"patterns",q:"How do load balancers and health checks contribute to high availability?",body:"<p>A load balancer spreads traffic and removes unhealthy targets using health checks, so failures are routed around automatically.</p><div class=\"tip\"><b>Interview tip:</b> Warn about shallow health checks and about the load balancer itself being a single point of failure.</div>"},
+  {n:12,tag:"patterns",q:"How do you design stateless services so they are easy to make highly available?",body:"<p>Keep state out of the instance: store sessions, uploads and caches in shared, replicated services so any instance can serve any request.</p><div class=\"tip\"><b>Interview tip:</b> Mention idempotency and twelve-factor style config.</div>"},
+  {n:13,tag:"patterns",q:"How would you remove single points of failure from a typical three-tier application?",body:"<p>Make every tier redundant across zones and check hidden shared dependencies: DNS, certificates, secrets, CI/CD and the control plane.</p><div class=\"tip\"><b>Interview tip:</b> Walk the request path and ask at each hop: what if this disappears?</div>"},
+  {n:14,tag:"patterns",q:"What is a bulkhead and how does it improve resilience?",body:"<p>Bulkheads isolate resources, such as thread pools, queues or clusters, so a failure in one part cannot sink everything.</p><div class=\"tip\"><b>Interview tip:</b> Use the ship analogy and give a concrete resource-pool example.</div>"},
+  {n:15,tag:"backup",q:"What is the 3-2-1 backup rule and what does the modern version add?",body:"<p>Keep three copies on two media types with one off-site; modern guidance adds one immutable or offline copy and zero verified errors (3-2-1-1-0).</p><div class=\"tip\"><b>Interview tip:</b> Link the immutable copy to ransomware, which targets backups first.</div>"},
+  {n:16,tag:"backup",q:"What is the difference between full, incremental and differential backups?",body:"<p>Full copies everything; incremental copies changes since the last backup of any kind; differential copies changes since the last full.</p><div class=\"tip\"><b>Interview tip:</b> Discuss restore time and chain risk, not just backup size.</div>"},
+  {n:17,tag:"backup",q:"Why is replication not a backup?",body:"<p>Replication copies every change including deletes and corruption; a backup keeps point-in-time history you can roll back to.</p><div class=\"tip\"><b>Interview tip:</b> Give the DROP TABLE or ransomware example.</div>"},
+  {n:18,tag:"backup",q:"How do you make backups ransomware-resilient?",body:"<p>Use immutable storage, separate credentials and accounts, offline copies, monitoring for anomalies and regularly tested restores.</p><div class=\"cmds\"><div class=\"cmd\">aws s3api put-object-lock-configuration ...</div><div class=\"cmd\">restic snapshots</div></div><div class=\"tip\"><b>Interview tip:</b> Assume the attacker already has your admin credentials.</div>"},
+  {n:19,tag:"backup",q:"How do you verify that backups are actually restorable?",body:"<p>Automate periodic restores into an isolated environment, run integrity and application-level checks, and track the restore time against RTO.</p><div class=\"tip\"><b>Interview tip:</b> A green backup job only proves a file was written.</div>"},
+  {n:20,tag:"backup",q:"How do you back up and restore stateful workloads such as databases consistently?",body:"<p>Use application-consistent methods: native snapshots with quiesce or log shipping with point-in-time recovery, not a plain file copy of a running database.</p><div class=\"cmds\"><div class=\"cmd\">pg_basebackup -D /backup -X stream -P</div><div class=\"cmd\">archive_command to ship WAL</div></div><div class=\"tip\"><b>Interview tip:</b> Say \"crash-consistent versus application-consistent\".</div>"},
+  {n:21,tag:"backup",q:"What retention policy would you set, and what factors affect it?",body:"<p>Combine short high-frequency retention for fast recovery with longer, sparser retention for compliance and slow-burn corruption, balanced against cost and privacy rules.</p><div class=\"tip\"><b>Interview tip:</b> Mention grandfather-father-son and that deletion obligations such as GDPR also apply.</div>"},
+  {n:22,tag:"backup",q:"How would you back up a SaaS application or cloud control-plane configuration?",body:"<p>The provider protects its platform, not your data and configuration, so export data to your own storage and keep infrastructure and configuration as code.</p><div class=\"tip\"><b>Interview tip:</b> Introduce the shared responsibility model.</div>"},
+  {n:23,tag:"data",q:"Compare synchronous and asynchronous replication for DR.",body:"<p>Synchronous replication waits for the remote copy and gives zero data loss at a latency cost; asynchronous returns immediately and risks losing the most recent writes.</p><div class=\"tip\"><b>Interview tip:</b> Link the choice to distance: synchronous only works well over short, low-latency links.</div>"},
+  {n:24,tag:"data",q:"How do you design database failover for PostgreSQL or MySQL?",body:"<p>Run a primary with replicas, use a cluster manager for leader election and fencing, route clients via a virtual endpoint, and test promotion regularly.</p><div class=\"cmds\"><div class=\"cmd\">patronictl list</div><div class=\"cmd\">SELECT pg_is_in_recovery();</div></div><div class=\"tip\"><b>Interview tip:</b> Name a tool: Patroni, repmgr, Orchestrator, or the managed service equivalent.</div>"},
+  {n:25,tag:"data",q:"Explain point-in-time recovery and what you need in place to support it.",body:"<p>PITR restores a base backup and replays logged changes up to a chosen moment, so you need regular base backups plus continuous log archiving.</p><div class=\"cmds\"><div class=\"cmd\">restore_command = ...</div><div class=\"cmd\">recovery_target_time = \"2026-12-10 14:03:00\"</div></div><div class=\"tip\"><b>Interview tip:</b> It is the answer to \"someone ran DELETE without WHERE at 14:03\".</div>"},
+  {n:26,tag:"data",q:"What are the trade-offs of multi-region databases such as Aurora Global Database, Spanner or Cosmos DB?",body:"<p>They provide cross-region replication with managed failover, but you choose between latency, consistency and write locality, and failover can still lose data or need a manual decision.</p><div class=\"tip\"><b>Interview tip:</b> Do not promise that \"global\" means zero RPO; ask how writes are replicated.</div>"},
+  {n:27,tag:"data",q:"How do you protect and recover object storage such as S3 or Blob?",body:"<p>Enable versioning and object lock, replicate to another region or account, restrict deletes, and keep lifecycle and audit controls.</p><div class=\"cmds\"><div class=\"cmd\">aws s3api put-bucket-versioning --bucket b --versioning-configuration Status=Enabled</div></div><div class=\"tip\"><b>Interview tip:</b> Versioning protects from overwrites; replication protects from region loss; object lock protects from malicious deletion.</div>"},
+  {n:28,tag:"data",q:"How do you handle DR for message queues and streaming platforms such as Kafka?",body:"<p>Replicate topics and consumer offsets to another cluster with a mirroring tool, and design consumers to be idempotent so replays and gaps are safe.</p><div class=\"tip\"><b>Interview tip:</b> Offsets and ordering across clusters are the hard parts.</div>"},
+  {n:29,tag:"k8s",q:"How do you back up and restore a Kubernetes cluster?",body:"<p>Back up etcd for the control plane, cluster objects and persistent volumes with a tool such as Velero, and keep manifests in Git so workloads are reproducible.</p><div class=\"cmds\"><div class=\"cmd\">etcdctl snapshot save snap.db</div><div class=\"cmd\">velero backup create full --include-namespaces \"*\"</div></div><div class=\"tip\"><b>Interview tip:</b> GitOps plus volume snapshots is usually more reliable than restoring a whole cluster.</div>"},
+  {n:30,tag:"k8s",q:"How do you make a Kubernetes application highly available inside a cluster?",body:"<p>Run multiple replicas spread across zones with topology constraints, set PodDisruptionBudgets, use probes and resource requests, and avoid single replicas of critical components.</p><div class=\"cmds\"><div class=\"cmd\">topologySpreadConstraints: maxSkew: 1, topologyKey: topology.kubernetes.io/zone</div></div><div class=\"tip\"><b>Interview tip:</b> Replicas on one node are not HA; mention anti-affinity and spread constraints.</div>"},
+  {n:31,tag:"k8s",q:"What are the options for multi-cluster and multi-region Kubernetes resilience?",body:"<p>Run independent clusters per region with GitOps, route traffic with global load balancing, and keep stateful data replicated outside the cluster or with a purpose-built database.</p><div class=\"tip\"><b>Interview tip:</b> Prefer many small independent clusters over one stretched cluster across regions.</div>"},
+  {n:32,tag:"k8s",q:"How do you protect stateful workloads and persistent volumes on Kubernetes?",body:"<p>Use storage with replication or snapshots, volume snapshot APIs, operators for database-native replication and backups, and restore tests.</p><div class=\"cmds\"><div class=\"cmd\">kubectl get volumesnapshot</div><div class=\"cmd\">kubectl get pvc -A</div></div><div class=\"tip\"><b>Interview tip:</b> For databases prefer an operator that handles replicas and backups, not raw volume copies.</div>"},
+  {n:33,tag:"cloud",q:"What does a DR design on AWS look like using multiple regions?",body:"<p>Replicate data to a second region, keep infrastructure as code ready, use Route 53 or Global Accelerator for traffic shifting, and automate runbooks.</p><div class=\"cmds\"><div class=\"cmd\">aws backup list-recovery-points-by-backup-vault ...</div><div class=\"cmd\">aws route53 change-resource-record-sets ...</div></div><div class=\"tip\"><b>Interview tip:</b> Mention that the control-plane for failover should not live only in the failed region.</div>"},
+  {n:34,tag:"cloud",q:"How does DR work on Azure, for example with Site Recovery and paired regions?",body:"<p>Azure Site Recovery replicates VMs to another region, geo-redundant storage and database geo-replication cover data, and Traffic Manager or Front Door shifts traffic.</p><div class=\"tip\"><b>Interview tip:</b> Mention recovery plans for ordered startup and testing failover without impact.</div>"},
+  {n:35,tag:"cloud",q:"How do you approach DR on Google Cloud, for example with regional and multi-regional services?",body:"<p>Use regional or multi-regional resources where available, cross-region replicas for databases, backups to a separate project and global load balancing.</p><div class=\"tip\"><b>Interview tip:</b> Point out that GCP global load balancers and multi-region storage reduce some work.</div>"},
+  {n:36,tag:"cloud",q:"What is the pilot light approach and how do you keep it healthy?",body:"<p>Pilot light keeps data replicated and core infrastructure defined in the DR site, with compute scaled to zero or minimal, and scales up during a disaster.</p><div class=\"tip\"><b>Interview tip:</b> The risk is drift: the idle part is untested and silently falls behind.</div>"},
+  {n:37,tag:"failover",q:"How does DNS-based failover work and what are its limits?",body:"<p>Health checks update DNS records to point at a healthy site; clients keep old answers until the TTL expires and some resolvers ignore low TTLs.</p><div class=\"cmds\"><div class=\"cmd\">dig +short app.example.com</div><div class=\"cmd\">dig app.example.com | grep -i ttl</div></div><div class=\"tip\"><b>Interview tip:</b> Mention anycast and global load balancers as faster alternatives.</div>"},
+  {n:38,tag:"failover",q:"What is the difference between automatic and manual failover, and when should each be used?",body:"<p>Automatic failover is fast but can trigger on false positives and cause data loss or flapping; manual failover adds a human decision for high-impact, irreversible switches.</p><div class=\"tip\"><b>Interview tip:</b> A common answer: automatic for in-region HA, human-approved for cross-region DR.</div>"},
+  {n:39,tag:"failover",q:"How do you plan failback after a failover?",body:"<p>Rebuild or resync the original site from the new primary, validate data, then switch traffic back in a controlled, ideally planned window.</p><div class=\"tip\"><b>Interview tip:</b> Failback is a second migration; teams often forget to design it.</div>"},
+  {n:40,tag:"failover",q:"How do you handle DNS, certificates and secrets during a regional failover?",body:"<p>Make sure the DR region has its own copies of certificates, secrets, keys and DNS control that do not depend on the failed region.</p><div class=\"tip\"><b>Interview tip:</b> These are the things that break a \"successful\" failover.</div>"},
+  {n:41,tag:"failover",q:"What is a circuit breaker and how does it help during partial failures?",body:"<p>A circuit breaker stops calling a failing dependency after a threshold of errors, returns a fallback quickly, and probes periodically for recovery.</p><div class=\"tip\"><b>Interview tip:</b> Pair it with timeouts, retries with backoff and jitter, and bulkheads.</div>"},
+  {n:42,tag:"testing",q:"How do you test a DR plan? What kinds of exercises exist?",body:"<p>Progress from tabletop walkthroughs to component tests, full failover drills and unannounced game days, measuring RTO and RPO each time.</p><div class=\"tip\"><b>Interview tip:</b> Say that an untested DR plan is a hypothesis.</div>"},
+  {n:43,tag:"testing",q:"What is chaos engineering and how does it relate to DR readiness?",body:"<p>Chaos engineering deliberately injects failures in a controlled way to verify that resilience mechanisms work, using hypotheses and small blast radius.</p><div class=\"cmds\"><div class=\"cmd\">kubectl delete pod -l app=api --grace-period=0</div><div class=\"cmd\">stress/latency injection with Chaos Mesh or Litmus</div></div><div class=\"tip\"><b>Interview tip:</b> Start in staging, with a steady-state hypothesis and an abort button.</div>"},
+  {n:44,tag:"testing",q:"You run a DR drill and the failover takes four hours against a one-hour RTO. What do you do?",body:"<p>Treat it as a valuable finding: break down the timeline, fix the slowest steps, automate, and retest, and tell stakeholders the real RTO until fixed.</p><div class=\"tip\"><b>Interview tip:</b> Show a calm, systematic response: timeline, causes, actions, owner, retest.</div>"},
+  {n:45,tag:"testing",q:"How do you test restoring from backup at scale without disrupting production?",body:"<p>Restore into an isolated account or network on a schedule, automate validation, and measure restore speed against RTO using realistic data volumes.</p><div class=\"tip\"><b>Interview tip:</b> The restore time for terabytes is usually the surprise.</div>"},
+  {n:46,tag:"testing",q:"What is a game day and how do you run one well?",body:"<p>A game day is a planned exercise where a team handles a simulated incident to practise tools, roles and communication; success is measured by learning, not blame.</p><div class=\"tip\"><b>Interview tip:</b> Prepare scenario, roles, observers, safety stops and a debrief.</div>"},
+  {n:47,tag:"govern",q:"What goes into a good DR runbook?",body:"<p>Clear trigger and decision criteria, owners, ordered steps with commands, validation checks, communication templates, rollback and failback, and a revision date.</p><div class=\"tip\"><b>Interview tip:</b> Write it for a tired engineer at 3 am who did not write it.</div>"},
+  {n:48,tag:"govern",q:"How do you decide which systems get which DR tier?",body:"<p>Run a business impact analysis, rank systems by cost of downtime and data loss and by dependencies, then assign tiers with matching RTO, RPO and budget.</p><div class=\"tip\"><b>Interview tip:</b> Include dependency mapping: a tier-one app depending on a tier-three service is really tier three.</div>"},
+  {n:49,tag:"govern",q:"How do DR plans relate to compliance frameworks such as ISO 22301, SOC 2 or PCI DSS?",body:"<p>They require documented, tested continuity and recovery plans with evidence; the plan, test reports, retention and access controls become audit artifacts.</p><div class=\"tip\"><b>Interview tip:</b> Auditors ask for proof of testing, not just the document.</div>"},
+  {n:50,tag:"govern",q:"How do you communicate during a major outage or disaster?",body:"<p>Use pre-defined roles and channels, a status page, regular timed updates with plain language, and an out-of-band channel if normal tools are down.</p><div class=\"tip\"><b>Interview tip:</b> Mention that chat and email may be affected by the same disaster.</div>"},
+  {n:51,tag:"govern",q:"What would you include in a postmortem after a DR event or test?",body:"<p>A blameless timeline, impact, root and contributing causes, what worked, measured RTO and RPO versus targets, and prioritised actions with owners and dates.</p><div class=\"tip\"><b>Interview tip:</b> Focus on systems and process, not people, and follow up on the actions.</div>"}
+];
+var activeFilter='all', openCards=new Set(), viewedCount=0;
+var fmQ=[], fmIdx=0, fmCorrect=0, fmSeen=0;
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  document.getElementById('dmb').textContent=document.body.classList.contains('dark')?'\u2600':'\u263e';
+  try{localStorage.setItem('eklabs_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){}
+}
+(function(){try{if(localStorage.getItem('eklabs_dark')==='1'){document.body.classList.add('dark');document.getElementById('dmb').textContent='\u2600';}}catch(e){}}());
+
+function badge(tag){
+  var L={'fundamentals':'Fundamentals','patterns':'HA Patterns','backup':'Backup & Restore','data':'Data & Databases','k8s':'Kubernetes','cloud':'Cloud DR','failover':'Failover & Traffic','testing':'Testing & Chaos','govern':'Runbooks & Governance'};
+  return '<span class="badge '+tag+'">'+(L[tag]||tag)+'</span>';
+}
+function render(qs){
+  document.getElementById('countBar').textContent='Showing '+qs.length+' of 51 questions';
+  document.getElementById('visN').textContent=qs.length;
+  document.getElementById('qList').innerHTML=qs.map(function(q){
+    var open=openCards.has(q.n);
+    return '<div class="q-card" id="card-'+q.n+'">'
+      +'<div class="q-header" onclick="toggle('+q.n+')">'
+      +'<span class="q-num">Q'+q.n+'</span>'
+      +'<span class="q-title">'+q.q+'</span>'
+      +'<div class="q-right">'+badge(q.tag)
+      +'<span class="chevron'+(open?' open':'')+'" id="chev-'+q.n+'">&#9660;</span>'
+      +'</div></div>'
+      +'<div class="q-body'+(open?' open':'')+'" id="body-'+q.n+'">'+q.body+'</div>'
+      +'</div>';
+  }).join('');
+}
+function toggle(n){
+  var b=document.getElementById('body-'+n), c=document.getElementById('chev-'+n);
+  if(openCards.has(n)){openCards.delete(n);b.classList.remove('open');c.classList.remove('open');}
+  else{openCards.add(n);b.classList.add('open');c.classList.add('open');viewedCount++;document.getElementById('viewN').textContent=viewedCount;}
+}
+function setFilter(f,el){
+  activeFilter=f;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');filterQs();
+}
+function filterQs(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var filtered=QS;
+  if(activeFilter!=='all') filtered=filtered.filter(function(x){return x.tag===activeFilter;});
+  if(q) filtered=filtered.filter(function(x){return x.q.toLowerCase().indexOf(q)!==-1||x.body.toLowerCase().indexOf(q)!==-1;});
+  render(filtered);
+}
+function fmStart(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var pool=QS.slice();
+  if(activeFilter!=='all') pool=pool.filter(function(x){return x.tag===activeFilter;});
+  if(q) pool=pool.filter(function(x){return x.q.toLowerCase().indexOf(q)!==-1||x.body.toLowerCase().indexOf(q)!==-1;});
+  if(!pool.length){alert('No questions match the current filter.');return;}
+  fmQ=pool.sort(function(){return Math.random()-.5;});
+  fmIdx=0;fmCorrect=0;fmSeen=0;
+  document.getElementById('fmBar').classList.add('on');
+  fmShow();
+}
+function fmShow(){
+  if(fmIdx>=fmQ.length){
+    document.getElementById('fmQ').textContent='Done! '+fmCorrect+'/'+fmQ.length+' correct';
+    document.getElementById('fmAns').classList.remove('on');
+    document.getElementById('fmRev').style.display='none';
+    document.getElementById('fmGot').style.display='none';
+    document.getElementById('fmMiss').style.display='none';
+    document.getElementById('fmFill').style.width='100%';
+    return;
+  }
+  var item=fmQ[fmIdx];
+  document.getElementById('fmQ').textContent='Q'+item.n+' — '+item.q;
+  document.getElementById('fmAns').innerHTML=item.body;
+  document.getElementById('fmAns').classList.remove('on');
+  document.getElementById('fmRev').style.display='';
+  document.getElementById('fmGot').style.display='none';
+  document.getElementById('fmMiss').style.display='none';
+  document.getElementById('fmFill').style.width=Math.round(fmIdx/fmQ.length*100)+'%';
+  document.getElementById('fmScore').textContent=fmCorrect+' correct / '+fmSeen+' seen';
+}
+function fmReveal(){
+  document.getElementById('fmAns').classList.add('on');
+  document.getElementById('fmRev').style.display='none';
+  document.getElementById('fmGot').style.display='';
+  document.getElementById('fmMiss').style.display='';
+  fmSeen++;
+}
+function fmNext(ok){
+  if(ok){fmCorrect++;document.getElementById('correctN').textContent=fmCorrect;}
+  fmIdx++;fmShow();
+}
+function fmStop(){document.getElementById('fmBar').classList.remove('on');}
+render(QS);
+
+
+/* ── DARK MODE ────────────────────── */
+(function(){
+  var saved = localStorage.getItem('ekn-dark');
+  if (saved === '1') document.body.classList.add('dark');
+})();
+function toggleDark() {
+  var on = document.body.classList.toggle('dark');
+  localStorage.setItem('ekn-dark', on ? '1' : '0');
+  var btn = document.getElementById('dm-btn');
+  if (btn) btn.textContent = on ? '☀ Light' : '☾ Dark';
+}
+
+/* ── INTERVIEW MODE ───────────────── */
+var fmAll = [], fmIdx = 0, fmGot = 0, fmTotal = 0;
+
+function fmStart() {
+  // collect currently visible QS
+  fmAll = [];
+  var cards = document.querySelectorAll('.q-card');
+  cards.forEach(function(c) {
+    var n = parseInt(c.id.replace('card-',''));
+    var q = QS.find ? QS.find(function(x){ return x.n === n; })
+                    : (function(){ for(var i=0;i<QS.length;i++){ if(QS[i].n===n) return QS[i]; } })();
+    if (q) fmAll.push(q);
+  });
+  // shuffle
+  for (var i = fmAll.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = fmAll[i]; fmAll[i] = fmAll[j]; fmAll[j] = tmp;
+  }
+  fmIdx = 0; fmGot = 0; fmTotal = fmAll.length;
+  var bar = document.getElementById('fm-bar');
+  if (bar) { bar.classList.add('open'); fmShow(); }
+}
+function fmShow() {
+  var bar = document.getElementById('fm-bar');
+  if (!bar || fmIdx >= fmTotal) { fmDone(); return; }
+  var q = fmAll[fmIdx];
+  var pct = fmTotal > 0 ? Math.round((fmIdx/fmTotal)*100) : 0;
+  document.getElementById('fm-prog').style.width = pct + '%';
+  document.getElementById('fm-meta').textContent = 'Question ' + (fmIdx+1) + ' of ' + fmTotal;
+  document.getElementById('fm-q-text').textContent = q.q;
+  document.getElementById('fm-answer').innerHTML = q.body;
+  document.getElementById('fm-answer').classList.remove('show');
+  document.getElementById('fm-reveal').style.display = '';
+  document.getElementById('fm-got').style.display    = 'none';
+  document.getElementById('fm-miss').style.display   = 'none';
+  document.getElementById('fm-score').textContent    = fmGot + ' / ' + fmIdx + ' correct';
+}
+function fmReveal() {
+  document.getElementById('fm-answer').classList.add('show');
+  document.getElementById('fm-reveal').style.display = 'none';
+  document.getElementById('fm-got').style.display    = '';
+  document.getElementById('fm-miss').style.display   = '';
+}
+function fmNext(ok) {
+  if (ok) fmGot++;
+  fmIdx++;
+  fmShow();
+}
+function fmStop() {
+  var bar = document.getElementById('fm-bar');
+  if (bar) bar.classList.remove('open');
+}
+function fmDone() {
+  var bar = document.getElementById('fm-bar');
+  if (!bar) return;
+  bar.innerHTML = '<div class="fm-done">&#127881; Session complete! You got <strong>' + fmGot + ' / ' + fmTotal + '</strong> correct.</div>'
+    + '<button class="fm-stop" onclick="fmStop()">Close</button>';
+}
+
+</script>
+<script src="spoken/dr_ha.js" defer></script>
+<script src="spoken.js" defer></script>
+<script src="docs/dr_ha.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="diagrams/dr_ha.js" defer></script>
+<script src="diagrams.js" defer></script>
+<script src="deeplink.js" defer></script>
+<script src="extras.js" defer></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
+</body>
+</html>

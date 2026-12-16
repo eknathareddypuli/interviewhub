@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="ih-guide">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows, PowerShell &amp; Hybrid Identity — InterviewHub</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .2s,color .2s;}
+body.dark{--bg:#161616;--text:#e4e4e0;--surface:#1f1f1f;--border:#2e2e2e;--border-h:#484848;--muted:#a0a0a0;--faint:#606060;--code-bg:#252525;}
+body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#6b6b6b;--code-bg:#f8f7f3;}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:.75rem;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
+.hback{font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid #E1F5EE;background:#E1F5EE;transition:all .14s;white-space:nowrap;}
+.hback:hover{background:#0F7A59;color:#fff;}
+header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120px;}
+.hspan{font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;}
+.dm-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:5px 9px;border-radius:7px;cursor:pointer;font-size:13px;transition:all .14s;}
+.dm-btn:hover{background:var(--border);}
+.container{max-width:900px;margin:0 auto;padding:1.5rem;}
+.search-bar{position:relative;margin-bottom:1rem;}
+.search-bar input{width:100%;padding:10px 16px 10px 40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;outline:none;transition:border-color .15s;}
+.search-bar input:focus{border-color:#0F7A59;}
+.search-bar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.4;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
+.chip{padding:5px 13px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;user-select:none;}
+.chip:hover{border-color:#0F7A59;color:#0F6E56;}
+.chip.active{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.1rem;}
+.stat{background:var(--surface);border-radius:10px;padding:12px 14px;border:1px solid var(--border);}
+.stat-n{font-size:22px;font-weight:700;color:#0F7A59;}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
+.stat-n.red{color:#A32D2D;}
+.count-bar{font-size:12px;color:var(--faint);margin-bottom:8px;}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.fm-start-btn{padding:5px 13px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #E1F5EE;background:#E1F5EE;color:#0F6E56;transition:all .14s;}
+.fm-start-btn:hover{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-bar{background:var(--surface);border:1.5px solid #0F7A59;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;display:none;}
+.fm-bar.on{display:block;}
+.fm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;flex-wrap:wrap;gap:6px;}
+.fm-title{font-size:13px;font-weight:700;color:var(--text);}
+.fm-score{font-size:12px;color:var(--muted);}
+.fm-card{background:var(--code-bg);border-radius:10px;padding:1.1rem;margin-bottom:.7rem;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;}
+.fm-q{font-size:14px;font-weight:600;color:var(--text);line-height:1.5;}
+.fm-ans{display:none;font-size:13px;color:var(--muted);line-height:1.65;max-height:300px;overflow-y:auto;padding:4px;}
+.fm-ans.on{display:block;}
+.fm-ans .cmd{background:var(--surface);border-radius:5px;padding:5px 9px;font-family:monospace;font-size:11px;color:var(--text);border-left:2px solid #0F7A59;margin:3px 0;white-space:pre-wrap;word-break:break-all;display:block;}
+.fm-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:.6rem;}
+.fm-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;}
+.fm-btn:hover{border-color:#0F7A59;color:#0F7A59;}
+.fm-btn.reveal{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-btn.got{background:#EAF3DE;color:#27500A;border-color:#639922;}
+.fm-btn.miss{background:#FCEBEB;color:#791F1F;border-color:#E24B4A;}
+.fm-prog{height:4px;background:var(--border);border-radius:2px;margin-top:.7rem;overflow:hidden;}
+.fm-fill{height:100%;background:#0F7A59;border-radius:2px;transition:width .3s;}
+.q-list{display:flex;flex-direction:column;gap:8px;}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .14s;}
+.q-card:hover{border-color:var(--border-h);}
+.q-header{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;}
+.q-num{font-size:11px;font-weight:600;color:var(--faint);min-width:28px;padding-top:2px;flex-shrink:0;}
+.q-title{font-size:14px;font-weight:600;color:var(--text);flex:1;line-height:1.5;}
+.q-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap;}
+  .badge.windows{background:#E6F1FB;color:#0C447C;}
+  .badge.powershell{background:#E1F5EE;color:#085041;}
+  .badge.ad{background:#EEEDFE;color:#3C3489;}
+  .badge.entra{background:#FAEEDA;color:#633806;}
+  .badge.gpo{background:#EAF3DE;color:#27500A;}
+  .badge.security{background:#FCEBEB;color:#791F1F;}
+  .badge.azure{background:#F1EFE8;color:#444441;}
+  .badge.trouble{background:#FBEAF0;color:#72243E;}
+
+.chevron{font-size:11px;color:var(--faint);transition:transform .2s;flex-shrink:0;}
+.chevron.open{transform:rotate(180deg);}
+.q-body{display:none;padding:0 16px 16px 56px;border-top:1px solid var(--border);}
+.q-body.open{display:block;}
+.q-body p{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:8px;margin-top:10px;}
+.q-body p:last-child{margin-bottom:0;}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin:12px 0 5px;}
+.cmds{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.cmd{background:var(--code-bg);border-radius:6px;padding:6px 10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--text);border-left:2.5px solid #0F7A59;line-height:1.5;white-space:pre-wrap;word-break:break-all;}
+.tip{background:#FAEEDA;border-radius:7px;padding:9px 13px;font-size:12px;color:#412402;border-left:2.5px solid #BA7517;margin-top:8px;line-height:1.6;}
+.warn{background:#FCEBEB;border-radius:7px;padding:9px 13px;font-size:12px;color:#501313;border-left:2.5px solid #E24B4A;margin-top:8px;line-height:1.6;}
+.good{background:#EAF3DE;border-radius:7px;padding:9px 13px;font-size:12px;color:#173404;border-left:2.5px solid #639922;margin-top:8px;line-height:1.6;}
+.info{background:#EEEDFE;border-radius:7px;padding:9px 13px;font-size:12px;color:#26215C;border-left:2.5px solid #7F77DD;margin-top:8px;line-height:1.6;}
+.tip b,.warn b,.good b,.info b{font-weight:700;}
+body.dark .tip{background:#261a05;color:#FAC775;}
+body.dark .warn{background:#220a0a;color:#F09595;}
+body.dark .good{background:#081408;color:#C0DD97;}
+body.dark .info{background:#0e0b1f;color:#AFA9EC;}
+body.dark .fm-ans .cmd{background:#1a1a1a;}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr);}.q-body{padding-left:16px;}header{padding:.9rem 1rem;}header h1{font-size:13px;}.container{padding:1rem;}}
+
+/* ── DARK MODE VARIABLES ─────────────────────────────── */
+body {
+  --dm-bg:         #111314;
+  --dm-surface:    #1a1d1f;
+  --dm-surface2:   #222629;
+  --dm-border:     #2e3235;
+  --dm-text:       #e8eaec;
+  --dm-muted:      #8a9099;
+  --dm-cmd-bg:     #1e2123;
+  --dm-cmd-border: #0F7A59;
+}
+body.dark {
+  background:  var(--dm-bg)      !important;
+  color:       var(--dm-text)    !important;
+}
+body.dark header,
+body.dark .wrap > *:not(.q-list):not(#q-list) { color: var(--dm-text); }
+
+/* cards */
+body.dark .q-card  { background: var(--dm-surface); border-color: var(--dm-border); }
+body.dark .q-header .q-title { color: var(--dm-text); }
+body.dark .q-body  { border-color: var(--dm-border); }
+body.dark .q-body p { color: var(--dm-muted); }
+
+/* commands */
+body.dark .cmd     { background: var(--dm-cmd-bg); color: #c9d1d9; border-left-color: var(--dm-cmd-border); }
+body.dark .cmds    { background: transparent; }
+
+/* filter chips */
+body.dark .chip    { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-muted); }
+body.dark .chip.active,
+body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #0F7A59; }
+
+/* search */
+body.dark .search-bar input,
+body.dark #search  { background: var(--dm-surface); border-color: var(--dm-border); color: var(--dm-text); }
+body.dark .search-bar input::placeholder,
+body.dark #search::placeholder { color: var(--dm-muted); }
+
+/* stats */
+body.dark .stat    { background: var(--dm-surface); border-color: var(--dm-border); }
+body.dark .stat-l  { color: var(--dm-muted); }
+
+/* tips/warns */
+body.dark .tip     { background: #231c09; color: #d4a847; }
+body.dark .warn    { background: #1f0f0f; color: #e07070; }
+body.dark .good    { background: #0d1f0d; color: #7aba5e; }
+body.dark .info    { background: #0d1226; color: #7aa8e0; }
+
+/* interview mode bar */
+body.dark .fm-bar  { background: var(--dm-surface); border-color: #0F7A59; }
+body.dark .fm-q    { color: var(--dm-text); }
+body.dark .fm-score { color: var(--dm-muted); }
+body.dark .fm-reveal { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-text); }
+
+/* header / portal link */
+body.dark .portal-link { color: #0F7A59; }
+body.dark .q-num   { color: var(--dm-muted); }
+body.dark .chevron { color: var(--dm-muted); }
+body.dark .count-bar { color: var(--dm-muted); }
+body.dark .sec     { color: var(--dm-muted); }
+
+/* dark toggle button */
+.dm-btn {
+  background: none; border: 1px solid #ddd; border-radius: 8px;
+  padding: 4px 10px; font-size: 13px; cursor: pointer; color: inherit;
+  transition: all .14s; flex-shrink: 0;
+}
+.dm-btn:hover { border-color: #0F7A59; }
+body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); color: var(--dm-text); }
+
+/* interview mode toggle */
+.fm-btn {
+  background: #0F7A59; color: #fff; border: none; border-radius: 8px;
+  padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background .14s; flex-shrink: 0;
+}
+.fm-btn:hover { background: #0F6E56; }
+
+/* interview mode bar */
+.fm-bar {
+  display: none;
+  background: #fff;
+  border: 2px solid #0F7A59;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.fm-bar.open { display: block; }
+.fm-prog-wrap { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 12px; overflow: hidden; }
+.fm-prog      { height: 4px; background: #0F7A59; border-radius: 99px; transition: width .3s; }
+.fm-meta      { font-size: 11px; color:#6b6b6b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.fm-q         { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; color: #1a1a1a; }
+.fm-answer    { display: none; margin-bottom: 14px; }
+.fm-answer.show { display: block; }
+.fm-actions   { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fm-reveal    { padding: 7px 16px; border: 1px solid #ddd; border-radius: 8px; background: #f5f5f0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-reveal:hover { background: #eee; }
+.fm-got       { padding: 7px 16px; background: #EAF3DE; color: #27500A; border: 1px solid #b5d88a; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-got:hover { background: #d5ecb8; }
+.fm-miss      { padding: 7px 16px; background: #FCEBEB; color: #791F1F; border: 1px solid #f0b0b0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-miss:hover { background: #f9d5d5; }
+.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color:#6b6b6b; }
+.fm-stop:hover { border-color: #999; color: #555; }
+.fm-score     { font-size: 12px; color:#6b6b6b; font-weight: 600; }
+.fm-done      { font-size: 14px; font-weight: 700; color: #0F7A59; margin-bottom: 8px; }
+
+/* toolbar row (count + IM button) */
+.toolbar      { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+
+</style>
+<meta name="description" content="32 production-grade Windows Server, PowerShell, Active Directory, Entra ID and hybrid identity interview questions for infrastructure and platform engineers.">
+<link rel="canonical" href="https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html">
+<link rel="stylesheet" href="print.css" media="print">
+<link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Windows, PowerShell &amp; Hybrid Identity — InterviewHub"><meta property="og:description" content="32 production-grade Windows Server, PowerShell, Active Directory, Entra ID and hybrid identity interview questions for infrastructure and platform engineers."><meta property="og:url" content="https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Windows, PowerShell &amp; Hybrid Identity — InterviewHub"><meta name="twitter:description" content="32 production-grade Windows Server, PowerShell, Active Directory, Entra ID and hybrid identity interview questions for infrastructure and platform engineers."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Windows, PowerShell & Hybrid Identity — InterviewHub","description":"32 production-grade Windows Server, PowerShell, Active Directory, Entra ID and hybrid identity interview questions for infrastructure and platform engineers.","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html","numberOfItems":32,"inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"itemListElement":[{"@type":"ListItem","position":1,"name":"Walk through the Windows boot process and how you troubleshoot a failure to boot.","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-1"},{"@type":"ListItem","position":2,"name":"How do Windows services, scheduled tasks and the event log help you operate servers?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-2"},{"@type":"ListItem","position":3,"name":"How do you patch Windows servers at scale with minimal risk?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-3"},{"@type":"ListItem","position":4,"name":"What is Windows Server Failover Clustering and how do quorum and witnesses work?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-4"},{"@type":"ListItem","position":5,"name":"How do you harden a Windows Server?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-5"},{"@type":"ListItem","position":6,"name":"Explain the PowerShell pipeline and why it passes objects instead of text.","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-6"},{"@type":"ListItem","position":7,"name":"How do you write a robust PowerShell function or script for production use?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-7"},{"@type":"ListItem","position":8,"name":"How does PowerShell remoting work and how do you secure it?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-8"},{"@type":"ListItem","position":9,"name":"How do you manage Azure and Microsoft 365 with PowerShell at scale?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-9"},{"@type":"ListItem","position":10,"name":"How do you use PowerShell Desired State Configuration or modern alternatives to enforce configuration?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-10"},{"@type":"ListItem","position":11,"name":"Explain the core components of Active Directory: domains, forests, sites, OUs and FSMO roles.","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-11"},{"@type":"ListItem","position":12,"name":"How does Kerberos authentication work in Active Directory?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-12"},{"@type":"ListItem","position":13,"name":"How do you troubleshoot Active Directory replication problems?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-13"},{"@type":"ListItem","position":14,"name":"How do you secure Active Directory against common attacks such as pass-the-hash and Golden Ticket?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-14"},{"@type":"ListItem","position":15,"name":"How do you back up and recover Active Directory?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-15"},{"@type":"ListItem","position":16,"name":"How does Group Policy processing order work and how do you troubleshoot it?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-16"},{"@type":"ListItem","position":17,"name":"What is the difference between Group Policy and Intune, and how do they coexist?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-17"},{"@type":"ListItem","position":18,"name":"Explain the options for hybrid identity: Entra Connect Sync, cloud sync, password hash sync, pass-through authentication and federation.","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-18"},{"@type":"ListItem","position":19,"name":"How does Conditional Access work and what are good baseline policies?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-19"},{"@type":"ListItem","position":20,"name":"What is the difference between Entra-joined, hybrid-joined and registered devices?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-20"},{"@type":"ListItem","position":21,"name":"How do you secure privileged access in Entra ID using PIM and least privilege?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-21"},{"@type":"ListItem","position":22,"name":"How do managed identities and workload identity federation improve security for applications?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-22"},{"@type":"ListItem","position":23,"name":"What is BitLocker and how do you manage keys and recovery at scale?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-23"},{"@type":"ListItem","position":24,"name":"What are Windows Defender and attack surface reduction, and how do you tune them?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-24"},{"@type":"ListItem","position":25,"name":"How do you manage local administrator passwords and privileged access on Windows servers?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-25"},{"@type":"ListItem","position":26,"name":"How do you extend on-premises Windows servers into Azure management with Azure Arc?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-26"},{"@type":"ListItem","position":27,"name":"How do you design connectivity between on-premises and Azure: VPN versus ExpressRoute?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-27"},{"@type":"ListItem","position":28,"name":"How do you set up hybrid DNS between on-premises Active Directory and Azure?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-28"},{"@type":"ListItem","position":29,"name":"A user cannot log in to a domain-joined PC: \"trust relationship between this workstation and the primary domain failed\". What do you do?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-29"},{"@type":"ListItem","position":30,"name":"Users report slow logons. How do you find the cause?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-30"},{"@type":"ListItem","position":31,"name":"An Entra Connect sync stops or users are not syncing. How do you troubleshoot?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-31"},{"@type":"ListItem","position":32,"name":"How do you investigate a suspected compromised account in a hybrid environment?","url":"https://interviewhub.eknathalabs.com/windows_hybrid_interview_guide.html#card-32"}]}</script>
+<!--/ih-head-->
+</head>
+<body>
+<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">Windows, PowerShell &amp; Hybrid Identity — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">32 questions</span><!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
+<div class="container" role="main">
+  <div class="search-bar">
+    <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L14 14"/></svg>
+    <input type="text" id="search" placeholder="Search questions and answers…" oninput="filterQs()">
+  </div>
+  <div class="filters">
+    <div class="chip active" onclick="setFilter('all',this)">All (32)</div>
+    <div class="chip" onclick="setFilter('windows',this)">Windows Server</div>
+    <div class="chip" onclick="setFilter('powershell',this)">PowerShell</div>
+    <div class="chip" onclick="setFilter('ad',this)">Active Directory</div>
+    <div class="chip" onclick="setFilter('entra',this)">Entra ID &amp; Hybrid</div>
+    <div class="chip" onclick="setFilter('gpo',this)">GPO &amp; Config</div>
+    <div class="chip" onclick="setFilter('security',this)">Security</div>
+    <div class="chip" onclick="setFilter('azure',this)">Azure Hybrid</div>
+    <div class="chip" onclick="setFilter('trouble',this)">Troubleshooting</div>
+  </div>
+
+  <div class="fm-bar" id="fmBar">
+    <div class="fm-header">
+      <span class="fm-title">&#127183; Interview Mode</span>
+      <span class="fm-score" id="fmScore">0 correct / 0 seen</span>
+    </div>
+    <div class="fm-card"><div class="fm-q" id="fmQ">Press Start to begin…</div></div>
+    <div class="fm-ans" id="fmAns"></div>
+    <div class="fm-btns">
+      <button class="fm-btn reveal" id="fmRev" onclick="fmReveal()">Reveal answer</button>
+      <button class="fm-btn got" id="fmGot" onclick="fmNext(true)" style="display:none">&#10003; Got it</button>
+      <button class="fm-btn miss" id="fmMiss" onclick="fmNext(false)" style="display:none">&#10005; Missed</button>
+      <button class="fm-btn" onclick="fmStop()">&#215; Exit</button>
+    </div>
+    <div class="fm-prog"><div class="fm-fill" id="fmFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">32</div><div class="stat-l">Total questions</div></div>
+    <div class="stat"><div class="stat-n" id="visN">32</div><div class="stat-l">Showing</div></div>
+    <div class="stat"><div class="stat-n" id="viewN">0</div><div class="stat-l">Viewed</div></div>
+    <div class="stat"><div class="stat-n red" id="correctN">0</div><div class="stat-l">Correct in FM</div></div>
+  </div>
+  <!--ih-fresh--><p class="ih-fresh" role="note">Last reviewed Dec 2026. Versions, features and product names in this area change quickly: check the current official documentation before relying on a specific detail.</p><!--/ih-fresh-->
+<div class="toolbar">
+    <span class="count-bar" id="countBar">Showing 32 questions</span>
+    <button class="fm-start-btn" onclick="fmStart()">&#127183; Interview Mode</button>
+  </div>
+  <div class="q-list" id="qList"></div>
+</div>
+<script>
+var QS = [
+  {n:1,tag:"windows",q:"Walk through the Windows boot process and how you troubleshoot a failure to boot.",body:"<p>Firmware (UEFI) loads the boot manager, which loads the Windows loader, kernel and drivers; failures are diagnosed with recovery tools such as bootrec, SFC and DISM.</p><div class=\"cmds\"><div class=\"cmd\">bootrec /fixmbr</div><div class=\"cmd\">bootrec /rebuildbcd</div><div class=\"cmd\">sfc /scannow</div><div class=\"cmd\">DISM /Online /Cleanup-Image /RestoreHealth</div></div><div class=\"tip\"><b>Interview tip:</b> Identify the stage where it stops: firmware, boot manager, kernel, or logon.</div>"},
+  {n:2,tag:"windows",q:"How do Windows services, scheduled tasks and the event log help you operate servers?",body:"<p>Services run background processes with defined accounts and recovery actions; scheduled tasks run jobs; event logs record events that you query for diagnosis.</p><div class=\"cmds\"><div class=\"cmd\">Get-Service | Where Status -eq Stopped</div><div class=\"cmd\">Get-WinEvent -LogName System -MaxEvents 50</div><div class=\"cmd\">Get-ScheduledTask</div></div><div class=\"tip\"><b>Interview tip:</b> Mention service accounts, recovery actions and centralised log forwarding.</div>"},
+  {n:3,tag:"windows",q:"How do you patch Windows servers at scale with minimal risk?",body:"<p>Use WSUS, Configuration Manager, Intune or Azure Update Manager with rings, maintenance windows, pre-checks and rollback plans.</p><div class=\"tip\"><b>Interview tip:</b> Pilot ring first, then broad; verify health and keep clusters rolling.</div>"},
+  {n:4,tag:"windows",q:"What is Windows Server Failover Clustering and how do quorum and witnesses work?",body:"<p>WSFC groups servers to provide high availability; quorum is the majority vote that keeps the cluster running, and a witness adds a tie-breaking vote.</p><div class=\"cmds\"><div class=\"cmd\">Get-ClusterNode</div><div class=\"cmd\">Get-ClusterQuorum</div><div class=\"cmd\">Test-Cluster</div></div><div class=\"tip\"><b>Interview tip:</b> Cloud witness is an easy option for two-node or multi-site clusters.</div>"},
+  {n:5,tag:"windows",q:"How do you harden a Windows Server?",body:"<p>Apply baselines, minimise roles and open ports, enforce least privilege, enable Defender and logging, patch quickly and protect credentials.</p><div class=\"cmds\"><div class=\"cmd\">Get-WindowsFeature | Where Installed</div><div class=\"cmd\">Get-NetFirewallProfile</div><div class=\"cmd\">auditpol /get /category:*</div></div><div class=\"tip\"><b>Interview tip:</b> Use Security baselines, LAPS, tiered admin and disable legacy protocols like SMBv1 and NTLM where possible.</div>"},
+  {n:6,tag:"powershell",q:"Explain the PowerShell pipeline and why it passes objects instead of text.",body:"<p>Cmdlets output .NET objects, so downstream commands can use properties and methods directly without text parsing.</p><div class=\"cmds\"><div class=\"cmd\">Get-Process | Where CPU -gt 100 | Sort CPU -Desc | Select -First 5 Name,CPU</div></div><div class=\"tip\"><b>Interview tip:</b> Filter left, format right: Format-* cmdlets output formatting objects for display only.</div>"},
+  {n:7,tag:"powershell",q:"How do you write a robust PowerShell function or script for production use?",body:"<p>Use advanced functions with parameter validation, error handling, logging, support for -WhatIf and idempotency, and test with Pester.</p><div class=\"cmds\"><div class=\"cmd\">function Set-Thing { [CmdletBinding(SupportsShouldProcess)] param([Parameter(Mandatory)][string]$Name) ... }</div><div class=\"cmd\">Set-StrictMode -Version Latest</div><div class=\"cmd\">Invoke-Pester</div></div><div class=\"tip\"><b>Interview tip:</b> Set ErrorActionPreference to Stop and use try/catch/finally.</div>"},
+  {n:8,tag:"powershell",q:"How does PowerShell remoting work and how do you secure it?",body:"<p>WinRM or SSH carries remote sessions; you use Invoke-Command or Enter-PSSession with authentication, encryption and constrained endpoints.</p><div class=\"cmds\"><div class=\"cmd\">Enter-PSSession -ComputerName srv1</div><div class=\"cmd\">Invoke-Command -ComputerName srv1,srv2 -ScriptBlock { Get-Service }</div><div class=\"cmd\">Enable-PSRemoting</div></div><div class=\"tip\"><b>Interview tip:</b> Mention the double-hop problem and JEA.</div>"},
+  {n:9,tag:"powershell",q:"How do you manage Azure and Microsoft 365 with PowerShell at scale?",body:"<p>Use the Az and Microsoft Graph modules with managed identities or service principals, handle paging and throttling, and run from automation or pipelines.</p><div class=\"cmds\"><div class=\"cmd\">Connect-AzAccount -Identity</div><div class=\"cmd\">Connect-MgGraph -Scopes User.Read.All</div><div class=\"cmd\">Get-AzVM | Where PowerState -ne running</div></div><div class=\"tip\"><b>Interview tip:</b> Prefer non-interactive auth with least privilege and certificate or managed identity.</div>"},
+  {n:10,tag:"powershell",q:"How do you use PowerShell Desired State Configuration or modern alternatives to enforce configuration?",body:"<p>DSC declares the desired state of resources and a local configuration manager applies and corrects drift; Azure Automanage, Machine Configuration, Ansible or Intune are common alternatives.</p><div class=\"tip\"><b>Interview tip:</b> Say the principle: declarative, idempotent, drift detection.</div>"},
+  {n:11,tag:"ad",q:"Explain the core components of Active Directory: domains, forests, sites, OUs and FSMO roles.",body:"<p>A forest contains domains that share a schema; sites model network topology for replication, OUs organise objects for delegation and policy, and FSMO roles are single-master operations.</p><div class=\"cmds\"><div class=\"cmd\">Get-ADForest</div><div class=\"cmd\">netdom query fsmo</div><div class=\"cmd\">repadmin /replsummary</div></div><div class=\"tip\"><b>Interview tip:</b> Know the five roles: schema master, domain naming master, PDC emulator, RID master, infrastructure master.</div>"},
+  {n:12,tag:"ad",q:"How does Kerberos authentication work in Active Directory?",body:"<p>The client gets a ticket-granting ticket from the KDC, uses it to request service tickets, and presents those to services, avoiding sending passwords over the network.</p><div class=\"cmds\"><div class=\"cmd\">klist</div><div class=\"cmd\">setspn -L svc-account</div><div class=\"cmd\">nltest /dsgetdc:corp.local</div></div><div class=\"tip\"><b>Interview tip:</b> Time skew and SPN problems are the classic failure causes.</div>"},
+  {n:13,tag:"ad",q:"How do you troubleshoot Active Directory replication problems?",body:"<p>Use repadmin and dcdiag to find failing links, then check DNS, network connectivity, time, and errors in the directory service logs.</p><div class=\"cmds\"><div class=\"cmd\">repadmin /replsummary</div><div class=\"cmd\">repadmin /showrepl</div><div class=\"cmd\">dcdiag /v /c /e</div></div><div class=\"tip\"><b>Interview tip:</b> DNS is the most common root cause.</div>"},
+  {n:14,tag:"ad",q:"How do you secure Active Directory against common attacks such as pass-the-hash and Golden Ticket?",body:"<p>Use tiered administration, protect privileged credentials, restrict NTLM, rotate the krbtgt account, monitor and reduce attack paths.</p><div class=\"tip\"><b>Interview tip:</b> Prevention plus detection: attack path analysis and logging.</div>"},
+  {n:15,tag:"ad",q:"How do you back up and recover Active Directory?",body:"<p>Back up system state from at least two domain controllers, protect the backups, and practise authoritative and non-authoritative restores plus forest recovery.</p><div class=\"cmds\"><div class=\"cmd\">wbadmin start systemstatebackup</div><div class=\"cmd\">ntdsutil</div></div><div class=\"tip\"><b>Interview tip:</b> Most outages are fixed by rebuilding a controller, not by restoring one.</div>"},
+  {n:16,tag:"gpo",q:"How does Group Policy processing order work and how do you troubleshoot it?",body:"<p>Policies apply in order local, site, domain, then OU levels, with later ones overriding; use gpresult and gpupdate to inspect and refresh.</p><div class=\"cmds\"><div class=\"cmd\">gpupdate /force</div><div class=\"cmd\">gpresult /r</div><div class=\"cmd\">gpresult /h report.html</div></div><div class=\"tip\"><b>Interview tip:</b> Remember LSDOU, enforced, block inheritance and security filtering.</div>"},
+  {n:17,tag:"gpo",q:"What is the difference between Group Policy and Intune, and how do they coexist?",body:"<p>Group Policy manages domain-joined machines through AD; Intune manages devices through the cloud using MDM, including non-domain-joined ones; co-management and migration use policy analytics.</p><div class=\"tip\"><b>Interview tip:</b> Be clear about which workload is authoritative to avoid conflicts.</div>"},
+  {n:18,tag:"entra",q:"Explain the options for hybrid identity: Entra Connect Sync, cloud sync, password hash sync, pass-through authentication and federation.",body:"<p>Entra Connect or Cloud Sync replicates identities from AD to Entra ID; users authenticate with password hash sync, pass-through authentication, or federation such as AD FS.</p><div class=\"tip\"><b>Interview tip:</b> Prefer password hash sync with seamless SSO unless there is a specific need for federation.</div>"},
+  {n:19,tag:"entra",q:"How does Conditional Access work and what are good baseline policies?",body:"<p>Conditional Access evaluates signals such as user, device, location and risk to decide whether to allow, require MFA or block; baseline policies require MFA, block legacy authentication and require compliant devices.</p><div class=\"tip\"><b>Interview tip:</b> Always exclude break-glass accounts and test in report-only mode.</div>"},
+  {n:20,tag:"entra",q:"What is the difference between Entra-joined, hybrid-joined and registered devices?",body:"<p>Entra joined devices belong to the cloud directory, hybrid joined are joined to both AD and Entra ID, and registered devices are personal devices known to Entra ID.</p><div class=\"cmds\"><div class=\"cmd\">dsregcmd /status</div></div><div class=\"tip\"><b>Interview tip:</b> Hybrid join is a bridge, not an end state, for most organisations.</div>"},
+  {n:21,tag:"entra",q:"How do you secure privileged access in Entra ID using PIM and least privilege?",body:"<p>Use Privileged Identity Management to make roles eligible and time-bound, with approval, MFA and justification, and review assignments regularly.</p><div class=\"tip\"><b>Interview tip:</b> Prefer scoped built-in roles over Global Administrator, and have few permanent assignments.</div>"},
+  {n:22,tag:"entra",q:"How do managed identities and workload identity federation improve security for applications?",body:"<p>They let applications authenticate to Azure and other services without stored secrets, using identities issued by the platform or federated trust with an external identity provider.</p><div class=\"tip\"><b>Interview tip:</b> The best secret is one that does not exist.</div>"},
+  {n:23,tag:"security",q:"What is BitLocker and how do you manage keys and recovery at scale?",body:"<p>BitLocker encrypts volumes, usually protected by the TPM, and recovery keys are escrowed to AD or Entra ID so users can be helped when needed.</p><div class=\"cmds\"><div class=\"cmd\">manage-bde -status</div><div class=\"cmd\">Get-BitLockerVolume</div></div><div class=\"tip\"><b>Interview tip:</b> Escrow keys before enabling and restrict who can read them.</div>"},
+  {n:24,tag:"security",q:"What are Windows Defender and attack surface reduction, and how do you tune them?",body:"<p>Microsoft Defender provides antivirus, EDR and ASR rules that block risky behaviours; tune using audit mode, exclusions and reporting.</p><div class=\"cmds\"><div class=\"cmd\">Get-MpComputerStatus</div><div class=\"cmd\">Set-MpPreference -AttackSurfaceReductionRules_Ids ... -AttackSurfaceReductionRules_Actions AuditMode</div></div><div class=\"tip\"><b>Interview tip:</b> Deploy in audit mode first and review before enforcing.</div>"},
+  {n:25,tag:"security",q:"How do you manage local administrator passwords and privileged access on Windows servers?",body:"<p>Use Windows LAPS to randomise and rotate local admin passwords, store them in AD or Entra ID, and give administrators separate accounts with just-in-time elevation.</p><div class=\"cmds\"><div class=\"cmd\">Get-LapsADPassword -Identity server1</div></div><div class=\"tip\"><b>Interview tip:</b> Shared local admin passwords across machines enable lateral movement.</div>"},
+  {n:26,tag:"azure",q:"How do you extend on-premises Windows servers into Azure management with Azure Arc?",body:"<p>Arc registers non-Azure servers as Azure resources so you can apply policy, monitoring, update management and Defender consistently.</p><div class=\"cmds\"><div class=\"cmd\">azcmagent connect</div><div class=\"cmd\">azcmagent show</div></div><div class=\"tip\"><b>Interview tip:</b> Arc is about the control plane, not moving workloads.</div>"},
+  {n:27,tag:"azure",q:"How do you design connectivity between on-premises and Azure: VPN versus ExpressRoute?",body:"<p>Site-to-site VPN is quick and cheap over the internet; ExpressRoute is a private, higher-bandwidth, more predictable circuit, often with a VPN as backup.</p><div class=\"tip\"><b>Interview tip:</b> Design for redundancy and for DNS across both environments.</div>"},
+  {n:28,tag:"azure",q:"How do you set up hybrid DNS between on-premises Active Directory and Azure?",body:"<p>Use conditional forwarders or DNS Private Resolver between on-premises DNS and Azure private zones, and make sure domain controllers and clients can resolve each other.</p><div class=\"cmds\"><div class=\"cmd\">Resolve-DnsName app.corp.local</div><div class=\"cmd\">nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.local</div></div><div class=\"tip\"><b>Interview tip:</b> Many hybrid outages are DNS: mention private endpoints specifically.</div>"},
+  {n:29,tag:"trouble",q:"A user cannot log in to a domain-joined PC: \"trust relationship between this workstation and the primary domain failed\". What do you do?",body:"<p>The machine account password is out of sync with AD; reset the secure channel or rejoin the domain, after checking time, DNS and the computer object.</p><div class=\"cmds\"><div class=\"cmd\">Test-ComputerSecureChannel -Repair -Credential (Get-Credential)</div><div class=\"cmd\">nltest /sc_verify:corp.local</div></div><div class=\"tip\"><b>Interview tip:</b> Often caused by restoring a snapshot or imaging an old machine.</div>"},
+  {n:30,tag:"trouble",q:"Users report slow logons. How do you find the cause?",body:"<p>Break the logon into phases and measure: DC discovery, authentication, Group Policy, profile loading and logon scripts, using event logs and tools.</p><div class=\"cmds\"><div class=\"cmd\">gpresult /h gp.html</div><div class=\"cmd\">Get-WinEvent -LogName Microsoft-Windows-GroupPolicy/Operational</div><div class=\"cmd\">nltest /dsgetdc:corp.local</div></div><div class=\"tip\"><b>Interview tip:</b> Check which domain controller they use and whether site/subnet mapping is right.</div>"},
+  {n:31,tag:"trouble",q:"An Entra Connect sync stops or users are not syncing. How do you troubleshoot?",body:"<p>Check the sync service and scheduler, connector errors, export and import errors, and Entra Connect Health, then fix attribute or permission problems.</p><div class=\"cmds\"><div class=\"cmd\">Get-ADSyncScheduler</div><div class=\"cmd\">Start-ADSyncSyncCycle -PolicyType Delta</div><div class=\"cmd\">Get-ADSyncConnectorRunStatus</div></div><div class=\"tip\"><b>Interview tip:</b> Typical causes: duplicate attributes, UPN suffix, filtering, credentials.</div>"},
+  {n:32,tag:"trouble",q:"How do you investigate a suspected compromised account in a hybrid environment?",body:"<p>Contain by revoking sessions and resetting credentials, investigate sign-in and audit logs on both sides, hunt for persistence, and then remediate root cause.</p><div class=\"cmds\"><div class=\"cmd\">Revoke-MgUserSignInSession -UserId user@corp.com</div><div class=\"cmd\">Get-MgAuditLogSignIn -Filter \"userPrincipalName eq 'user@corp.com'\"</div></div><div class=\"tip\"><b>Interview tip:</b> Check mailbox rules, OAuth consents, MFA methods and on-premises logons.</div>"}
+];
+var activeFilter='all', openCards=new Set(), viewedCount=0;
+var fmQ=[], fmIdx=0, fmCorrect=0, fmSeen=0;
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  document.getElementById('dmb').textContent=document.body.classList.contains('dark')?'\u2600':'\u263e';
+  try{localStorage.setItem('eklabs_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){}
+}
+(function(){try{if(localStorage.getItem('eklabs_dark')==='1'){document.body.classList.add('dark');document.getElementById('dmb').textContent='\u2600';}}catch(e){}}());
+
+function badge(tag){
+  var L={'windows':'Windows Server','powershell':'PowerShell','ad':'Active Directory','entra':'Entra ID & Hybrid','gpo':'GPO & Config','security':'Security','azure':'Azure Hybrid','trouble':'Troubleshooting'};
+  return '<span class="badge '+tag+'">'+(L[tag]||tag)+'</span>';
+}
+function render(qs){
+  document.getElementById('countBar').textContent='Showing '+qs.length+' of 32 questions';
+  document.getElementById('visN').textContent=qs.length;
+  document.getElementById('qList').innerHTML=qs.map(function(q){
+    var open=openCards.has(q.n);
+    return '<div class="q-card" id="card-'+q.n+'">'
+      +'<div class="q-header" onclick="toggle('+q.n+')">'
+      +'<span class="q-num">Q'+q.n+'</span>'
+      +'<span class="q-title">'+q.q+'</span>'
+      +'<div class="q-right">'+badge(q.tag)
+      +'<span class="chevron'+(open?' open':'')+'" id="chev-'+q.n+'">&#9660;</span>'
+      +'</div></div>'
+      +'<div class="q-body'+(open?' open':'')+'" id="body-'+q.n+'">'+q.body+'</div>'
+      +'</div>';
+  }).join('');
+}
+function toggle(n){
+  var b=document.getElementById('body-'+n), c=document.getElementById('chev-'+n);
+  if(openCards.has(n)){openCards.delete(n);b.classList.remove('open');c.classList.remove('open');}
+  else{openCards.add(n);b.classList.add('open');c.classList.add('open');viewedCount++;document.getElementById('viewN').textContent=viewedCount;}
+}
+function setFilter(f,el){
+  activeFilter=f;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');filterQs();
+}
+function filterQs(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var filtered=QS;
+  if(activeFilter!=='all') filtered=filtered.filter(function(x){return x.tag===activeFilter;});
+  if(q) filtered=filtered.filter(function(x){return x.q.toLowerCase().indexOf(q)!==-1||x.body.toLowerCase().indexOf(q)!==-1;});
+  render(filtered);
+}
+function fmStart(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var pool=QS.slice();
+  if(activeFilter!=='all') pool=pool.filter(function(x){return x.tag===activeFilter;});
+  if(q) pool=pool.filter(function(x){return x.q.toLowerCase().indexOf(q)!==-1||x.body.toLowerCase().indexOf(q)!==-1;});
+  if(!pool.length){alert('No questions match the current filter.');return;}
+  fmQ=pool.sort(function(){return Math.random()-.5;});
+  fmIdx=0;fmCorrect=0;fmSeen=0;
+  document.getElementById('fmBar').classList.add('on');
+  fmShow();
+}
+function fmShow(){
+  if(fmIdx>=fmQ.length){
+    document.getElementById('fmQ').textContent='Done! '+fmCorrect+'/'+fmQ.length+' correct';
+    document.getElementById('fmAns').classList.remove('on');
+    document.getElementById('fmRev').style.display='none';
+    document.getElementById('fmGot').style.display='none';
+    document.getElementById('fmMiss').style.display='none';
+    document.getElementById('fmFill').style.width='100%';
+    return;
+  }
+  var item=fmQ[fmIdx];
+  document.getElementById('fmQ').textContent='Q'+item.n+' — '+item.q;
+  document.getElementById('fmAns').innerHTML=item.body;
+  document.getElementById('fmAns').classList.remove('on');
+  document.getElementById('fmRev').style.display='';
+  document.getElementById('fmGot').style.display='none';
+  document.getElementById('fmMiss').style.display='none';
+  document.getElementById('fmFill').style.width=Math.round(fmIdx/fmQ.length*100)+'%';
+  document.getElementById('fmScore').textContent=fmCorrect+' correct / '+fmSeen+' seen';
+}
+function fmReveal(){
+  document.getElementById('fmAns').classList.add('on');
+  document.getElementById('fmRev').style.display='none';
+  document.getElementById('fmGot').style.display='';
+  document.getElementById('fmMiss').style.display='';
+  fmSeen++;
+}
+function fmNext(ok){
+  if(ok){fmCorrect++;document.getElementById('correctN').textContent=fmCorrect;}
+  fmIdx++;fmShow();
+}
+function fmStop(){document.getElementById('fmBar').classList.remove('on');}
+render(QS);
+
+
+/* ── DARK MODE ────────────────────── */
+(function(){
+  var saved = localStorage.getItem('ekn-dark');
+  if (saved === '1') document.body.classList.add('dark');
+})();
+function toggleDark() {
+  var on = document.body.classList.toggle('dark');
+  localStorage.setItem('ekn-dark', on ? '1' : '0');
+  var btn = document.getElementById('dm-btn');
+  if (btn) btn.textContent = on ? '☀ Light' : '☾ Dark';
+}
+
+/* ── INTERVIEW MODE ───────────────── */
+var fmAll = [], fmIdx = 0, fmGot = 0, fmTotal = 0;
+
+function fmStart() {
+  // collect currently visible QS
+  fmAll = [];
+  var cards = document.querySelectorAll('.q-card');
+  cards.forEach(function(c) {
+    var n = parseInt(c.id.replace('card-',''));
+    var q = QS.find ? QS.find(function(x){ return x.n === n; })
+                    : (function(){ for(var i=0;i<QS.length;i++){ if(QS[i].n===n) return QS[i]; } })();
+    if (q) fmAll.push(q);
+  });
+  // shuffle
+  for (var i = fmAll.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = fmAll[i]; fmAll[i] = fmAll[j]; fmAll[j] = tmp;
+  }
+  fmIdx = 0; fmGot = 0; fmTotal = fmAll.length;
+  var bar = document.getElementById('fm-bar');
+  if (bar) { bar.classList.add('open'); fmShow(); }
+}
+function fmShow() {
+  var bar = document.getElementById('fm-bar');
+  if (!bar || fmIdx >= fmTotal) { fmDone(); return; }
+  var q = fmAll[fmIdx];
+  var pct = fmTotal > 0 ? Math.round((fmIdx/fmTotal)*100) : 0;
+  document.getElementById('fm-prog').style.width = pct + '%';
+  document.getElementById('fm-meta').textContent = 'Question ' + (fmIdx+1) + ' of ' + fmTotal;
+  document.getElementById('fm-q-text').textContent = q.q;
+  document.getElementById('fm-answer').innerHTML = q.body;
+  document.getElementById('fm-answer').classList.remove('show');
+  document.getElementById('fm-reveal').style.display = '';
+  document.getElementById('fm-got').style.display    = 'none';
+  document.getElementById('fm-miss').style.display   = 'none';
+  document.getElementById('fm-score').textContent    = fmGot + ' / ' + fmIdx + ' correct';
+}
+function fmReveal() {
+  document.getElementById('fm-answer').classList.add('show');
+  document.getElementById('fm-reveal').style.display = 'none';
+  document.getElementById('fm-got').style.display    = '';
+  document.getElementById('fm-miss').style.display   = '';
+}
+function fmNext(ok) {
+  if (ok) fmGot++;
+  fmIdx++;
+  fmShow();
+}
+function fmStop() {
+  var bar = document.getElementById('fm-bar');
+  if (bar) bar.classList.remove('open');
+}
+function fmDone() {
+  var bar = document.getElementById('fm-bar');
+  if (!bar) return;
+  bar.innerHTML = '<div class="fm-done">&#127881; Session complete! You got <strong>' + fmGot + ' / ' + fmTotal + '</strong> correct.</div>'
+    + '<button class="fm-stop" onclick="fmStop()">Close</button>';
+}
+
+</script>
+<script src="spoken/windows_hybrid.js" defer></script>
+<script src="spoken.js" defer></script>
+<script src="docs/windows_hybrid.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="diagrams/windows_hybrid.js" defer></script>
+<script src="diagrams.js" defer></script>
+<script src="deeplink.js" defer></script>
+<script src="extras.js" defer></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
+</body>
+</html>
