@@ -7,7 +7,7 @@ const data = JSON.parse(fs.readFileSync('data/questions.json', 'utf8'));
 const guideQs = {}; for (const g of data.guides) guideQs[g.file] = g.questions.map(q => ({ n: q.n, q: String(q.q).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&') }));
 const PAGES = fs.readdirSync('.').filter(f => f.endsWith('.html') && f !== 'offline.html').sort();
 const DEFAULT_DESC = {
-  'index.html': '3,700+ DevOps, SRE, Platform and Cloud interview questions across 25 guides, with spoken answers, daily drill, flashcards and mock interviews. Free, offline and private.',
+  'index.html': '3,900+ DevOps, SRE, Platform and Cloud interview questions across 29 guides, with spoken answers, daily drill, flashcards and mock interviews. Free, offline and private.',
   'search.html': 'Search every question and answer across all InterviewHub guides. Works offline.',
   'diagrams.html': 'Browse 670+ architecture and flow diagrams from the InterviewHub guides.',
   'decision_trees.html': 'Click-through troubleshooting decision trees for Kubernetes, networking and production incidents.',
@@ -15,6 +15,7 @@ const DEFAULT_DESC = {
   'mock.html': 'Paste a job description, get a tailored mock interview, answer by voice or video, and get a scorecard, skill gaps and a 7-day plan.',
   'drill.html': 'A 10-card daily interview drill with spaced repetition, plus flashcards for any guide.'
 };
+const FAST = new Set(['kubernetes', 'ai', 'terraform', 'helm', 'gcp', 'aws', 'azure', 'cicd', 'devsecops_security', 'observability', 'ansible', 'openstack', 'container_lifecycle', 'windows_hybrid', 'messaging']);
 const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['te', 'తెలుగు'], ['ta', 'தமிழ்'], ['kn', 'ಕನ್ನಡ'], ['ml', 'മലയാളം']];
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const strip = (h, a, b) => h.replace(new RegExp(`${a}[\\s\\S]*?${b}\\n?`, 'g'), '');
@@ -63,6 +64,11 @@ for (const f of PAGES) {
     h = h.replace(/<script src="([^"\/][^"]*\.js)"><\/script>/g, '<script src="$1" defer></script>');   // defer data scripts
     h = h.replace(/<html lang="en"(?! class)>/, '<html lang="en" class="ih-guide">');
     h = h.replace(/<div class="(wrap|container)">/, '<div class="$1" role="main">');
+  }
+  // freshness note on fast-moving guides (idempotent)
+  h = strip(h, '<!--ih-fresh-->', '<!--/ih-fresh-->');
+  if (isGuide && FAST.has(f.replace(/(_interview)?_guide\.html$/, ''))) {
+    h = h.replace(/<div class="toolbar">/, `<!--ih-fresh--><p class="ih-fresh" role="note">Last reviewed Dec 2026. Versions, features and product names in this area change quickly: check the current official documentation before relying on a specific detail.</p><!--/ih-fresh-->\n<div class="toolbar">`);
   }
   if (h !== orig) { fs.writeFileSync(f, h); changed++; }
 }

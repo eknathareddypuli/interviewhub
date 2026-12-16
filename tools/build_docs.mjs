@@ -12,9 +12,10 @@ import { C } from './docs_catalog_c.mjs';
 import { D } from './docs_catalog_d.mjs';
 import { E } from './docs_catalog_e.mjs';
 import { F } from './docs_catalog_f.mjs';
+import { G } from './docs_catalog_g.mjs';
 
 const MAX = 3;
-const CATALOG = [...A, ...B, ...C, ...D, ...E, ...F].map(([label, url, re, guides]) => ({ label, url, re, guides: guides ? new Set(guides.split(',')) : null }));
+const CATALOG = [...A, ...B, ...C, ...D, ...E, ...F, ...G].map(([label, url, re, guides]) => ({ label, url, re, guides: guides ? new Set(guides.split(',')) : null }));
 const GENERIC = /(documentation|user guide|developer guide|manual|overview|reference|\bdocs)$|^(Python Documentation|Azure Kubernetes Service \(AKS\)|Amazon EKS: User guide|Kubernetes: Workloads|Kubernetes: Pods)$/i;
 const keyOf = f => f.replace(/\.html$/, '').replace(/_interview_guide$|_guide$/, '');
 
@@ -42,6 +43,10 @@ const HOME = {
   ai: ['Hugging Face documentation', 'https://huggingface.co/docs'],
   ansible: ['Ansible documentation', 'https://docs.ansible.com/ansible/latest/'],
   python_sre: ['Python documentation', 'https://docs.python.org/3/'],
+  dr_ha: ['AWS Well-Architected: Reliability pillar', 'https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html'],
+  storage_virtualization: ['Ceph documentation', 'https://docs.ceph.com/'],
+  windows_hybrid: ['Microsoft Learn: Windows Server', 'https://learn.microsoft.com/en-us/windows-server/'],
+  messaging: ['Apache Kafka documentation', 'https://kafka.apache.org/documentation/'],
   helm: ['Helm documentation', 'https://helm.sh/docs/'],
   system_design: ['Azure Architecture Center: cloud design patterns', 'https://learn.microsoft.com/en-us/azure/architecture/patterns/'],
 };

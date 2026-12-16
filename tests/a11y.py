@@ -7,7 +7,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); srv.daemon_threads = True
 threading.Thread(target=srv.serve_forever, daemon=True).start(); B = f'http://127.0.0.1:{srv.server_address[1]}/'
-PAGES = sys.argv[1:] or ['index.html', 'kubernetes_interview_guide.html', 'helm_interview_guide.html', 'behavioral_star_interview_guide.html', 'search.html', 'diagrams.html', 'decision_trees.html', 'resume_mapper.html', 'mock.html', 'drill.html']
+PAGES = sys.argv[1:] or ['index.html', 'kubernetes_interview_guide.html', 'helm_interview_guide.html', 'behavioral_star_interview_guide.html', 'search.html', 'diagrams.html', 'decision_trees.html', 'resume_mapper.html', 'mock.html', 'drill.html', 'terraform_interview_guide.html', 'dr_ha_interview_guide.html', 'windows_hybrid_interview_guide.html', 'messaging_interview_guide.html', 'storage_virtualization_interview_guide.html']
 bad = 0
 with sync_playwright() as p:
     br = p.chromium.launch()

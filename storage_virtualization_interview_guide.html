@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" class="ih-guide">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storage &amp; Virtualization — InterviewHub</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .2s,color .2s;}
+body.dark{--bg:#161616;--text:#e4e4e0;--surface:#1f1f1f;--border:#2e2e2e;--border-h:#484848;--muted:#a0a0a0;--faint:#606060;--code-bg:#252525;}
+body:not(.dark){--bg:#f5f5f0;--text:#1a1a1a;--surface:#fff;--border:#e4e4dc;--border-h:#b0b0a6;--muted:#666;--faint:#6b6b6b;--code-bg:#f8f7f3;}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;gap:.75rem;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
+.hback{font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;padding:5px 10px;border-radius:7px;border:1px solid #E1F5EE;background:#E1F5EE;transition:all .14s;white-space:nowrap;}
+.hback:hover{background:#0F7A59;color:#fff;}
+header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:120px;}
+.hspan{font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;}
+.dm-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:5px 9px;border-radius:7px;cursor:pointer;font-size:13px;transition:all .14s;}
+.dm-btn:hover{background:var(--border);}
+.container{max-width:900px;margin:0 auto;padding:1.5rem;}
+.search-bar{position:relative;margin-bottom:1rem;}
+.search-bar input{width:100%;padding:10px 16px 10px 40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:14px;outline:none;transition:border-color .15s;}
+.search-bar input:focus{border-color:#0F7A59;}
+.search-bar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.4;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
+.chip{padding:5px 13px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;user-select:none;}
+.chip:hover{border-color:#0F7A59;color:#0F6E56;}
+.chip.active{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.1rem;}
+.stat{background:var(--surface);border-radius:10px;padding:12px 14px;border:1px solid var(--border);}
+.stat-n{font-size:22px;font-weight:700;color:#0F7A59;}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
+.stat-n.red{color:#A32D2D;}
+.count-bar{font-size:12px;color:var(--faint);margin-bottom:8px;}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.fm-start-btn{padding:5px 13px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #E1F5EE;background:#E1F5EE;color:#0F6E56;transition:all .14s;}
+.fm-start-btn:hover{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-bar{background:var(--surface);border:1.5px solid #0F7A59;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;display:none;}
+.fm-bar.on{display:block;}
+.fm-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;flex-wrap:wrap;gap:6px;}
+.fm-title{font-size:13px;font-weight:700;color:var(--text);}
+.fm-score{font-size:12px;color:var(--muted);}
+.fm-card{background:var(--code-bg);border-radius:10px;padding:1.1rem;margin-bottom:.7rem;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;}
+.fm-q{font-size:14px;font-weight:600;color:var(--text);line-height:1.5;}
+.fm-ans{display:none;font-size:13px;color:var(--muted);line-height:1.65;max-height:300px;overflow-y:auto;padding:4px;}
+.fm-ans.on{display:block;}
+.fm-ans .cmd{background:var(--surface);border-radius:5px;padding:5px 9px;font-family:monospace;font-size:11px;color:var(--text);border-left:2px solid #0F7A59;margin:3px 0;white-space:pre-wrap;word-break:break-all;display:block;}
+.fm-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:.6rem;}
+.fm-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;}
+.fm-btn:hover{border-color:#0F7A59;color:#0F7A59;}
+.fm-btn.reveal{background:#0F7A59;color:#fff;border-color:#0F7A59;}
+.fm-btn.got{background:#EAF3DE;color:#27500A;border-color:#639922;}
+.fm-btn.miss{background:#FCEBEB;color:#791F1F;border-color:#E24B4A;}
+.fm-prog{height:4px;background:var(--border);border-radius:2px;margin-top:.7rem;overflow:hidden;}
+.fm-fill{height:100%;background:#0F7A59;border-radius:2px;transition:width .3s;}
+.q-list{display:flex;flex-direction:column;gap:8px;}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .14s;}
+.q-card:hover{border-color:var(--border-h);}
+.q-header{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;}
+.q-num{font-size:11px;font-weight:600;color:var(--faint);min-width:28px;padding-top:2px;flex-shrink:0;}
+.q-title{font-size:14px;font-weight:600;color:var(--text);flex:1;line-height:1.5;}
+.q-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap;}
+  .badge.fundamentals{background:#E6F1FB;color:#0C447C;}
+  .badge.lvm{background:#E1F5EE;color:#085041;}
+  .badge.raid{background:#EEEDFE;color:#3C3489;}
+  .badge.san{background:#FAEEDA;color:#633806;}
+  .badge.ceph{background:#EAF3DE;color:#27500A;}
+  .badge.kvm{background:#FCEBEB;color:#791F1F;}
+  .badge.vmware{background:#F1EFE8;color:#444441;}
+  .badge.k8sstorage{background:#FBEAF0;color:#72243E;}
+  .badge.trouble{background:#FAC775;color:#412402;}
+
+.chevron{font-size:11px;color:var(--faint);transition:transform .2s;flex-shrink:0;}
+.chevron.open{transform:rotate(180deg);}
+.q-body{display:none;padding:0 16px 16px 56px;border-top:1px solid var(--border);}
+.q-body.open{display:block;}
+.q-body p{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:8px;margin-top:10px;}
+.q-body p:last-child{margin-bottom:0;}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin:12px 0 5px;}
+.cmds{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.cmd{background:var(--code-bg);border-radius:6px;padding:6px 10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:12px;color:var(--text);border-left:2.5px solid #0F7A59;line-height:1.5;white-space:pre-wrap;word-break:break-all;}
+.tip{background:#FAEEDA;border-radius:7px;padding:9px 13px;font-size:12px;color:#412402;border-left:2.5px solid #BA7517;margin-top:8px;line-height:1.6;}
+.warn{background:#FCEBEB;border-radius:7px;padding:9px 13px;font-size:12px;color:#501313;border-left:2.5px solid #E24B4A;margin-top:8px;line-height:1.6;}
+.good{background:#EAF3DE;border-radius:7px;padding:9px 13px;font-size:12px;color:#173404;border-left:2.5px solid #639922;margin-top:8px;line-height:1.6;}
+.info{background:#EEEDFE;border-radius:7px;padding:9px 13px;font-size:12px;color:#26215C;border-left:2.5px solid #7F77DD;margin-top:8px;line-height:1.6;}
+.tip b,.warn b,.good b,.info b{font-weight:700;}
+body.dark .tip{background:#261a05;color:#FAC775;}
+body.dark .warn{background:#220a0a;color:#F09595;}
+body.dark .good{background:#081408;color:#C0DD97;}
+body.dark .info{background:#0e0b1f;color:#AFA9EC;}
+body.dark .fm-ans .cmd{background:#1a1a1a;}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr);}.q-body{padding-left:16px;}header{padding:.9rem 1rem;}header h1{font-size:13px;}.container{padding:1rem;}}
+
+/* ── DARK MODE VARIABLES ─────────────────────────────── */
+body {
+  --dm-bg:         #111314;
+  --dm-surface:    #1a1d1f;
+  --dm-surface2:   #222629;
+  --dm-border:     #2e3235;
+  --dm-text:       #e8eaec;
+  --dm-muted:      #8a9099;
+  --dm-cmd-bg:     #1e2123;
+  --dm-cmd-border: #0F7A59;
+}
+body.dark {
+  background:  var(--dm-bg)      !important;
+  color:       var(--dm-text)    !important;
+}
+body.dark header,
+body.dark .wrap > *:not(.q-list):not(#q-list) { color: var(--dm-text); }
+
+/* cards */
+body.dark .q-card  { background: var(--dm-surface); border-color: var(--dm-border); }
+body.dark .q-header .q-title { color: var(--dm-text); }
+body.dark .q-body  { border-color: var(--dm-border); }
+body.dark .q-body p { color: var(--dm-muted); }
+
+/* commands */
+body.dark .cmd     { background: var(--dm-cmd-bg); color: #c9d1d9; border-left-color: var(--dm-cmd-border); }
+body.dark .cmds    { background: transparent; }
+
+/* filter chips */
+body.dark .chip    { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-muted); }
+body.dark .chip.active,
+body.dark .chip.on { background: #0F6E56; color: #fff; border-color: #0F7A59; }
+
+/* search */
+body.dark .search-bar input,
+body.dark #search  { background: var(--dm-surface); border-color: var(--dm-border); color: var(--dm-text); }
+body.dark .search-bar input::placeholder,
+body.dark #search::placeholder { color: var(--dm-muted); }
+
+/* stats */
+body.dark .stat    { background: var(--dm-surface); border-color: var(--dm-border); }
+body.dark .stat-l  { color: var(--dm-muted); }
+
+/* tips/warns */
+body.dark .tip     { background: #231c09; color: #d4a847; }
+body.dark .warn    { background: #1f0f0f; color: #e07070; }
+body.dark .good    { background: #0d1f0d; color: #7aba5e; }
+body.dark .info    { background: #0d1226; color: #7aa8e0; }
+
+/* interview mode bar */
+body.dark .fm-bar  { background: var(--dm-surface); border-color: #0F7A59; }
+body.dark .fm-q    { color: var(--dm-text); }
+body.dark .fm-score { color: var(--dm-muted); }
+body.dark .fm-reveal { background: var(--dm-surface2); border-color: var(--dm-border); color: var(--dm-text); }
+
+/* header / portal link */
+body.dark .portal-link { color: #0F7A59; }
+body.dark .q-num   { color: var(--dm-muted); }
+body.dark .chevron { color: var(--dm-muted); }
+body.dark .count-bar { color: var(--dm-muted); }
+body.dark .sec     { color: var(--dm-muted); }
+
+/* dark toggle button */
+.dm-btn {
+  background: none; border: 1px solid #ddd; border-radius: 8px;
+  padding: 4px 10px; font-size: 13px; cursor: pointer; color: inherit;
+  transition: all .14s; flex-shrink: 0;
+}
+.dm-btn:hover { border-color: #0F7A59; }
+body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); color: var(--dm-text); }
+
+/* interview mode toggle */
+.fm-btn {
+  background: #0F7A59; color: #fff; border: none; border-radius: 8px;
+  padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: background .14s; flex-shrink: 0;
+}
+.fm-btn:hover { background: #0F6E56; }
+
+/* interview mode bar */
+.fm-bar {
+  display: none;
+  background: #fff;
+  border: 2px solid #0F7A59;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.fm-bar.open { display: block; }
+.fm-prog-wrap { height: 4px; background: #e0e0d8; border-radius: 99px; margin-bottom: 12px; overflow: hidden; }
+.fm-prog      { height: 4px; background: #0F7A59; border-radius: 99px; transition: width .3s; }
+.fm-meta      { font-size: 11px; color:#6b6b6b; margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.fm-q         { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 14px; color: #1a1a1a; }
+.fm-answer    { display: none; margin-bottom: 14px; }
+.fm-answer.show { display: block; }
+.fm-actions   { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fm-reveal    { padding: 7px 16px; border: 1px solid #ddd; border-radius: 8px; background: #f5f5f0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-reveal:hover { background: #eee; }
+.fm-got       { padding: 7px 16px; background: #EAF3DE; color: #27500A; border: 1px solid #b5d88a; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-got:hover { background: #d5ecb8; }
+.fm-miss      { padding: 7px 16px; background: #FCEBEB; color: #791F1F; border: 1px solid #f0b0b0; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-miss:hover { background: #f9d5d5; }
+.fm-stop      { margin-left: auto; padding: 7px 14px; background: none; border: 1px solid #ddd; border-radius: 8px; font-size: 12px; cursor: pointer; color:#6b6b6b; }
+.fm-stop:hover { border-color: #999; color: #555; }
+.fm-score     { font-size: 12px; color:#6b6b6b; font-weight: 600; }
+.fm-done      { font-size: 14px; font-weight: 700; color: #0F7A59; margin-bottom: 8px; }
+
+/* toolbar row (count + IM button) */
+.toolbar      { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+
+</style>
+<meta name="description" content="44 production-grade Storage and virtualization interview questions: LVM, filesystems, RAID, SAN and NAS, Ceph, KVM, VMware, Kubernetes storage and troubleshooting.">
+<link rel="canonical" href="https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html">
+<link rel="stylesheet" href="print.css" media="print">
+<link rel="stylesheet" href="responsive.css">
+<!--ih-head-->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F7A59">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="InterviewHub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:site_name" content="InterviewHub by EknathaLabs"><meta property="og:title" content="Storage &amp; Virtualization — InterviewHub"><meta property="og:description" content="44 production-grade Storage and virtualization interview questions: LVM, filesystems, RAID, SAN and NAS, Ceph, KVM, VMware, Kubernetes storage and troubleshooting."><meta property="og:url" content="https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html"><meta property="og:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Storage &amp; Virtualization — InterviewHub"><meta name="twitter:description" content="44 production-grade Storage and virtualization interview questions: LVM, filesystems, RAID, SAN and NAS, Ceph, KVM, VMware, Kubernetes storage and troubleshooting."><meta name="twitter:image" content="https://interviewhub.eknathalabs.com/icons/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Storage & Virtualization — InterviewHub","description":"44 production-grade Storage and virtualization interview questions: LVM, filesystems, RAID, SAN and NAS, Ceph, KVM, VMware, Kubernetes storage and troubleshooting.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html","numberOfItems":44,"inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"EknathaLabs","url":"https://eknathalabs.com"},"itemListElement":[{"@type":"ListItem","position":1,"name":"Explain block, file and object storage and when to use each.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-1"},{"@type":"ListItem","position":2,"name":"What are IOPS, throughput and latency, and how do they relate?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-2"},{"@type":"ListItem","position":3,"name":"What is the difference between SSD, NVMe and HDD, and how do you choose?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-3"},{"@type":"ListItem","position":4,"name":"What are thin provisioning and over-subscription, and what are the risks?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-4"},{"@type":"ListItem","position":5,"name":"What are snapshots and clones, and how are they different from backups?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-5"},{"@type":"ListItem","position":6,"name":"How does the Linux storage stack look from application to disk?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-6"},{"@type":"ListItem","position":7,"name":"Explain LVM: physical volumes, volume groups and logical volumes.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-7"},{"@type":"ListItem","position":8,"name":"How do you extend a logical volume and its filesystem online?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-8"},{"@type":"ListItem","position":9,"name":"ext4 versus XFS: how do you choose a filesystem?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-9"},{"@type":"ListItem","position":10,"name":"How do LVM snapshots work and what are their limits?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-10"},{"@type":"ListItem","position":11,"name":"What is multipath I/O and why is it used with SAN storage?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-11"},{"@type":"ListItem","position":12,"name":"Compare RAID 0, 1, 5, 6 and 10.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-12"},{"@type":"ListItem","position":13,"name":"What is the RAID write hole and how is it mitigated?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-13"},{"@type":"ListItem","position":14,"name":"How do you handle a failed disk in a software RAID array?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-14"},{"@type":"ListItem","position":15,"name":"What is erasure coding and how does it differ from RAID and replication?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-15"},{"@type":"ListItem","position":16,"name":"What is SMART monitoring and how reliable is it for predicting disk failure?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-16"},{"@type":"ListItem","position":17,"name":"What is the difference between SAN and NAS?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-17"},{"@type":"ListItem","position":18,"name":"Compare iSCSI and Fibre Channel.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-18"},{"@type":"ListItem","position":19,"name":"What are LUN masking and zoning?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-19"},{"@type":"ListItem","position":20,"name":"NFS versus SMB: when do you use each and what are the key tuning and security considerations?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-20"},{"@type":"ListItem","position":21,"name":"How would you design highly available shared storage for a virtualization cluster?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-21"},{"@type":"ListItem","position":22,"name":"Describe Ceph architecture: MON, OSD, MGR, MDS and RGW.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-22"},{"@type":"ListItem","position":23,"name":"What are CRUSH maps and placement groups, and why do they matter?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-23"},{"@type":"ListItem","position":24,"name":"A Ceph cluster shows HEALTH_WARN with nearfull OSDs. What do you do?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-24"},{"@type":"ListItem","position":25,"name":"How do you replace a failed OSD disk in Ceph safely?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-25"},{"@type":"ListItem","position":26,"name":"When would you choose Ceph over a traditional SAN, and what are the trade-offs?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-26"},{"@type":"ListItem","position":27,"name":"Explain how KVM, QEMU and libvirt fit together.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-27"},{"@type":"ListItem","position":28,"name":"How does live migration work in KVM and what does it require?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-28"},{"@type":"ListItem","position":29,"name":"How do you get good performance from KVM guests?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-29"},{"@type":"ListItem","position":30,"name":"Compare QCOW2 and raw disk images, and explain backing files.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-30"},{"@type":"ListItem","position":31,"name":"Explain the main vSphere components: ESXi, vCenter, vMotion, DRS and HA.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-31"},{"@type":"ListItem","position":32,"name":"What is VMFS versus vSAN versus NFS datastores?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-32"},{"@type":"ListItem","position":33,"name":"Describe the process of troubleshooting a slow VM in vSphere.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-33"},{"@type":"ListItem","position":34,"name":"How do you handle a host failure or a stuck VM in a vSphere cluster?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-34"},{"@type":"ListItem","position":35,"name":"How would you plan a migration from VMware to KVM, OpenStack or a public cloud?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-35"},{"@type":"ListItem","position":36,"name":"Explain PersistentVolumes, PersistentVolumeClaims and StorageClasses.","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-36"},{"@type":"ListItem","position":37,"name":"What is CSI and how does it work in Kubernetes?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-37"},{"@type":"ListItem","position":38,"name":"A pod using a PVC is stuck in Pending or ContainerCreating. How do you troubleshoot?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-38"},{"@type":"ListItem","position":39,"name":"How do you run databases on Kubernetes safely?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-39"},{"@type":"ListItem","position":40,"name":"A filesystem shows 100 percent full but df and du disagree. What could be happening?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-40"},{"@type":"ListItem","position":41,"name":"Disk latency spikes and applications slow down. How do you diagnose it?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-41"},{"@type":"ListItem","position":42,"name":"A server will not boot after a disk change because the root volume is missing. How do you recover?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-42"},{"@type":"ListItem","position":43,"name":"How do you safely migrate data between storage systems with minimal downtime?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-43"},{"@type":"ListItem","position":44,"name":"How do you plan storage capacity and avoid surprise outages from full disks?","url":"https://interviewhub.eknathalabs.com/storage_virtualization_interview_guide.html#card-44"}]}</script>
+<!--/ih-head-->
+</head>
+<body>
+<header style="background:#fff;border-bottom:1px solid #e4e4dc;padding:.9rem 1.5rem;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap;"><a href="index.html" class="portal-link" style="font-size:12px;font-weight:600;color:#0F7A59;text-decoration:none;border:1px solid #ddd;border-radius:7px;padding:4px 10px;white-space:nowrap;">&#8592; Portal</a><h1 style="font-size:16px;font-weight:700;flex:1;min-width:0;">Storage &amp; Virtualization — InterviewHub</h1><span style="font-size:11px;background:#E1F5EE;color:#085041;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;">44 questions</span><!--ih-lang--><select class="lang-pick" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option></select><!--/ih-lang--><button class="dm-btn" id="dm-btn" onclick="toggleDark()">&#9790; Dark</button></header>
+<div class="container" role="main">
+  <div class="search-bar">
+    <svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L14 14"/></svg>
+    <input type="text" id="search" placeholder="Search questions and answers…" oninput="filterQs()">
+  </div>
+  <div class="filters">
+    <div class="chip active" onclick="setFilter('all',this)">All (44)</div>
+    <div class="chip" onclick="setFilter('fundamentals',this)">Fundamentals</div>
+    <div class="chip" onclick="setFilter('lvm',this)">LVM &amp; Filesystems</div>
+    <div class="chip" onclick="setFilter('raid',this)">RAID &amp; Resilience</div>
+    <div class="chip" onclick="setFilter('san',this)">SAN &amp; NAS</div>
+    <div class="chip" onclick="setFilter('ceph',this)">Ceph &amp; SDS</div>
+    <div class="chip" onclick="setFilter('kvm',this)">KVM &amp; Hypervisors</div>
+    <div class="chip" onclick="setFilter('vmware',this)">VMware</div>
+    <div class="chip" onclick="setFilter('k8sstorage',this)">Kubernetes Storage</div>
+    <div class="chip" onclick="setFilter('trouble',this)">Troubleshooting</div>
+  </div>
+
+  <div class="fm-bar" id="fmBar">
+    <div class="fm-header">
+      <span class="fm-title">&#127183; Interview Mode</span>
+      <span class="fm-score" id="fmScore">0 correct / 0 seen</span>
+    </div>
+    <div class="fm-card"><div class="fm-q" id="fmQ">Press Start to begin…</div></div>
+    <div class="fm-ans" id="fmAns"></div>
+    <div class="fm-btns">
+      <button class="fm-btn reveal" id="fmRev" onclick="fmReveal()">Reveal answer</button>
+      <button class="fm-btn got" id="fmGot" onclick="fmNext(true)" style="display:none">&#10003; Got it</button>
+      <button class="fm-btn miss" id="fmMiss" onclick="fmNext(false)" style="display:none">&#10005; Missed</button>
+      <button class="fm-btn" onclick="fmStop()">&#215; Exit</button>
+    </div>
+    <div class="fm-prog"><div class="fm-fill" id="fmFill" style="width:0%"></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n">44</div><div class="stat-l">Total questions</div></div>
+    <div class="stat"><div class="stat-n" id="visN">44</div><div class="stat-l">Showing</div></div>
+    <div class="stat"><div class="stat-n" id="viewN">0</div><div class="stat-l">Viewed</div></div>
+    <div class="stat"><div class="stat-n red" id="correctN">0</div><div class="stat-l">Correct in FM</div></div>
+  </div>
+  <div class="toolbar">
+    <span class="count-bar" id="countBar">Showing 44 questions</span>
+    <button class="fm-start-btn" onclick="fmStart()">&#127183; Interview Mode</button>
+  </div>
+  <div class="q-list" id="qList"></div>
+</div>
+<script>
+var QS = [
+  {n:1,tag:"fundamentals",q:"Explain block, file and object storage and when to use each.",body:"<p>Block exposes raw volumes to one host, file shares a hierarchy over a network, object stores immutable blobs with metadata over HTTP APIs.</p><div class=\"tip\"><b>Interview tip:</b> Match each to a workload: databases, shared home directories, backups and media.</div>"},
+  {n:2,tag:"fundamentals",q:"What are IOPS, throughput and latency, and how do they relate?",body:"<p>IOPS counts operations per second, throughput is bytes per second, latency is time per operation; they interact through I/O size and queue depth.</p><div class=\"cmds\"><div class=\"cmd\">iostat -xz 1</div><div class=\"cmd\">fio --name=test --rw=randread --bs=4k --iodepth=32 --runtime=30</div></div><div class=\"tip\"><b>Interview tip:</b> Say that throughput is roughly IOPS times block size, and that latency is what users feel.</div>"},
+  {n:3,tag:"fundamentals",q:"What is the difference between SSD, NVMe and HDD, and how do you choose?",body:"<p>HDDs give cheap capacity with slow random I/O, SATA SSDs give moderate speed, and NVMe uses PCIe for very high parallel throughput and low latency.</p><div class=\"cmds\"><div class=\"cmd\">nvme list</div><div class=\"cmd\">lsblk -d -o NAME,ROTA,TYPE,SIZE</div></div><div class=\"tip\"><b>Interview tip:</b> Mention endurance (DWPD) and tiering.</div>"},
+  {n:4,tag:"fundamentals",q:"What are thin provisioning and over-subscription, and what are the risks?",body:"<p>Thin provisioning allocates physical space only when data is written, allowing more logical capacity than physical; the risk is running out of real space.</p><div class=\"cmds\"><div class=\"cmd\">lvs -a -o +data_percent,metadata_percent</div><div class=\"cmd\">qemu-img info disk.qcow2</div></div><div class=\"tip\"><b>Interview tip:</b> Monitor actual usage and set alerts well before 100 percent.</div>"},
+  {n:5,tag:"fundamentals",q:"What are snapshots and clones, and how are they different from backups?",body:"<p>A snapshot is a point-in-time view that shares blocks with the origin; a clone is a writable copy based on it; neither protects against losing the underlying storage.</p><div class=\"cmds\"><div class=\"cmd\">lvcreate -s -n snap -L 5G /dev/vg/data</div><div class=\"cmd\">zfs snapshot pool/data@before-upgrade</div></div><div class=\"tip\"><b>Interview tip:</b> The key phrase: same storage, same failure domain.</div>"},
+  {n:6,tag:"fundamentals",q:"How does the Linux storage stack look from application to disk?",body:"<p>Application, VFS, filesystem, page cache, block layer and I/O scheduler, device mapper such as LVM or multipath, then the driver and device.</p><div class=\"cmds\"><div class=\"cmd\">lsblk</div><div class=\"cmd\">cat /sys/block/sda/queue/scheduler</div></div><div class=\"tip\"><b>Interview tip:</b> Walk the layers to locate bottlenecks: cache, filesystem, scheduler, device, network.</div>"},
+  {n:7,tag:"lvm",q:"Explain LVM: physical volumes, volume groups and logical volumes.",body:"<p>PVs are disks or partitions, a VG pools them, and LVs are flexible volumes carved from the pool that can be resized and snapshotted.</p><div class=\"cmds\"><div class=\"cmd\">pvcreate /dev/sdb</div><div class=\"cmd\">vgcreate vg_data /dev/sdb</div><div class=\"cmd\">lvcreate -L 100G -n lv_app vg_data</div></div><div class=\"tip\"><b>Interview tip:</b> Mention online growth, striping, mirroring and thin pools.</div>"},
+  {n:8,tag:"lvm",q:"How do you extend a logical volume and its filesystem online?",body:"<p>Add space to the volume group if needed, extend the LV, then grow the filesystem; ext4 and XFS can grow while mounted.</p><div class=\"cmds\"><div class=\"cmd\">lvextend -r -L +50G /dev/vg_data/lv_app</div><div class=\"cmd\">xfs_growfs /mount</div><div class=\"cmd\">resize2fs /dev/vg_data/lv_app</div></div><div class=\"tip\"><b>Interview tip:</b> XFS can grow but not shrink; ext4 can shrink only offline.</div>"},
+  {n:9,tag:"lvm",q:"ext4 versus XFS: how do you choose a filesystem?",body:"<p>XFS scales well with large files and parallel I/O and is the default on RHEL; ext4 is mature, simple and can shrink; both are journaling filesystems.</p><div class=\"cmds\"><div class=\"cmd\">mkfs.xfs /dev/vg/lv</div><div class=\"cmd\">xfs_info /mnt</div><div class=\"cmd\">tune2fs -l /dev/sda1</div></div><div class=\"tip\"><b>Interview tip:</b> Mention ZFS and Btrfs for checksumming and snapshots.</div>"},
+  {n:10,tag:"lvm",q:"How do LVM snapshots work and what are their limits?",body:"<p>A classic LVM snapshot stores changed blocks in a copy-on-write area; if that area fills, the snapshot becomes invalid.</p><div class=\"cmds\"><div class=\"cmd\">lvcreate -s -n pre_upgrade -L 10G /dev/vg/data</div><div class=\"cmd\">lvremove vg/pre_upgrade</div></div><div class=\"tip\"><b>Interview tip:</b> Size the snapshot for the change rate, and remove it afterwards.</div>"},
+  {n:11,tag:"lvm",q:"What is multipath I/O and why is it used with SAN storage?",body:"<p>Multipath presents several physical paths to the same LUN as one device, giving failover and load balancing across HBAs, switches and controllers.</p><div class=\"cmds\"><div class=\"cmd\">multipath -ll</div><div class=\"cmd\">systemctl status multipathd</div></div><div class=\"tip\"><b>Interview tip:</b> Without multipath, the same LUN appears as several disks, which is dangerous.</div>"},
+  {n:12,tag:"raid",q:"Compare RAID 0, 1, 5, 6 and 10.",body:"<p>RAID 0 stripes with no redundancy, 1 mirrors, 5 and 6 add single or double parity, 10 stripes across mirrors.</p><div class=\"cmds\"><div class=\"cmd\">cat /proc/mdstat</div><div class=\"cmd\">mdadm --detail /dev/md0</div></div><div class=\"tip\"><b>Interview tip:</b> Mention write penalty and rebuild risk for parity RAID on big disks.</div>"},
+  {n:13,tag:"raid",q:"What is the RAID write hole and how is it mitigated?",body:"<p>A crash during a parity update can leave data and parity inconsistent; battery-backed caches, journals, copy-on-write filesystems or full-stripe writes reduce the risk.</p><div class=\"cmds\"><div class=\"cmd\">mdadm --create ... --write-journal /dev/nvme0n1</div></div><div class=\"tip\"><b>Interview tip:</b> Explain with a power-loss scenario during a stripe write.</div>"},
+  {n:14,tag:"raid",q:"How do you handle a failed disk in a software RAID array?",body:"<p>Identify the failed device, mark and remove it, replace the disk, add it back and monitor the rebuild; keep backups current first.</p><div class=\"cmds\"><div class=\"cmd\">mdadm --detail /dev/md0</div><div class=\"cmd\">mdadm /dev/md0 --fail /dev/sdb1 --remove /dev/sdb1</div><div class=\"cmd\">mdadm /dev/md0 --add /dev/sdc1</div></div><div class=\"tip\"><b>Interview tip:</b> During a rebuild the array is exposed: check backups before starting.</div>"},
+  {n:15,tag:"raid",q:"What is erasure coding and how does it differ from RAID and replication?",body:"<p>Erasure coding splits data into k data and m parity fragments across failure domains, tolerating m losses with less overhead than replication.</p><div class=\"tip\"><b>Interview tip:</b> Compare overhead: 3x replication versus 1.5x for 4+2 coding, and mention the CPU and repair cost.</div>"},
+  {n:16,tag:"raid",q:"What is SMART monitoring and how reliable is it for predicting disk failure?",body:"<p>SMART exposes drive health counters; some attributes correlate with failure, but many drives fail without warning, so it supplements redundancy and does not replace it.</p><div class=\"cmds\"><div class=\"cmd\">smartctl -a /dev/sda</div><div class=\"cmd\">smartctl -t long /dev/sda</div></div><div class=\"tip\"><b>Interview tip:</b> Mention reallocated and pending sectors, and that SSDs report wear.</div>"},
+  {n:17,tag:"san",q:"What is the difference between SAN and NAS?",body:"<p>A SAN delivers block storage over a dedicated network such as Fibre Channel or iSCSI; NAS delivers shared files over the network using NFS or SMB.</p><div class=\"tip\"><b>Interview tip:</b> Say who owns the filesystem: the host in SAN, the storage device in NAS.</div>"},
+  {n:18,tag:"san",q:"Compare iSCSI and Fibre Channel.",body:"<p>Fibre Channel uses a dedicated lossless fabric with high reliability and cost; iSCSI carries SCSI over standard IP networks and is cheaper and flexible but needs careful network design.</p><div class=\"cmds\"><div class=\"cmd\">iscsiadm -m discovery -t sendtargets -p 10.0.0.10</div><div class=\"cmd\">iscsiadm -m session -P 3</div></div><div class=\"tip\"><b>Interview tip:</b> iSCSI quality depends on a dedicated VLAN, jumbo frames and redundant paths.</div>"},
+  {n:19,tag:"san",q:"What are LUN masking and zoning?",body:"<p>Zoning restricts which fabric ports can see each other; LUN masking restricts which hosts can access which LUNs on the array.</p><div class=\"tip\"><b>Interview tip:</b> They work together, as network-level and array-level access control.</div>"},
+  {n:20,tag:"san",q:"NFS versus SMB: when do you use each and what are the key tuning and security considerations?",body:"<p>NFS is native to Unix and Linux, SMB to Windows; both share files over a network, and both need attention to versions, locking, authentication and performance.</p><div class=\"cmds\"><div class=\"cmd\">mount -t nfs4 -o rw,hard,noatime server:/export /mnt</div><div class=\"cmd\">showmount -e server</div></div><div class=\"tip\"><b>Interview tip:</b> Mention NFS v4, Kerberos, and hard versus soft mounts.</div>"},
+  {n:21,tag:"san",q:"How would you design highly available shared storage for a virtualization cluster?",body:"<p>Use redundant controllers, dual fabrics with multipath, replicated or mirrored arrays or a distributed system, a cluster-aware filesystem, and tested failover.</p><div class=\"tip\"><b>Interview tip:</b> Walk every layer: host, fabric, array, power, and site.</div>"},
+  {n:22,tag:"ceph",q:"Describe Ceph architecture: MON, OSD, MGR, MDS and RGW.",body:"<p>Monitors keep cluster maps, OSDs store data, managers expose metrics and modules, MDS serves CephFS metadata and RGW provides S3/Swift object access.</p><div class=\"cmds\"><div class=\"cmd\">ceph -s</div><div class=\"cmd\">ceph osd tree</div><div class=\"cmd\">ceph df</div></div><div class=\"tip\"><b>Interview tip:</b> Say that clients talk directly to OSDs using CRUSH, with no central lookup.</div>"},
+  {n:23,tag:"ceph",q:"What are CRUSH maps and placement groups, and why do they matter?",body:"<p>CRUSH deterministically maps objects to placement groups and PGs to OSDs respecting failure domains; PGs group objects to make recovery and tracking manageable.</p><div class=\"cmds\"><div class=\"cmd\">ceph osd crush tree</div><div class=\"cmd\">ceph pg stat</div><div class=\"cmd\">ceph osd pool autoscale-status</div></div><div class=\"tip\"><b>Interview tip:</b> Failure domain rules decide whether a rack loss costs data availability.</div>"},
+  {n:24,tag:"ceph",q:"A Ceph cluster shows HEALTH_WARN with nearfull OSDs. What do you do?",body:"<p>Find which OSDs are full and why, add capacity or rebalance, and avoid reaching the full ratio, which blocks writes.</p><div class=\"cmds\"><div class=\"cmd\">ceph health detail</div><div class=\"cmd\">ceph osd df tree</div><div class=\"cmd\">ceph osd reweight-by-utilization</div></div><div class=\"tip\"><b>Interview tip:</b> Never ignore nearfull: full OSDs stop client writes.</div>"},
+  {n:25,tag:"ceph",q:"How do you replace a failed OSD disk in Ceph safely?",body:"<p>Mark the OSD out, let data rebalance or accept degraded state per policy, remove it from the cluster, replace the disk, create a new OSD and watch recovery.</p><div class=\"cmds\"><div class=\"cmd\">ceph osd out osd.12</div><div class=\"cmd\">ceph orch osd rm 12</div><div class=\"cmd\">ceph orch daemon add osd host:/dev/sdx</div></div><div class=\"tip\"><b>Interview tip:</b> Check that other disks and PG states are healthy before proceeding.</div>"},
+  {n:26,tag:"ceph",q:"When would you choose Ceph over a traditional SAN, and what are the trade-offs?",body:"<p>Ceph suits scale-out, commodity hardware, unified block-file-object storage and cloud platforms; SAN gives simpler, predictable low latency but costly scaling and vendor lock-in.</p><div class=\"tip\"><b>Interview tip:</b> Be honest about operational complexity and network requirements.</div>"},
+  {n:27,tag:"kvm",q:"Explain how KVM, QEMU and libvirt fit together.",body:"<p>KVM is the kernel module that provides hardware-assisted virtualisation, QEMU emulates devices and runs the VM process, and libvirt is the management API and tooling.</p><div class=\"cmds\"><div class=\"cmd\">virsh list --all</div><div class=\"cmd\">lsmod | grep kvm</div><div class=\"cmd\">egrep -c \"vmx|svm\" /proc/cpuinfo</div></div><div class=\"tip\"><b>Interview tip:</b> Each VM is a QEMU process scheduled by the Linux kernel.</div>"},
+  {n:28,tag:"kvm",q:"How does live migration work in KVM and what does it require?",body:"<p>Memory pages are copied iteratively while the VM runs, then a brief pause transfers the last dirty pages and device state; it needs shared or migrated storage, compatible CPUs and network connectivity.</p><div class=\"cmds\"><div class=\"cmd\">virsh migrate --live vm1 qemu+ssh://dest/system</div><div class=\"cmd\">virsh domjobinfo vm1</div></div><div class=\"tip\"><b>Interview tip:</b> A guest with a high dirty-page rate may never converge: mention auto-converge and post-copy.</div>"},
+  {n:29,tag:"kvm",q:"How do you get good performance from KVM guests?",body:"<p>Use virtio devices, appropriate CPU model, pinning and NUMA alignment, huge pages, fast storage with proper cache mode, and avoid overcommitting critical workloads.</p><div class=\"cmds\"><div class=\"cmd\">virsh vcpupin vm1 0 2</div><div class=\"cmd\">virsh numatune vm1</div><div class=\"cmd\">virt-top</div></div><div class=\"tip\"><b>Interview tip:</b> Measure first: steal time and I/O wait show where the problem lies.</div>"},
+  {n:30,tag:"kvm",q:"Compare QCOW2 and raw disk images, and explain backing files.",body:"<p>Raw is simple and fast; QCOW2 adds snapshots, thin provisioning, compression and backing files at some overhead; a backing file is a read-only base with an overlay for changes.</p><div class=\"cmds\"><div class=\"cmd\">qemu-img create -f qcow2 -b base.qcow2 -F qcow2 vm1.qcow2</div><div class=\"cmd\">qemu-img info --backing-chain vm1.qcow2</div></div><div class=\"tip\"><b>Interview tip:</b> Chains of backing files hurt performance and complicate backups.</div>"},
+  {n:31,tag:"vmware",q:"Explain the main vSphere components: ESXi, vCenter, vMotion, DRS and HA.",body:"<p>ESXi is the hypervisor, vCenter manages the estate, vMotion live-migrates VMs, DRS balances load automatically, and HA restarts VMs after host failure.</p><div class=\"tip\"><b>Interview tip:</b> Remember HA restarts VMs (brief downtime), while Fault Tolerance gives continuous availability.</div>"},
+  {n:32,tag:"vmware",q:"What is VMFS versus vSAN versus NFS datastores?",body:"<p>VMFS is a clustered filesystem on shared block storage, vSAN pools local disks across hosts into a shared datastore, and NFS datastores mount file shares.</p><div class=\"tip\"><b>Interview tip:</b> Compare by failure handling, scaling and operational model.</div>"},
+  {n:33,tag:"vmware",q:"Describe the process of troubleshooting a slow VM in vSphere.",body:"<p>Check the VM, the host and the datastore: CPU ready, memory ballooning or swapping, storage latency and network, using esxtop and performance charts.</p><div class=\"cmds\"><div class=\"cmd\">esxtop</div><div class=\"cmd\">esxcli storage core device list</div></div><div class=\"tip\"><b>Interview tip:</b> CPU ready and datastore latency are the classic culprits.</div>"},
+  {n:34,tag:"vmware",q:"How do you handle a host failure or a stuck VM in a vSphere cluster?",body:"<p>Confirm HA restarted the VMs, check the host and logs, handle storage locks and orphaned VMs, then return the host to service after remediation.</p><div class=\"cmds\"><div class=\"cmd\">vmware -v</div><div class=\"cmd\">esxcli vm process list</div><div class=\"cmd\">vim-cmd vmsvc/getallvms</div></div><div class=\"tip\"><b>Interview tip:</b> Understand why HA did or did not restart a VM before forcing anything.</div>"},
+  {n:35,tag:"vmware",q:"How would you plan a migration from VMware to KVM, OpenStack or a public cloud?",body:"<p>Inventory and classify workloads, choose a target, convert disks and drivers, rehearse with pilot waves, then cut over with rollback and validation.</p><div class=\"cmds\"><div class=\"cmd\">virt-v2v -i vmx vm.vmx -o local -os /out</div><div class=\"cmd\">qemu-img convert -O qcow2 disk.vmdk disk.qcow2</div></div><div class=\"tip\"><b>Interview tip:</b> Dependencies, licensing and downtime windows dominate the plan, not the disk conversion.</div>"},
+  {n:36,tag:"k8sstorage",q:"Explain PersistentVolumes, PersistentVolumeClaims and StorageClasses.",body:"<p>A PV is a piece of storage, a PVC is a request for it, and a StorageClass defines how dynamic provisioning creates volumes.</p><div class=\"cmds\"><div class=\"cmd\">kubectl get pv,pvc,sc</div><div class=\"cmd\">kubectl describe pvc data</div></div><div class=\"tip\"><b>Interview tip:</b> Mention access modes, reclaim policy and volume binding mode.</div>"},
+  {n:37,tag:"k8sstorage",q:"What is CSI and how does it work in Kubernetes?",body:"<p>The Container Storage Interface is a standard API that lets storage vendors plug drivers into Kubernetes; a controller component provisions and attaches volumes and a node component mounts them.</p><div class=\"cmds\"><div class=\"cmd\">kubectl get csidrivers</div><div class=\"cmd\">kubectl get pods -n kube-system | grep csi</div></div><div class=\"tip\"><b>Interview tip:</b> Name sidecars: external-provisioner, attacher, resizer, snapshotter.</div>"},
+  {n:38,tag:"k8sstorage",q:"A pod using a PVC is stuck in Pending or ContainerCreating. How do you troubleshoot?",body:"<p>Describe the pod and PVC, check binding, StorageClass, zone and node constraints, then CSI logs and backend limits.</p><div class=\"cmds\"><div class=\"cmd\">kubectl describe pod p</div><div class=\"cmd\">kubectl describe pvc c</div><div class=\"cmd\">kubectl get events --sort-by=.lastTimestamp</div></div><div class=\"tip\"><b>Interview tip:</b> Common causes: wrong zone, no default StorageClass, quota, multi-attach error.</div>"},
+  {n:39,tag:"k8sstorage",q:"How do you run databases on Kubernetes safely?",body:"<p>Use StatefulSets or a mature operator, fast replicated storage, anti-affinity, backups with PITR, resource guarantees and tested failover.</p><div class=\"tip\"><b>Interview tip:</b> Some teams prefer managed databases; justify the choice with operations capacity.</div>"},
+  {n:40,tag:"trouble",q:"A filesystem shows 100 percent full but df and du disagree. What could be happening?",body:"<p>Deleted files held open by processes, inode exhaustion, mounts hiding data, reserved blocks or snapshots can all cause discrepancies.</p><div class=\"cmds\"><div class=\"cmd\">df -h; df -i</div><div class=\"cmd\">lsof +L1</div><div class=\"cmd\">du -xh --max-depth=1 /</div></div><div class=\"tip\"><b>Interview tip:</b> Check inodes with df -i and deleted-but-open files with lsof.</div>"},
+  {n:41,tag:"trouble",q:"Disk latency spikes and applications slow down. How do you diagnose it?",body:"<p>Confirm with iostat, find the offending process with iotop or pidstat, then check device health, queue, filesystem, RAID rebuilds and the network for remote storage.</p><div class=\"cmds\"><div class=\"cmd\">iostat -x 1</div><div class=\"cmd\">iotop -o</div><div class=\"cmd\">pidstat -d 1</div><div class=\"cmd\">smartctl -a /dev/sda</div></div><div class=\"tip\"><b>Interview tip:</b> Separate load problem from hardware problem from contention.</div>"},
+  {n:42,tag:"trouble",q:"A server will not boot after a disk change because the root volume is missing. How do you recover?",body:"<p>Boot a rescue environment, inspect disks, LVM and fstab, fix device references and rebuild the initramfs and bootloader.</p><div class=\"cmds\"><div class=\"cmd\">lsblk -f</div><div class=\"cmd\">vgchange -ay</div><div class=\"cmd\">dracut -f</div><div class=\"cmd\">grub2-install /dev/sda</div></div><div class=\"tip\"><b>Interview tip:</b> Use UUIDs in fstab to be robust against device renaming.</div>"},
+  {n:43,tag:"trouble",q:"How do you safely migrate data between storage systems with minimal downtime?",body:"<p>Do an initial bulk copy while live, repeat incremental syncs, then a short final sync during a cutover window, and verify with checksums before switching.</p><div class=\"cmds\"><div class=\"cmd\">rsync -aHAX --delete /src/ /dst/</div><div class=\"cmd\">pvmove /dev/old /dev/new</div></div><div class=\"tip\"><b>Interview tip:</b> LVM pvmove and storage vMotion can move data online with no application change.</div>"},
+  {n:44,tag:"trouble",q:"How do you plan storage capacity and avoid surprise outages from full disks?",body:"<p>Collect usage trends, forecast growth, alert on thresholds and rate of change, enforce quotas and retention, and keep headroom for rebuilds and peaks.</p><div class=\"tip\"><b>Interview tip:</b> Alert on time-to-full, not only percent used.</div>"}
+];
+var activeFilter='all', openCards=new Set(), viewedCount=0;
+var fmQ=[], fmIdx=0, fmCorrect=0, fmSeen=0;
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  document.getElementById('dmb').textContent=document.body.classList.contains('dark')?'\u2600':'\u263e';
+  try{localStorage.setItem('eklabs_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){}
+}
+(function(){try{if(localStorage.getItem('eklabs_dark')==='1'){document.body.classList.add('dark');document.getElementById('dmb').textContent='\u2600';}}catch(e){}}());
+
+function badge(tag){
+  var L={'fundamentals':'Fundamentals','lvm':'LVM & Filesystems','raid':'RAID & Resilience','san':'SAN & NAS','ceph':'Ceph & SDS','kvm':'KVM & Hypervisors','vmware':'VMware','k8sstorage':'Kubernetes Storage','trouble':'Troubleshooting'};
+  return '<span class="badge '+tag+'">'+(L[tag]||tag)+'</span>';
+}
+function render(qs){
+  document.getElementById('countBar').textContent='Showing '+qs.length+' of 44 questions';
+  document.getElementById('visN').textContent=qs.length;
+  document.getElementById('qList').innerHTML=qs.map(function(q){
+    var open=openCards.has(q.n);
+    return '<div class="q-card" id="card-'+q.n+'">'
+      +'<div class="q-header" onclick="toggle('+q.n+')">'
+      +'<span class="q-num">Q'+q.n+'</span>'
+      +'<span class="q-title">'+q.q+'</span>'
+      +'<div class="q-right">'+badge(q.tag)
+      +'<span class="chevron'+(open?' open':'')+'" id="chev-'+q.n+'">&#9660;</span>'
+      +'</div></div>'
+      +'<div class="q-body'+(open?' open':'')+'" id="body-'+q.n+'">'+q.body+'</div>'
+      +'</div>';
+  }).join('');
+}
+function toggle(n){
+  var b=document.getElementById('body-'+n), c=document.getElementById('chev-'+n);
+  if(openCards.has(n)){openCards.delete(n);b.classList.remove('open');c.classList.remove('open');}
+  else{openCards.add(n);b.classList.add('open');c.classList.add('open');viewedCount++;document.getElementById('viewN').textContent=viewedCount;}
+}
+function setFilter(f,el){
+  activeFilter=f;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');filterQs();
+}
+function filterQs(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var filtered=QS;
+  if(activeFilter!=='all') filtered=filtered.filter(function(x){return x.tag===activeFilter;});
+  if(q) filtered=filtered.filter(function(x){return x.q.toLowerCase().indexOf(q)!==-1||x.body.toLowerCase().indexOf(q)!==-1;});
+  render(filtered);
+}
+function fmStart(){
+  var q=document.getElementById('search').value.toLowerCase();
+  var pool=QS.slice();
+  if(activeFilter!=='all') pool=pool.filter(function(x){return x.tag===activeFilter;});
+  if(q) pool=pool.filter(function(x){return x.q.toLowerCase().indexOf(q)!==-1||x.body.toLowerCase().indexOf(q)!==-1;});
+  if(!pool.length){alert('No questions match the current filter.');return;}
+  fmQ=pool.sort(function(){return Math.random()-.5;});
+  fmIdx=0;fmCorrect=0;fmSeen=0;
+  document.getElementById('fmBar').classList.add('on');
+  fmShow();
+}
+function fmShow(){
+  if(fmIdx>=fmQ.length){
+    document.getElementById('fmQ').textContent='Done! '+fmCorrect+'/'+fmQ.length+' correct';
+    document.getElementById('fmAns').classList.remove('on');
+    document.getElementById('fmRev').style.display='none';
+    document.getElementById('fmGot').style.display='none';
+    document.getElementById('fmMiss').style.display='none';
+    document.getElementById('fmFill').style.width='100%';
+    return;
+  }
+  var item=fmQ[fmIdx];
+  document.getElementById('fmQ').textContent='Q'+item.n+' — '+item.q;
+  document.getElementById('fmAns').innerHTML=item.body;
+  document.getElementById('fmAns').classList.remove('on');
+  document.getElementById('fmRev').style.display='';
+  document.getElementById('fmGot').style.display='none';
+  document.getElementById('fmMiss').style.display='none';
+  document.getElementById('fmFill').style.width=Math.round(fmIdx/fmQ.length*100)+'%';
+  document.getElementById('fmScore').textContent=fmCorrect+' correct / '+fmSeen+' seen';
+}
+function fmReveal(){
+  document.getElementById('fmAns').classList.add('on');
+  document.getElementById('fmRev').style.display='none';
+  document.getElementById('fmGot').style.display='';
+  document.getElementById('fmMiss').style.display='';
+  fmSeen++;
+}
+function fmNext(ok){
+  if(ok){fmCorrect++;document.getElementById('correctN').textContent=fmCorrect;}
+  fmIdx++;fmShow();
+}
+function fmStop(){document.getElementById('fmBar').classList.remove('on');}
+render(QS);
+
+
+/* ── DARK MODE ────────────────────── */
+(function(){
+  var saved = localStorage.getItem('ekn-dark');
+  if (saved === '1') document.body.classList.add('dark');
+})();
+function toggleDark() {
+  var on = document.body.classList.toggle('dark');
+  localStorage.setItem('ekn-dark', on ? '1' : '0');
+  var btn = document.getElementById('dm-btn');
+  if (btn) btn.textContent = on ? '☀ Light' : '☾ Dark';
+}
+
+/* ── INTERVIEW MODE ───────────────── */
+var fmAll = [], fmIdx = 0, fmGot = 0, fmTotal = 0;
+
+function fmStart() {
+  // collect currently visible QS
+  fmAll = [];
+  var cards = document.querySelectorAll('.q-card');
+  cards.forEach(function(c) {
+    var n = parseInt(c.id.replace('card-',''));
+    var q = QS.find ? QS.find(function(x){ return x.n === n; })
+                    : (function(){ for(var i=0;i<QS.length;i++){ if(QS[i].n===n) return QS[i]; } })();
+    if (q) fmAll.push(q);
+  });
+  // shuffle
+  for (var i = fmAll.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1));
+    var tmp = fmAll[i]; fmAll[i] = fmAll[j]; fmAll[j] = tmp;
+  }
+  fmIdx = 0; fmGot = 0; fmTotal = fmAll.length;
+  var bar = document.getElementById('fm-bar');
+  if (bar) { bar.classList.add('open'); fmShow(); }
+}
+function fmShow() {
+  var bar = document.getElementById('fm-bar');
+  if (!bar || fmIdx >= fmTotal) { fmDone(); return; }
+  var q = fmAll[fmIdx];
+  var pct = fmTotal > 0 ? Math.round((fmIdx/fmTotal)*100) : 0;
+  document.getElementById('fm-prog').style.width = pct + '%';
+  document.getElementById('fm-meta').textContent = 'Question ' + (fmIdx+1) + ' of ' + fmTotal;
+  document.getElementById('fm-q-text').textContent = q.q;
+  document.getElementById('fm-answer').innerHTML = q.body;
+  document.getElementById('fm-answer').classList.remove('show');
+  document.getElementById('fm-reveal').style.display = '';
+  document.getElementById('fm-got').style.display    = 'none';
+  document.getElementById('fm-miss').style.display   = 'none';
+  document.getElementById('fm-score').textContent    = fmGot + ' / ' + fmIdx + ' correct';
+}
+function fmReveal() {
+  document.getElementById('fm-answer').classList.add('show');
+  document.getElementById('fm-reveal').style.display = 'none';
+  document.getElementById('fm-got').style.display    = '';
+  document.getElementById('fm-miss').style.display   = '';
+}
+function fmNext(ok) {
+  if (ok) fmGot++;
+  fmIdx++;
+  fmShow();
+}
+function fmStop() {
+  var bar = document.getElementById('fm-bar');
+  if (bar) bar.classList.remove('open');
+}
+function fmDone() {
+  var bar = document.getElementById('fm-bar');
+  if (!bar) return;
+  bar.innerHTML = '<div class="fm-done">&#127881; Session complete! You got <strong>' + fmGot + ' / ' + fmTotal + '</strong> correct.</div>'
+    + '<button class="fm-stop" onclick="fmStop()">Close</button>';
+}
+
+</script>
+<script src="spoken/storage_virtualization.js" defer></script>
+<script src="spoken.js" defer></script>
+<script src="docs/storage_virtualization.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="diagrams/storage_virtualization.js" defer></script>
+<script src="diagrams.js" defer></script>
+<script src="deeplink.js" defer></script>
+<script src="extras.js" defer></script>
+<!--ih-scripts-->
+<script src="progress.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="palette.js" defer></script>
+<script src="pwa.js" defer></script>
+<script src="links.js" defer></script>
+<!--/ih-scripts-->
+<script src="i18n.js" defer></script>
+</body>
+</html>

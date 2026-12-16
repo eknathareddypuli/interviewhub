@@ -16,7 +16,7 @@ const key = process.argv[2];
 if (!key) { console.error('usage: add_questions.mjs <guide-key>'); process.exit(1); }
 const file = fs.readdirSync('.').find(f => f.endsWith('_guide.html') && f.replace(/(_interview)?_guide\.html$/, '') === key);
 if (!file) { console.error('no guide for key', key); process.exit(1); }
-const items = JSON.parse(fs.readFileSync(`newq/${key}.json`, 'utf8'));
+const items = JSON.parse(fs.readFileSync(process.env.NEWQ || `newq/${key}.json`, 'utf8'));
 let html = fs.readFileSync(file, 'utf8');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

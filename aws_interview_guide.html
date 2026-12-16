@@ -24,10 +24,10 @@ header h1{font-size:15px;font-weight:600;color:var(--text);flex:1;min-width:100p
 .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1rem;}
 .chip{padding:5px 13px;border-radius:99px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .14s;user-select:none;}
 .chip:hover{border-color:#FF9900;color:#CC6600;}
-.chip.active{background:#FF9900;color:#fff;border-color:#FF9900;}
+.chip.active{background:#B35F00;color:#fff;border-color:#B35F00;}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.1rem;}
 .stat{background:var(--surface);border-radius:10px;padding:12px 14px;border:1px solid var(--border);}
-.stat-n{font-size:22px;font-weight:700;color:#FF9900;}
+.stat-n{font-size:22px;font-weight:700;color:#A85D00;}
 .stat-l{font-size:11px;color:var(--muted);margin-top:2px;}
 .stat-n.red{color:#A32D2D;}
 .count-bar{font-size:12px;color:var(--faint);margin-bottom:8px;}
@@ -261,7 +261,8 @@ body.dark .dm-btn  { border-color: #2e3235; background: var(--dm-surface2); colo
     <div class="stat"><div class="stat-n" id="viewN">0</div><div class="stat-l">Viewed</div></div>
     <div class="stat"><div class="stat-n red" id="correctN">0</div><div class="stat-l">Correct in FM</div></div>
   </div>
-  <div class="toolbar">
+  <!--ih-fresh--><p class="ih-fresh" role="note">Last reviewed Dec 2026. Versions, features and product names in this area change quickly: check the current official documentation before relying on a specific detail.</p><!--/ih-fresh-->
+<div class="toolbar">
     <span class="count-bar" id="countBar">Showing 30 questions</span>
     <button class="fmsbtn" onclick="fmStart()">&#127183; Interview Mode</button>
   </div>

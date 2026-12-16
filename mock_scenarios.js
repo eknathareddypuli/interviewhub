@@ -98,5 +98,101 @@ window.MOCK_SCENARIOS = [
         m: 'Remove the bad replica from rotation or roll the controller back to the previous version with Helm, depending on what the evidence supports, and verify with a quick error-rate check and a synthetic request. If I am unsure, rolling back is the safer default because it is known good. I keep the failing replica for diagnosis rather than deleting everything, and update stakeholders.' },
       { p: 'How should ingress upgrades be done in future?', e: ['staging', 'canary', 'progressive', 'synthetic', 'slo', 'rollback plan', 'pdb', 'release notes'],
         m: 'Read the release notes for breaking changes, test in staging with real traffic patterns, then roll out progressively: one replica or a canary ingress class first with automated error-rate checks and a defined rollback trigger. Use PodDisruptionBudgets and readiness gates so the upgrade drains connections gracefully, and have synthetic checks and SLO alerts running during the change window.' }
-    ] }
+    ] },
+{ id: 'k8s-upgrade', title: 'Kubernetes upgrade leaves nodes NotReady', sk: ['Kubernetes', 'Incident management', 'Reliability engineering', 'Deployment strategies'],
+  intro: 'You are mid-way through a node pool upgrade of a production cluster. Three upgraded nodes are NotReady, pods are rescheduling and a PagerDuty alert reports elevated 5xx on the API.',
+  stages: [
+    { p: 'What is your first move?', e: ['pause', 'rollout', 'blast radius', 'incident', 'pdb', 'capacity', 'communicate', 'node'],
+      m: 'I pause the rollout immediately so no more nodes are taken down, then declare an incident because customers are seeing 5xx. I assess the blast radius: how many nodes are NotReady, whether the remaining capacity can carry the load, and whether PodDisruptionBudgets are holding. I open a channel, assign roles and communicate status. If capacity is short I add healthy nodes from the old pool before investigating further.' },
+    { p: 'The upgraded nodes all show kubelet errors after start. What do you check?', e: ['kubelet', 'journalctl', 'version skew', 'cni', 'certificate', 'config', 'release notes', 'runtime'],
+      m: 'What the failing nodes have in common is the clue. I read kubelet logs with journalctl, check version skew against the control plane, and look at the container runtime, the CNI plugin and certificates. A flag or config removed in the new version is a common cause, so I compare against the release notes and the config of a healthy node.' },
+    { p: 'You find a removed kubelet flag in your node image. How do you recover?', e: ['cordon', 'drain', 'replace', 'previous image', 'rollback', 'node pool', 'validate', 'gradual'],
+      m: 'I cordon the broken nodes, drain them respecting budgets and replace them from the previous image, so the node pool is rolled back instead of patched in place. Then I fix the flag in the image, validate it on a single canary node, and resume the upgrade gradually, watching readiness and error rates between batches.' },
+    { p: 'How do you make future upgrades safer?', e: ['staging', 'release notes', 'deprecation', 'canary node', 'surge', 'pdb', 'runbook', 'automated'],
+      m: 'Upgrade a staging cluster that mirrors production add-ons first, read release notes and deprecations before each upgrade, use a canary node and a small surge, keep PodDisruptionBudgets accurate, automate validation checks between batches and keep a runbook with explicit rollback points.' }
+  ] },
+{ id: 'region-failover', title: 'Primary region degraded: decide whether to fail over', sk: ['Disaster recovery', 'Incident management', 'AWS', 'Load balancing'],
+  intro: 'Your cloud provider reports degraded networking in the primary region. Error rates are 20 percent and rising. A warm standby exists in a second region with asynchronous database replication.',
+  stages: [
+    { p: 'How do you decide whether to fail over?', e: ['rto', 'rpo', 'replication lag', 'decision', 'criteria', 'impact', 'provider status', 'communicate'],
+      m: 'I compare the impact with the criteria in the DR plan. The key inputs are the RTO and RPO, the replication lag, which tells me how much data I would lose, the provider status and expected recovery time, and the customer impact right now. The decision belongs to a named owner, and I communicate that we are evaluating failover and when the next decision point is.' },
+    { p: 'Replication lag is 40 seconds. You decide to fail over. What are the steps?', e: ['fence', 'promote', 'dns', 'traffic', 'scale up', 'validate', 'runbook', 'read-only'],
+      m: 'Follow the runbook. Fence or make the primary read-only so it cannot take writes, promote the replica in the second region, scale up the standby capacity, then shift traffic with DNS or the global load balancer. Validate with smoke tests and synthetic checks before sending full traffic, and record the lost-write window.' },
+    { p: 'After failover some users report missing recent data. What do you do?', e: ['lost writes', 'binlog', 'reconcile', 'customers', 'audit', 'transparency', 'replay', 'owner'],
+      m: 'The writes in the lag window are lost. I identify them from the old primary logs if accessible, reconcile or replay what can be safely replayed, tell affected customers with transparency, and assign an owner to track and fix data discrepancies.' },
+    { p: 'When and how do you fail back?', e: ['stable', 'resync', 'reverse replication', 'window', 'validate', 'plan', 'standby', 'postmortem'],
+      m: 'Only when the primary region is stable. I resync it with reverse replication, validate the data, and choose a planned maintenance window, or decide to keep the new region as primary and rebuild the old one as the standby. Then I hold a postmortem on detection, decision time and the achieved RTO and RPO.' }
+  ] },
+{ id: 'cost-spike', title: 'Cloud bill doubled overnight', sk: ['FinOps / cost', 'AWS', 'Automation', 'Capacity planning'],
+  intro: 'Finance reports the daily cloud spend doubled over two days. Nobody remembers a major launch.',
+  stages: [
+    { p: 'Where do you start?', e: ['cost explorer', 'service', 'account', 'tags', 'region', 'anomaly', 'timeline', 'billing'],
+      m: 'I open the billing and cost explorer view grouped by service, account, region and tags, and find what changed on which day. Anomaly detection and the timeline show whether it is compute, data transfer, storage or a managed service, and whether one team or account is responsible.' },
+    { p: 'Data transfer and NAT gateway costs jumped. What could cause it?', e: ['nat', 'cross-az', 'egress', 'loop', 'vpc endpoint', 'flow logs', 'retry', 'misconfiguration'],
+      m: 'Likely a new or misbehaving workload moving data through the NAT gateway or across zones: a retry loop, a job pulling large data from the internet, or traffic that should use a VPC endpoint. VPC flow logs show the top talkers, and I check recent deployments for misconfiguration or loops.' },
+    { p: 'How do you stop the spend now without breaking production?', e: ['owner', 'throttle', 'scale down', 'pause', 'budget', 'approval', 'reversible', 'communicate'],
+      m: 'Contact the owner first, then take the smallest reversible action: pause or throttle the offending job, or scale it down, and put a budget alert in place. Anything touching production needs approval, and I communicate the action and its reasons.' },
+    { p: 'What controls prevent a repeat?', e: ['budget alerts', 'anomaly detection', 'tagging', 'quota', 'showback', 'review', 'vpc endpoint', 'guardrail'],
+      m: 'Budget alerts and anomaly detection with owners, mandatory tagging, quotas and guardrails on risky resources, VPC endpoints for heavy AWS traffic, showback reports so teams see their spend, and a regular cost review.' }
+  ] },
+{ id: 'retry-storm', title: 'Retry storm after a dependency blip', sk: ['Microservices', 'Reliability engineering', 'Monitoring & alerting', 'Incident management'],
+  intro: 'A downstream service had a thirty second blip and recovered, but your API remains overloaded and keeps failing even though the dependency is healthy.',
+  stages: [
+    { p: 'The dependency is healthy but you are still failing. What do you suspect?', e: ['retry', 'amplification', 'queue', 'saturation', 'thundering herd', 'backoff', 'timeouts', 'metrics'],
+      m: 'A retry storm: clients and services retried during the blip, amplifying load, and queues and connection pools are saturated now. A thundering herd of requests keeps the system overloaded. I check retry rates, queue depth, timeouts and saturation metrics.' },
+    { p: 'How do you stop the storm?', e: ['shed load', 'rate limit', 'circuit breaker', 'scale', 'disable retries', 'feature flag', 'drain', 'gradual'],
+      m: 'Shed load and rate limit at the edge, open circuit breakers, temporarily disable or reduce retries through a flag, and scale if the bottleneck is capacity. Then let traffic return gradually, watching error rates, so the recovery itself does not trigger a second wave of load.' },
+    { p: 'What is the root cause analysis?', e: ['timeout', 'retry budget', 'jitter', 'exponential backoff', 'idempotent', 'layers', 'deadline', 'bulkhead'],
+      m: 'Retries at multiple layers multiplied the load, with no jitter, long timeouts and no retry budget. Fixes are exponential backoff with jitter, deadlines propagated across layers, retry budgets, idempotent operations and bulkheads.' },
+    { p: 'How do you validate the fix?', e: ['load test', 'chaos', 'game day', 'fault injection', 'slo', 'alert', 'dashboard', 'runbook'],
+      m: 'Load test with fault injection, run a game day that simulates the blip, confirm the SLO holds, add alerts on retry rates and a dashboard, and update the runbook so the next on-call engineer can handle the same kind of blip.' }
+  ] },
+{ id: 'bad-dns', title: 'A DNS change takes down a service', sk: ['DNS', 'Incident management', 'Terraform', 'Load balancing'],
+  intro: 'Ten minutes after a planned DNS change for a service migration, customers cannot reach the application. Some users still can, which makes it confusing.',
+  stages: [
+    { p: 'What is your first hypothesis and action?', e: ['recent change', 'rollback', 'dns', 'ttl', 'cache', 'dig', 'resolver', 'incident'],
+      m: 'The recent DNS change is the prime suspect, which explains why only some users are affected as resolver caches and TTL differ. I declare an incident, verify with dig against several resolvers, and prepare to roll back the record.' },
+    { p: 'dig shows the new record points to a wrong address. Rollback has a long TTL. How do you handle it?', e: ['ttl', 'revert', 'both targets', 'redirect', 'health check', 'old endpoint', 'cache', 'time'],
+      m: 'Revert the record immediately, knowing caches will take up to the TTL to expire. Meanwhile make both the old and wrong targets serve correctly, for example keep the old endpoint alive or add a redirect or proxy, and communicate expected recovery time.' },
+    { p: 'How do you verify recovery?', e: ['synthetic', 'multiple resolvers', 'regions', 'monitoring', 'real user', 'error rate', 'dashboard', 'status page'],
+      m: 'Use synthetic checks from multiple regions and resolvers, watch real user error rates on dashboards, and update the status page when recovery is confirmed, keeping the incident open until the TTL window has fully passed.' },
+    { p: 'How do you prevent this?', e: ['lower ttl', 'review', 'terraform plan', 'staged', 'canary record', 'checklist', 'validation', 'rollback plan'],
+      m: 'Lower the TTL days before a planned change, require review of the Terraform plan, stage with a canary record or weighted routing, validate the target before the switch, and include a rollback plan in the checklist.' }
+  ] },
+{ id: 'db-failover', title: 'Database primary fails and failover misbehaves', sk: ['PostgreSQL', 'Replication / backups', 'Incident management', 'Reliability engineering'],
+  intro: 'The primary PostgreSQL node crashed. Automatic failover promoted a replica, but the application is throwing errors and the old primary has come back online.',
+  stages: [
+    { p: 'What is the immediate risk and your first action?', e: ['split-brain', 'fence', 'old primary', 'writes', 'read-only', 'incident', 'application', 'verify'],
+      m: 'The risk is split-brain: two nodes accepting writes. I fence the old primary and make it read-only, verify which node is the real primary, and declare an incident while checking whether the application is connected to the right one.' },
+    { p: 'The app still cannot connect after promotion. What do you check?', e: ['endpoint', 'dns', 'pooler', 'pgbouncer', 'connection', 'timeouts', 'credentials', 'replication lag'],
+      m: 'Check the connection endpoint, DNS or virtual IP, the pooler such as PgBouncer holding stale connections, timeouts, credentials, and whether the new primary is fully caught up with minimal replication lag.' },
+    { p: 'Some recent transactions exist only on the old primary. What now?', e: ['divergence', 'pg_rewind', 'lost transactions', 'reconcile', 'rebuild', 'wal', 'customers', 'decision'],
+      m: 'Compare divergence using WAL positions, decide whether recovered transactions can be reconciled, use pg_rewind or rebuild the old primary as a replica, tell the business about any lost transactions, and document the decision.' },
+    { p: 'How do you improve failover reliability?', e: ['fencing', 'quorum', 'drills', 'patroni', 'monitoring', 'timeouts', 'synchronous', 'runbook'],
+      m: 'Proper fencing and quorum in the cluster manager such as Patroni, regular failover drills, monitoring lag, tuned timeouts, consider synchronous replication for critical data, and a runbook that covers fencing, promotion and rebuilding the old primary as a replica.' }
+  ] },
+{ id: 'kafka-lag', title: 'Kafka consumer lag grows during peak', sk: ['Kafka / queues', 'Incident management', 'Monitoring & alerting', 'Autoscaling'],
+  intro: 'Order events are delayed by 40 minutes. The consumer group lag is climbing and customer emails are late.',
+  stages: [
+    { p: 'How do you triage?', e: ['lag', 'partition', 'consumer group', 'rebalance', 'producer rate', 'hot partition', 'dashboard', 'impact'],
+      m: 'Check lag per partition and consumer group, producer rate against consumption, rebalance frequency and whether one hot partition is responsible, and assess business impact on the customers waiting for the delayed events, so I can communicate a realistic estimate.' },
+    { p: 'One partition has most of the lag and its consumer is stuck. What is likely?', e: ['poison message', 'thread dump', 'dead letter', 'offset', 'skip', 'downstream', 'timeout', 'logs'],
+      m: 'Likely a poison message or a handler blocked on a slow downstream. Check logs and a thread dump, send the message to a dead letter topic and move the offset after approval, and fix timeouts so one slow call cannot block a partition again.' },
+    { p: 'How do you drain the backlog safely?', e: ['scale consumers', 'partition count', 'throttle', 'downstream capacity', 'idempotent', 'priority', 'monitor', 'batch'],
+      m: 'Scale consumers up to the partition count, process in batches while throttling to protect downstream capacity, make sure handlers are idempotent, prioritise urgent events, and monitor lag until it clears.' },
+    { p: 'What do you change afterwards?', e: ['alert', 'time lag', 'dead letter', 'autoscaling', 'keda', 'capacity', 'runbook', 'schema'],
+      m: 'Alert on time lag, add a dead letter topic with retries, autoscale consumers with KEDA on lag, review capacity and key distribution, and update the runbook so on-call engineers know how to handle a stuck partition.' }
+  ] },
+{ id: 'ad-outage', title: 'Domain controllers unreachable: logons failing', sk: ['Active Directory / Entra ID', 'Windows Server', 'Incident management', 'DNS'],
+  intro: 'Users cannot log on to domain-joined machines and several internal apps fail authentication. Cloud-only apps using Entra ID still work.',
+  stages: [
+    { p: 'What do you check first?', e: ['domain controller', 'dns', 'replication', 'time', 'network', 'dcdiag', 'event log', 'scope'],
+      m: 'Define the scope: on-premises only. Check domain controller health and availability, DNS, time synchronisation, network connectivity, and run dcdiag and read the directory service event logs, since the first error usually points at the root cause.' },
+    { p: 'dcdiag shows DNS failures and the DNS service on both DCs is stopped. Why and what next?', e: ['service', 'disk', 'update', 'restart', 'zone', 'forwarder', 'event log', 'change'],
+      m: 'Look for a recent change or update, disk full or a crashed service. Restart the DNS service, verify zones and forwarders, read the event log for the cause, and confirm the SRV records are registered, so clients can locate the controllers again.' },
+    { p: 'Service is restored. What validation and follow-up do you do?', e: ['replication', 'repadmin', 'sysvol', 'logon', 'sync', 'entra connect', 'monitoring', 'users'],
+      m: 'Verify replication with repadmin, SYSVOL health, test logons, check that Entra Connect is syncing, and confirm users and applications recover. Then monitor closely for several hours, and tell users when logons are healthy again.' },
+    { p: 'How do you make this more resilient?', e: ['redundant', 'sites', 'monitoring', 'backup', 'cloud', 'tiered', 'patch', 'runbook'],
+      m: 'Redundant domain controllers across sites and failure domains, monitoring of DNS and replication, tested system state backups, staged patching, consider cloud-based authentication for more workloads, and a runbook.' }
+  ] }
 ];

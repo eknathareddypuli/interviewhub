@@ -4,6 +4,10 @@ export const VOCAB = [
   // Kubernetes & containers
   ['Kubernetes', 'Kubernetes & containers', /\bkubernetes\b|\bk8s\b|\bkubectl\b|\bkubelet\b|\bkubeadm\b/i],
   ['Helm', 'Kubernetes & containers', /\bhelm\b/i],
+  ['Disaster recovery', 'SRE & incident', /\bdisaster recovery\b|\bRTO\b|\bRPO\b|\bfailover\b|\bhigh availability\b/i],
+  ['Ceph / SAN storage', 'Virtualization & infra', /\bceph\b|\bSAN\b|\bLVM\b|\bRAID\b|\biscsi\b/i],
+  ['PowerShell', 'Languages', /\bpowershell\b/i],
+  ['Active Directory / Entra ID', 'Security', /\bactive directory\b|\bentra\b|\bazure ad\b|\bgroup policy\b/i],
   ['Kustomize', 'Kubernetes & containers', /\bkustomize\b/i],
   ['OpenShift', 'Kubernetes & containers', /\bopenshift\b/i],
   ['Docker', 'Kubernetes & containers', /\bdocker(?:file|files|-compose)?\b|\bcontainerd\b|\bpodman\b|\bOCI\b/i],
